@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 HTML_PATH = Path(__file__).resolve().parents[1] / 'dist' / 'index.html'
-PRIMARY = 'solar panel installation in manila'
+PRIMARY = 'solar panels in the philippines'
 
 class AuditParser(HTMLParser):
     def __init__(self):
@@ -84,7 +84,7 @@ checks = {
 }
 
 failures = []
-if title != 'Solar Panel Installation Planning Manila | Bright Solar': failures.append('title')
+if title != 'Solar Panels Philippines: Home & Business | Bright Solar': failures.append('title')
 if not 40 <= len(title) <= 60: failures.append('title length')
 if not 140 <= len(description) <= 155: failures.append('description length')
 if parser.h1_count != 1: failures.append('h1 count')
@@ -93,6 +93,7 @@ if parser.lang != 'en': failures.append('language')
 if not checks['canonical']: failures.append('canonical')
 if not checks['viewport_present']: failures.append('viewport')
 if not checks['open_graph_present']: failures.append('Open Graph')
+
 if not checks['superseded_brand_absent']: failures.append('superseded brand')
 if not checks['private_partner_absent']: failures.append('private partner')
 

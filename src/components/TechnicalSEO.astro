@@ -5,12 +5,12 @@ const {title,description,headline,noindex=false}=Astro.props;
 const origin='https://brightsolar.com.ph';
 const path=Astro.url.pathname;
 const canonical=new URL(path,origin).href;
-const organisation={'@type':'Organization','@id':`${origin}/#organization`,name:'Bright Solar',url:`${origin}/`,logo:`${origin}/bright-solar-logo-header.svg`,description:'Solar education, assessment intake and project qualification. Appointed implementation partners handle final engineering, installation, permits and agreed after-sales.'};
+const organisation={'@type':'Organization','@id':`${origin}/#organization`,name:'Bright Solar',url:`${origin}/`,logo:`${origin}/bright-solar-logo-header.svg`,description:'Solar package supply, system design and qualified installation for Philippine homes and businesses.'};
 const website={'@type':'WebSite','@id':`${origin}/#website`,url:`${origin}/`,name:'Bright Solar',publisher:{'@id':organisation['@id']},inLanguage:'en'};
 const isArticle=path.startsWith('/news/')&&path!='/news/';
 const collection=['/news/','/felicity-solar/'].includes(path);
 const name=headline||title.replace(/ \| Bright Solar$/,'');
-const serviceNames:Record<string,string>={'/home-solar/':'Home solar assessment and planning','/commercial-solar/':'Commercial solar assessment and planning','/hybrid-solar/':'Hybrid solar and battery assessment','/off-grid-solar/':'Off-grid solar planning'};
+const serviceNames:Record<string,string>={'/home-solar/':'Home solar packages and installation','/commercial-solar/':'Commercial solar packages and installation','/hybrid-solar/':'Hybrid solar and battery systems','/off-grid-solar/':'Off-grid solar systems','/solar-installation/':'Solar panel packages and installation','/solar-panel-cost/':'Solar package quotation and installation scope'};
 const page:Record<string,unknown>={'@type':collection?'CollectionPage':'WebPage','@id':`${canonical}#webpage`,url:canonical,name,description,isPartOf:{'@id':website['@id']},about:{'@id':organisation['@id']},inLanguage:'en'};
 const graph:Record<string,unknown>[]=[organisation,website,page];
 if(path!=='/'&&!noindex){
@@ -26,7 +26,7 @@ if(isArticle){
 }
 if(serviceNames[path]){
  page.mainEntity={'@id':`${canonical}#service`};
- graph.push({'@type':'Service','@id':`${canonical}#service`,name:serviceNames[path],description,url:canonical,provider:{'@id':organisation['@id']},serviceType:'Solar education, assessment intake and project qualification'});
+ graph.push({'@type':'Service','@id':`${canonical}#service`,name:serviceNames[path],description,url:canonical,provider:{'@id':organisation['@id']},serviceType:'Solar package supply, system design and qualified installation'});
 }
 if(path==='/news/'){
  const articles=(await getCollection('news',({data})=>data.published)).sort((a,b)=>a.data.id.localeCompare(b.data.id));

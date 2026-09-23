@@ -9,8 +9,8 @@ A responsive Bright Solar website for Philippine home, commercial, hybrid, batte
 - Current Felicity Solar panel, inverter and LiFePO4 battery families
 - Residential, commercial, hybrid and off-grid system routes
 - Practical bill, roof, electrical and connection assessment guidance
-- Clear Bright Solar and implementation-partner responsibility split
-- Accessible enquiry form preview with partner-routing consent
+- Clear Bright Solar package, installation and handover responsibilities
+- Local assessment brief tool for package and installation preparation
 - Mobile navigation and FAQ interactions
 - SEO and privacy/source-claim QA scripts
 
@@ -42,7 +42,7 @@ python scripts/privacy-source-qa.py
 
 ## Commercial and technical boundary
 
-Bright Solar provides buyer education, initial assessment, qualification and project routing. Appointed implementation partners own final engineering, site survey, installation, permits, warranty registration and after-sales for agreed projects.
+Bright Solar scopes and supplies solar packages, then manages qualified site survey, design, installation, testing and handover. Each written proposal identifies the exact equipment, included permits, utility work, warranty registration and after-sales route.
 
 Equipment capabilities, availability and warranty terms vary by exact model, design, installation site and current manufacturer policy.
 
