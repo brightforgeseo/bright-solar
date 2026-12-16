@@ -1,47 +1,240 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import {getCollection, render} from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { BookOpen, ChevronDown, Clock, ListChecks } from '@lucide/astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('news', ({data}) => data.published);
-  return articles.map((article) => ({
-    params: {slug: article.data.slug},
-    props: {article},
+  return articles.map(article => ({
+    params: { slug: article.data.slug },
+    props: { article }
   }));
 }
 
-const {article} = Astro.props;
-const {Content} = await render(article);
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const sections = headings.filter(heading => heading.depth === 2);
+const { title, id, metaTitle, description, summary } = article.data;
+const minutes = article.body ? Math.ceil(article.body.trim().split(/\s+/).length / 220) : undefined;
+type GuidePlan = {
+  label: string;
+  items: string[];
+  service: string;
+  action: string;
+  related: string[];
+};
+const plans: Record<string, GuidePlan> = {
+  A01: {
+    label: 'Find on your bill',
+    items: ['The start and end dates of the billing period', 'Actual Consumption in kWh', 'Previous months for comparison'],
+    service: 'home-solar', action: 'Plan a home solar system', related: ['A04','A11']
+  },
+  A02: {
+    label: 'Your brownout plan',
+    items: ['Which appliances must stay on?', 'How many hours do you need?', 'Which circuits does the proposal cover?'],
+    service: 'hybrid-solar', action: 'Estimate backup energy', related: ['A06','A11']
+  },
+  A03: {
+    label: 'Your operating schedule',
+    items: ['Start and finish times for major equipment', 'Loads that run on closed days', 'Seasonal changes in opening hours'],
+    service: 'commercial-solar', action: 'Plan commercial solar', related: ['A04','A05']
+  },
+  A04: {
+    label: 'Compare on your bills',
+    items: ['Meter reading dates and billing days', 'Grid electricity imported in kWh', 'Export credits after net metering began'],
+    service: 'net-metering', action: 'Understand net metering', related: ['A01','A08']
+  },
+  A05: {
+    label: 'Before your roof survey',
+    items: ['Dated photos taken from ground level', 'Times when trees or buildings cast shade', 'Roof ownership and permission for work'],
+    service: 'solar-installation', action: 'See the installation process', related: ['A08','A07']
+  },
+  A06: {
+    label: 'For a runtime estimate',
+    items: ['Exact inverter and battery model numbers', 'Starting charge and reserve settings', 'Appliances running at the same time'],
+    service: 'hybrid-solar', action: 'Estimate backup energy', related: ['A02','A09']
+  },
+  A07: {
+    label: 'Check in writing',
+    items: ['Who handles each equipment claim?', 'Who covers labour and transport?', 'Where are the serial numbers and invoices?'],
+    service: 'solar-panel-cost', action: 'Compare solar quotations', related: ['A12','A05']
+  },
+  A08: {
+    label: 'Compare cloudy days',
+    items: ['Daily production in kWh', 'Dates and times of heavy cloud or rain', 'Monitoring gaps or equipment alerts'],
+    service: 'home-solar', action: 'Explore home solar', related: ['A05','A12']
+  },
+  A09: {
+    label: 'For each appliance',
+    items: ['Quantity and running watts', 'Hours of use and time of day', 'Known starting demand and whether it can wait'],
+    service: 'off-grid-solar', action: 'Plan an off-grid system', related: ['A06','A08']
+  },
+  A11: {
+    label: 'For each air conditioner',
+    items: ['Model and electrical input in watts', 'Daytime and overnight running hours', 'Cooling needed during a brownout'],
+    service: 'home-solar', action: 'Plan home solar for aircon', related: ['A01','A02']
+  },
+  A12: {
+    label: 'For a service request',
+    items: ['Normal production and recent readings', 'Dated alerts or monitoring screenshots', 'Changes visible from ground level'],
+    service: 'solar-installation', action: 'Check the handover process', related: ['A07','A08']
+  },
+};
+const plan = plans[id];
+const related = plan ? await getCollection('news', ({data}) => data.published && plan.related.includes(data.id)) : [];
 ---
-<SiteLayout title={article.data.metaTitle} description={article.data.description} headline={article.data.title}>
-  <article class="news-article">
-    <header class="news-article-hero">
-      <p class="route-kicker">BRIGHT SOLAR / NEWS & GUIDES</p>
-      <a class="breadcrumb" href="/news/">News & guides /</a>
-      <h1>{article.data.title}</h1>
-      <p>{article.data.summary}</p>
+<SiteLayout title={metaTitle} {description} headline={title}>
+  <article class="reading">
+    <header class="story-header">
+      <div class="page-shell story-intro">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><a href="/news/">Solar guides</a>
+          </nav>
+          <h1>{title}</h1>
+          <p class="dek">{summary}</p>
+          {minutes && <p class="duration"><Clock size={17} aria-hidden="true"/>{minutes} min read</p>}
+        </div>
+        {plan && (
+          <fieldset class="checklist">
+            <legend class="sr-only">{plan.label}</legend>
+            <p aria-hidden="true"><ListChecks size={23} aria-hidden="true"/>{plan.label}</p>
+            {plan.items.map(item => (
+              <label><input type="checkbox" /><span>{item}</span></label>
+            ))}
+            <output aria-live="polite" hidden>0 of {plan.items.length} checked</output>
+          </fieldset>
+        )}
+      </div>
     </header>
-    <div class="news-article-body">
-      <Content />
+    <div class="page-shell article-grid">
+      <aside>
+        {sections.length > 0 && (
+          <details class="contents" open>
+            <summary>In this guide <ChevronDown aria-hidden="true" size={18}/></summary>
+            <nav aria-label="In this guide">
+              {sections.map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+            </nav>
+          </details>
+        )}
+      </aside>
+      <div>
+        <div class="story-text"><Content /></div>
+        {plan && (
+          <nav class="actions" aria-label="Use this guide">
+            <a href={`/${plan.service}/`} class="button button-solar">{plan.action}</a>
+            <a href={`/assessment/?system=${plan.service}`} class="brief">Prepare my solar brief</a>
+          </nav>
+        )}
+      </div>
     </div>
-    <p class="news-article-back"><a href="/news/">Back to news and guides</a></p>
   </article>
+  <section class="further">
+    <div class="page-shell">
+      <div class="entry">
+        <h2>Related solar guides</h2>
+        <a href="/news/"><BookOpen size={19} aria-hidden="true"/> All guides</a>
+      </div>
+      <div class="stories">
+        {related.map(({data}) => (
+          <a href={`/news/${data.slug}/`}>
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </SiteLayout>
+<script>
+  const checklist = document.querySelector('.reading .checklist');
+  const count = checklist?.querySelector('output');
+  if (checklist && count) {
+    const inputs = checklist.querySelectorAll<HTMLInputElement>('input');
+    const update = () => {
+      count.textContent = `${Array.from(inputs).filter(input => input.checked).length} of ${inputs.length} checked`;
+    };
+    checklist.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+    count.hidden = false;
+  }
+
+  const contents = document.querySelector<HTMLDetailsElement>('.reading .contents');
+  if (contents) {
+    const desktop = matchMedia('(min-width: 901px)');
+    const resize = () => { contents.open = desktop.matches; };
+    resize();
+    desktop.addEventListener('change', resize);
+
+    const links = [...contents.querySelectorAll<HTMLAnchorElement>('a')];
+    const sections = [...document.querySelectorAll('.story-text h2')];
+    let current = -1;
+    const highlight = () => {
+      const next = sections.filter(section => section.getBoundingClientRect().top <= 160).length - 1;
+      if (next === current) return;
+      links[current]?.removeAttribute('aria-current');
+      links[next]?.setAttribute('aria-current', 'location');
+      current = next;
+    };
+    highlight();
+    window.addEventListener('scroll', highlight, {passive: true});
+  }
+</script>
 <style>
-.news-article-hero{padding:70px 6vw;background:#102b42;color:#fff}
-.news-article-hero h1{font-size:clamp(36px,5.4vw,68px);line-height:1.08;letter-spacing:-.035em;max-width:18ch}
-.news-article-hero>p:last-child{max-width:720px;font-size:18px;line-height:1.85;margin-top:28px;color:#e0e9ef}
-.breadcrumb{display:inline-block;font-size:13px;color:#d5e2eb}
-.news-article-body{padding:55px 6vw 20px;background:#faf9f5;max-width:860px}
-.news-article-body :global(h2){font-size:30px;line-height:1.25;margin:42px 0 16px;color:#102b42}
-.news-article-body :global(p){font-size:17px;line-height:1.85;margin:0 0 18px;color:#243848}
-.news-article-body :global(a){color:#102b42;text-decoration:underline;text-underline-offset:3px}
-.news-article-back{padding:10px 6vw 70px;background:#faf9f5}
-.news-article-back a{font-weight:700;color:#102b42}
-@media(max-width:600px){
-  .news-article-hero{padding:45px 6vw}
-  .news-article-body,.news-article-back{padding-left:6vw;padding-right:6vw}
-  .news-article-hero>p:last-child{font-size:16px}
-  .news-article-body :global(h2){font-size:24px}
-}
+  .reading { background: white; color: #0b243d; }
+  .story-header { background: #0b243d; color: white; }
+  .story-intro { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(18rem, 1fr); gap: 6%; align-items: center; padding-block: clamp(3rem,5.5vw,5rem); }
+  .story-header nav, .duration, .checklist p, .entry a { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+  .story-header nav { font-size: .92rem; font-weight: 600; color: #d5e2eb; }
+  .story-header nav span, .duration :global(svg) { color: #ffb25b; }
+  .story-header nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  h1 { margin: 1.5rem 0; font-size: clamp(2.2rem,4.1vw,3.95rem); font-weight: 750; line-height: 1.13; letter-spacing: -.045em; text-wrap: balance; color: white; }
+  .dek { font-size: 1.125rem; line-height: 1.7; color: #e2edf5; max-width: 39rem; }
+  .duration { color: #d5e2eb; font-size: .9rem; margin-top: 1.35rem; }
+  .checklist { padding: 1.6rem 1.75rem; background: #153550; border: 1px solid #395570; border-radius: 1rem; min-width: 0; }
+  .checklist p { font-size: 1.13rem; font-weight: 750; letter-spacing: -.02em; color: #ffb25b; margin-bottom: .55rem; }
+  .checklist label { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .8rem; line-height: 1.55; padding: .9rem 0; border-bottom: 1px solid #3d5870; cursor: pointer; font-size: 1rem; }
+  .checklist input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: #ff992e; cursor: pointer; }
+  .checklist input:focus-visible { outline: 3px solid #ffb25b; }
+  .checklist output:not([hidden]) { display: block; margin-top: 1.05rem; font-weight: 600; color: #d5e2eb; font-size: .89rem; }
+  .article-grid { display: grid; grid-template-columns: 25% minmax(0, 46rem); gap: 8%; padding-block: clamp(3rem,6vw,5.8rem); }
+  .article-grid aside { align-self: start; position: sticky; top: 7rem; max-height: calc(100dvh - 8.5rem); overflow: auto; }
+  .contents summary { display: flex; align-items: center; justify-content: space-between; font-weight: 750; cursor: pointer; font-size: 1.05rem; padding: .55rem .65rem .55rem .25rem; list-style: none; }
+  .contents summary::-webkit-details-marker { display: none; }
+  .contents summary:focus-visible, .contents nav a:focus-visible { outline: 2px solid #0b243d; outline-offset: -2px; }
+  .contents[open] summary :global(svg) { transform: rotate(180deg); }
+  .contents nav { margin: .75rem 0 0; display: grid; }
+  .contents nav a { font-size: .915rem; font-weight: 550; line-height: 1.52; padding: .54rem .65rem .54rem 1rem; border-left: 2px solid #d7e1e9; color: #455f73; }
+  .contents nav a:hover, .contents nav a[aria-current] { border-color: #df7511; color: #0b243d; background: #f2f6f8; }
+  .story-text { font-size: clamp(1rem,1.35vw,1.12rem); line-height: 1.87; color: #263f55; overflow-wrap: anywhere; }
+  .story-text :global(p) { margin-bottom: 1.3rem; }
+  .story-text :global(p:first-child) { font-weight: 500; font-size: 1.1em; line-height: 1.8; color: #0b243d; }
+  .story-text :global(h2) { margin: 3.2rem 0 1.25rem; font-size: clamp(1.6rem,2.5vw,2.25rem); font-weight: 750; line-height: 1.24; color: #0b243d; letter-spacing: -.035em; scroll-margin-top: 7.5rem; text-wrap: balance; }
+  .story-text :global(a), .brief, .entry a { font-weight: 700; color: #0b243d; text-decoration: underline; text-decoration-color: #e58320; text-underline-offset: .22em; text-decoration-thickness: .1em; }
+  .story-text :global(a:hover), .brief:hover, .entry a:hover { text-decoration-color: currentColor; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1.35rem 2rem; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #cedde6; }
+  .further { padding-block: clamp(3rem,6vw,5rem); background: #f2f6f8; color: #0b243d; }
+  .entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .entry h2 { font-size: clamp(1.8rem,3.7vw,2.9rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.2; }
+  .stories { display: grid; gap: 2rem 6%; grid-template-columns: 1fr 1fr; margin-top: 2rem; }
+  .stories a { padding-top: 1.45rem; border-top: 1px solid #b8cad7; text-decoration: none; }
+  .stories a:hover h3, .stories a:focus-visible h3 { text-decoration: underline; text-underline-offset: .2em; }
+  .stories h3 { font-size: clamp(1.3rem,2vw,1.6rem); font-weight: 730; line-height: 1.3; letter-spacing: -.025em; }
+  .stories p { margin-top: .9rem; line-height: 1.7; color: #455f73; }
+  @media(max-width: 900px) {
+    .story-intro, .article-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 44rem; }
+    .story-intro { padding-block: 2.4rem; }
+    .article-grid { padding-top: 1.25rem; }
+    .article-grid aside { position: static; max-height: none; overflow: visible; }
+    .contents { padding-bottom: .7rem; border-bottom: 1px solid #cedde6; }
+    .contents summary { padding-block: .8rem; }
+    .checklist { padding: 1.25rem; }
+    .checklist label { padding-block: .7rem; }
+  }
+  @media(max-width: 640px) {
+    h1 { font-size: clamp(1.95rem,7.75vw,2.55rem); }
+    .dek { font-size: 1rem; }
+    .stories { grid-template-columns: 1fr; }
+  }
 </style>

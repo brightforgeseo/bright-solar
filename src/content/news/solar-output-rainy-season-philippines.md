@@ -5,14 +5,14 @@ slug: solar-output-rainy-season-philippines
 title: "Solar Output in the Rainy Season: What Should You Expect?"
 metaTitle: "Rainy Season Solar Output in the Philippines"
 description: "Judge wet-season solar by dates, weather and monitoring totals. Clouds reduce sunlight; they do not set a universal output percentage or prove a fault."
-summary: "What rainy-season solar output should look like, and how to compare monitoring with the weather you saw."
+summary: "Solar panels still generate electricity on cloudy days. Compare daily readings with local weather to spot unusual drops."
 sourceSha256: 77bc68d5ef7155c5badb498c189f6a0a1eedc65ec3dcedb6ac2cd5e5b574b625
 published: true
 ---
 
-A grey week on the roof is not the same event as a system that has stopped. Sunlight is weaker, more scattered and less steady than on a clear day, so generation falls and then recovers in uneven stretches. The decision in front of you is how to judge that pattern without treating every quiet afternoon as a fault, and without borrowing a fixed rainy-day percentage that was never measured on your house.
+Expect lower, more variable solar output when thick cloud blocks sunlight. The effect depends on when the clouds arrive and how long they stay. A brief late-afternoon shower can have less impact on daily generation than a cloudy spell around noon.
 
-We help households compare home solar options and prepare meaningful site-specific assessment inputs. The same discipline applies here: hold weather, dates and recorded energy together, then decide whether the result still needs a professional look.
+Compare the daily kWh in your monitoring app with the weather at your property. If output stays unusually low on clear days, save the readings and ask your installer to investigate.
 
 ## Rain Does Not Switch the Array Off
 

@@ -10,7 +10,7 @@ const website={'@type':'WebSite','@id':`${origin}/#website`,url:`${origin}/`,nam
 const isArticle=path.startsWith('/news/')&&path!='/news/';
 const collection=['/news/','/felicity-solar/'].includes(path);
 const name=headline||title.replace(/ \| Bright Solar$/,'');
-const serviceNames:Record<string,string>={'/home-solar/':'Home solar packages and installation','/commercial-solar/':'Commercial solar packages and installation','/hybrid-solar/':'Hybrid solar and battery systems','/off-grid-solar/':'Off-grid solar systems','/solar-installation/':'Solar panel packages and installation','/solar-panel-cost/':'Solar package quotation and installation scope'};
+const serviceNames:Record<string,string>={'/grid-tied-solar/':'Grid-tied solar systems','/home-solar/':'Home solar packages and installation','/commercial-solar/':'Commercial solar packages and installation','/hybrid-solar/':'Hybrid solar and battery systems','/off-grid-solar/':'Off-grid solar systems','/solar-installation/':'Solar panel packages and installation','/solar-panel-cost/':'Solar package quotation and installation scope'};
 const page:Record<string,unknown>={'@type':collection?'CollectionPage':'WebPage','@id':`${canonical}#webpage`,url:canonical,name,description,isPartOf:{'@id':website['@id']},about:{'@id':organisation['@id']},inLanguage:'en'};
 const graph:Record<string,unknown>[]=[organisation,website,page];
 if(path!=='/'&&!noindex){
@@ -22,7 +22,7 @@ if(path!=='/'&&!noindex){
 }
 if(isArticle){
  page.mainEntity={'@id':`${canonical}#article`};
- graph.push({'@type':'Article','@id':`${canonical}#article`,headline:name,description,url:canonical,mainEntityOfPage:{'@id':page['@id']},publisher:{'@id':organisation['@id']},inLanguage:'en'});
+ graph.push({'@type':'Article','@id':`${canonical}#article`,headline:name,image:origin+'/og.jpg',description,url:canonical,mainEntityOfPage:{'@id':page['@id']},publisher:{'@id':organisation['@id']},inLanguage:'en'});
 }
 if(serviceNames[path]){
  page.mainEntity={'@id':`${canonical}#service`};

@@ -5,16 +5,14 @@ slug: solar-panels-for-aircon-philippines
 title: "Can Solar Panels Run an Air Conditioner in the Philippines?"
 metaTitle: "Can Solar Panels Run an Air Conditioner in the Philippines?"
 description: "Learn how aircon power input, daytime use, batteries and brownout needs shape a solar assessment, and what to prepare before comparing proposals."
-summary: "What your air-conditioner label, operating hours and brownout requirements mean for a home solar assessment."
+summary: "Solar can power daytime cooling directly. To use solar energy for aircon at night, you need a way to store it."
 sourceSha256: f9dfca45c124665e78fca6bf16f13502f19a04f1d56f964b2a76cc1fb38ee1f5
 published: true
 ---
 
-Yes. Solar panels can supply electricity for an air conditioner in a Philippine home through a suitably configured solar system. The important question is whether you want solar to support afternoon cooling, supply stored energy for the bedroom at night, or keep an air conditioner running during a brownout. Each asks something different of the equipment.
+Yes. Solar panels can supply an air conditioner while the sun is out. If the unit draws an average of 1 kW for four hours, it uses 4 kWh. How much comes from the roof depends on sunlight and what else is running at the time.
 
-For an existing air conditioner, start with what you own and when you use it, rather than a panel package. A unit running in a home office during daylight presents a different demand from one switched on only at bedtime. The same appliance can therefore lead to different solar recommendations in different households.
-
-We design solar packages around the household’s actual electricity use, then manage qualified installation through testing and handover. Here is how to turn your aircon question into a brief that can support a meaningful proposal.
+For overnight cooling, plan for grid electricity or battery storage. If you also want cooling during a brownout, ask your installer to check whether the backup system can supply that particular air conditioner.
 
 ## Start With the Air Conditioner’s Electrical Input
 

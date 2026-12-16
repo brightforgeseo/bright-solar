@@ -1,25 +1,156 @@
 ---
-const {slug}=Astro.props;
-const hybrid=slug==='hybrid-solar';
-const options:Record<string,{label:string;choices:[string,string][]}>={
- 'felicity-solar':{label:'What are you selecting?',choices:[['A new system','Bring the property use, supply details and essential loads. Ask for one documented, compatible configuration.'],['A battery for existing solar','Bring the exact existing inverter model. Confirm supported battery models and operating limits before buying.'],['An off-grid configuration','Bring the full daily load inventory and any generator details. Assess charging, storage and backup together.']]},
- 'home-solar':{label:'When is your home busiest?',choices:[['During daylight','Daytime loads are the starting point. Bring a recent bill and list the appliances that usually run together.'],['Mostly evenings','Explore daytime demand first, then decide whether storing solar for later use is a separate priority.'],['It varies','Bring more than one bill and describe weekday, weekend and seasonal changes.']]},
- 'commercial-solar':{label:'Which operating pattern fits?',choices:[['Daytime trading','Record opening hours and major loads, including anything that continues overnight.'],['Evening or overnight','A monthly bill alone will not show overlap with solar generation. Bring time-of-use or interval data if available.'],['Seasonal or variable','Explain the busy and quiet periods. Avoid sizing the assessment around only the highest-use month.']]},
- 'off-grid-solar':{label:'What electricity supply exists?',choices:[['No grid connection','Start with a complete daily load inventory and the essential loads that cannot wait.'],['Grid, but unreliable','Compare a hybrid backup assessment before assuming a completely off-grid system is needed.'],['An existing generator','Bring generator and changeover details. Integration must be confirmed by the technical designer.']]},
- 'net-metering':{label:'Where is your project now?',choices:[['Considering solar','Check your utility’s current application requirements before committing to equipment.'],['Have a technical proposal','Confirm which party owns the documents, utility assessment, inspection and any excluded work.'],['Installed, not yet approved','Contact your utility and qualified implementation team. Installation alone is not permission to energise or export.']]},
- 'solar-installation':{label:'Which part needs to be locked down?',choices:[['The site survey','Bring property, roof, access and electricity-use information. The survey must confirm the physical and electrical conditions.'],['The written scope','Ask for the exact equipment, installation work, exclusions and responsibility for permits and utility coordination.'],['The handover','Agree the model schedule, serials, manuals, monitoring access, test records and after-sales contacts before completion.']]}
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+type Scenario = { label: string; choices: [string, string][] };
+const options: Record<string, Scenario> = {
+  'grid-tied-solar': {
+    label: 'Your roof can supply 3 kW at noon. What’s running?',
+    choices: [
+      ['1 kW for lights and fridges', 'You could use 1 kW directly. The spare 2 kW could go to the grid with approval. A zero-export system would limit output to 1 kW.'],
+      ['3 kW with the aircon running', 'All 3 kW would go to your appliances. At that moment you would neither buy electricity from the grid nor send any back.'],
+      ['5 kW with more equipment running', 'You could use all 3 kW of solar and draw the remaining 2 kW from the grid. Over one steady hour that would mean buying 2 kWh.'],
+    ],
+  },
+  'felicity-solar': {
+    label: 'What are you looking for?',
+    choices: [
+      ['A complete system', 'Ask for the panel, inverter and battery model numbers together so you can check they work as a set.'],
+      ['A battery for my existing system', 'Find the exact inverter model and check its supported batteries and charging limits before buying.'],
+      ['An off-grid system', 'List what you run each day and any generator you use. Ask how the batteries will recharge during a run of cloudy days.'],
+    ],
+  },
+  'home-solar': {
+    label: 'When does your home use the most power?',
+    choices: [
+      ['During the day', 'List which appliances run together around noon. Start by comparing grid-tied systems against that demand.'],
+      ['Mostly in the evening', 'Check what you could move into daylight hours. Then ask how much spare solar would be available to charge a battery.'],
+      ['It varies', 'Pick a typical weekday and a weekend day. Note when the aircon, laundry and other large appliances run on each.'],
+    ],
+  },
+  'commercial-solar': {
+    label: 'When does your business use the most power?',
+    choices: [
+      ['During daytime trading', 'Record opening hours, days off and equipment that runs before you open or after you close.'],
+      ['In the evening or overnight', 'Ask your utility for a breakdown by time of day. Check how much electricity you use before sunset.'],
+      ['It changes with the season', 'Compare a busy month with a quiet one. Ask how much solar you could use in each.'],
+    ],
+  },
+  'off-grid-solar': {
+    label: 'What powers the property today?',
+    choices: [
+      ['No grid connection', 'List each appliance, its running watts and daily hours. Mark which ones you need even on cloudy days.'],
+      ['An unreliable grid', 'Compare a hybrid system that keeps essential appliances running during brownouts with the cost of going fully off grid.'],
+      ['A generator', 'Bring the generator model and operating hours. Ask the designer to check compatibility and explain when you would still need fuel.'],
+    ],
+  },
+  'net-metering': {
+    label: 'How far along are you?',
+    choices: [
+      ['I’m considering solar', 'Check your utility’s current requirements and ask which steps the installer includes in the price.'],
+      ['I have a proposal', 'Confirm who prepares each document, books inspections and pays the utility fees.'],
+      ['Installed and awaiting approval', 'Check the outstanding steps with your installer and utility. Wait for clearance before operating alongside the grid or exporting electricity.'],
+    ],
+  },
+  'solar-installation': {
+    label: 'What are you preparing for?',
+    choices: [
+      ['The site survey', 'Bring recent bills and details of any roof repairs or access limits. Point out shaded areas and any new appliances you plan to add.'],
+      ['Reviewing a quote', 'Check the model numbers, installation work and exclusions. Confirm who handles permits and utility paperwork.'],
+      ['Handover', 'Ask for manuals, serial numbers, test records and warranty contacts. Check that you can open the monitoring app if it’s included.'],
+    ],
+  },
 };
-const option=options[slug];
+const option = options[slug];
+const quoteItems = [
+  'Panel and inverter models',
+  'Battery model and capacity, or confirmation that it’s excluded',
+  'Mounting, protection and electrical work',
+  'Connection work, fees and exclusions',
+  'Warranty terms and after-sales contact',
+];
 ---
 <div class="check-tool" data-tool={slug}>
-{hybrid ? <><h3>Put the essential load into numbers.</h3><label for="load-watts">Combined running load (watts)</label><input id="load-watts" type="number" min="1" max="100000" step="1" value="500"/><label for="load-hours">Desired running time (hours)</label><input id="load-hours" type="number" min="0.1" max="168" step="0.1" value="4"/><output id="planner-result" aria-live="polite">2.00 kWh of raw load energy.</output><p class="tool-note">Watts × hours ÷ 1,000. This is energy consumed by a constant load, not a battery size or runtime promise. It excludes starting surges, losses, reserves and usable-capacity limits.</p></> : slug==='solar-panel-cost' ? <><h3>Is the quotation specific enough?</h3><p>Tick what is explicitly documented, not what you assume is included.</p>{['Exact panel and inverter models','Battery model and configuration, if included','Mounting, protection and electrical works','Connection tasks, fees and exclusions','Warranty terms and after-sales responsibility'].map((text,i)=><label><input type="checkbox" class="scope-check" value={String(i)}/>{text}</label>)}<output id="planner-result" aria-live="polite">0 of 5 scope areas documented. Ask about the missing items.</output><p class="tool-note">A complete checklist is not technical approval or proof of value. Compare the actual documents and survey findings.</p></> : option && <><label for="route-scenario">{option.label}</label><select id="route-scenario">{option.choices.map(([label,answer])=><option value={answer}>{label}</option>)}</select><output id="planner-result" aria-live="polite">{option.choices[0][1]}</output></>}
+  {slug === 'hybrid-solar' ? (
+    <>
+      <h3>How much energy will your appliances use?</h3>
+      <fieldset class="examples">
+        <legend>Try a sample load</legend>
+        <p>Choose appliances to add their example watts. Replace the total below with your own readings.</p>
+        {Object.entries({'Fridge':120,'Wi-Fi':15,'Lights':30,'Fan':60,'Aircon':1000,'Laptop':65}).map(([item,value])=><button type="button" class="sample" value={value} aria-pressed="false">{item} · {value} W</button>)}
+      </fieldset>
+      <label for="load-watts">Total running power in watts</label>
+      <input id="load-watts" type="number" min="1" max="100000" step="1" value="500" required/>
+      <label for="load-hours">Hours of backup needed</label>
+      <input id="load-hours" type="number" min="0.1" max="168" step="0.1" value="4" required/>
+      <output id="planner-result" for="load-watts load-hours" aria-live="polite">2.00 kWh of energy for your appliances.</output>
+      <p class="tool-note">Watts × hours ÷ 1,000 assumes steady use. Battery sizing also depends on usable capacity, losses and the reserve you keep. Check starting surges separately.</p>
+    </>
+  ) : slug === 'solar-panel-cost' ? (
+    <>
+      <h3>What does your quote cover?</h3>
+      <p>Tick each item you can find in writing.</p>
+      {quoteItems.map((text, i) => (
+        <label><input type="checkbox" class="scope-check" value={String(i)}/>{text}</label>
+      ))}
+      <output id="planner-result" aria-live="polite">0 of {quoteItems.length} items checked. Ask about any gaps.</output>
+      <p class="tool-note">Use the same list for each quote. Check whether the prices cover the same work and equipment.</p>
+    </>
+  ) : option && (
+    <>
+      <label for="route-scenario">{option.label}</label>
+      <select id="route-scenario">
+        {option.choices.map(([label, answer]) => <option value={answer}>{label}</option>)}
+      </select>
+      <output id="planner-result" for="route-scenario" aria-live="polite">{option.choices[0][1]}</output>
+    </>
+  )}
 </div>
 <script>
-const watts=document.querySelector<HTMLInputElement>('#load-watts');
-const hours=document.querySelector<HTMLInputElement>('#load-hours');
-const result=document.querySelector<HTMLOutputElement>('#planner-result');
-const calculate=()=>{if(!watts||!hours||!result)return;const w=Number(watts.value),h=Number(hours.value);result.textContent=(!watts.value||!hours.value||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>100000||h>168)?'Enter a positive load up to 100,000 W and duration up to 168 hours.':`${(w*h/1000).toFixed(2)} kWh of raw load energy. This is not a battery size.`;};
-watts?.addEventListener('input',calculate);hours?.addEventListener('input',calculate);
-const scenario=document.querySelector<HTMLSelectElement>('#route-scenario');scenario?.addEventListener('change',()=>{if(result)result.textContent=scenario.value;});
-const checks=document.querySelectorAll<HTMLInputElement>('.scope-check');checks.forEach(check=>check.addEventListener('change',()=>{const n=Array.from(checks).filter(c=>c.checked).length;if(result)result.textContent=`${n} of 5 scope areas documented. ${n===5?'Now compare the details, not just the total.':'Ask about the missing items.'}`;}));
+  const watts = document.querySelector<HTMLInputElement>('#load-watts');
+  const hours = document.querySelector<HTMLInputElement>('#load-hours');
+  const result = document.querySelector<HTMLOutputElement>('#planner-result');
+  function calculate() {
+    if (!watts || !hours || !result) return;
+    if (!watts.validity.valid || !hours.validity.valid) {
+      result.textContent = 'Enter 1 to 100,000 whole watts and 0.1 to 168 hours in tenths of an hour.';
+      return;
+    }
+    const energy = watts.valueAsNumber * hours.valueAsNumber / 1000;
+    const amount = energy < 0.01 ? 'Less than 0.01' : energy.toFixed(2);
+    result.textContent = `${amount} kWh of energy for your appliances.`;
+  }
+  const loads = Array.from(document.querySelectorAll<HTMLButtonElement>('.sample'));
+  const resetSamples = () => loads.forEach(item=>item.setAttribute('aria-pressed','false'));
+  loads.forEach(item=>item.addEventListener('click',()=>{
+    if(!watts) return;
+    item.setAttribute('aria-pressed',String(item.getAttribute('aria-pressed')!=='true'));
+    const total=loads.reduce((n,btn)=>n+(btn.getAttribute('aria-pressed')==='true'?Number(btn.value):0),0);
+    watts.value=total?String(total):'';
+    calculate();
+    if(!total && result) result.textContent='Select appliances or enter a running load below.';
+  }));
+  watts?.addEventListener('input', ()=>{resetSamples();calculate();});
+  hours?.addEventListener('input', calculate);
+
+  const scenario = document.querySelector<HTMLSelectElement>('#route-scenario');
+  scenario?.addEventListener('change', () => {
+    if (result) result.textContent = scenario.value;
+  });
+
+  const checks = Array.from(document.querySelectorAll<HTMLInputElement>('.scope-check'));
+  checks.forEach(check => check.addEventListener('change', () => {
+    const count = checks.filter(item => item.checked).length;
+    const next = count === checks.length ? 'Compare the details with your other quotes.' : 'Ask about any gaps.';
+    if (result) result.textContent = `${count} of ${checks.length} items checked. ${next}`;
+  }));
 </script>
+
+<style>
+.examples{margin-block:18px}
+.examples legend{font-weight:750}
+.examples p{color:#455f73;font-size:.93rem;margin:4px 0 12px}
+.sample{border:1px solid #b0c5d0;border-radius:10px;font-size:.9rem;font-weight:650;padding:9px 12px;margin:4px 6px 4px 0}
+.sample:hover{border-color:#0b243d}
+.sample[aria-pressed=true]{background:#0c3556;color:white;border-color:#0c3556}
+</style>

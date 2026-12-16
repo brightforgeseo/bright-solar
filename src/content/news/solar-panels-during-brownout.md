@@ -5,14 +5,14 @@ slug: solar-panels-during-brownout
 title: "Will Solar Panels Keep Working During a Brownout?"
 metaTitle: "Will Solar Panels Keep Working During a Brownout?"
 description: "Grid-tied solar shuts down in a brownout. See why anti-islanding stops supply, and how selected-load hybrid backup is designed, not assumed."
-summary: "Why a standard grid-tied solar system shuts down in a brownout, and what selected backup actually needs."
+summary: "A standard grid-tied system stops supplying your home during a brownout. Check which sockets have backup before choosing a battery."
 sourceSha256: 219566aa4a27630fbf4df39e72dbf906685a0d774a0a82ecb3cb6cfc843dc221
 published: true
 ---
 
-The lights go out while the roof is still in full sun. That is when the question usually arrives: if the array is generating, why is the fridge silent? People asking whether solar panels work during a brownout are often mixing two different facts. Light at the modules is not the same as electricity at the socket. The panels may be exposed to a clear sky. The house can still be dark.
+A standard grid-tied inverter stops supplying your home when the grid goes down, even at midday in full sun. To keep appliances running, you need a system designed to supply selected circuits during an outage.
 
-When the utility supply is present, a grid-connected system can serve household loads from the array and draw from the grid when demand exceeds generation. When that supply fails, the arrangement changes. A standard grid-connected solar system should not be expected to power your home during a grid outage. The shutdown is a safety response in ordinary grid-tied equipment, not proof that the modules have failed.
+Suppose you want the fridge and Wi-Fi to run for four hours. Ask the installer to identify both sockets on the backup plan and check whether the system can start the fridge and sustain both loads for that long.
 
 ## Sunlight On The Roof Is Not Power In The House
 

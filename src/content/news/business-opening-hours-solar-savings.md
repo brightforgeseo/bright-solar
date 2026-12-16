@@ -4,15 +4,15 @@ job: 4033
 slug: business-opening-hours-solar-savings
 title: "Why Business Opening Hours Matter for Solar Savings"
 metaTitle: "Why Business Opening Hours Matter for Solar Savings"
-description: "Weekday, weekend and daytime loads change on-site solar use. Gather opening hours, equipment schedules and closed-day demand before comparing a commercial proposal."
-summary: "How weekday, weekend and daytime operating hours change on-site solar use for a business."
+description: "Compare business opening hours with equipment schedules, weekend use and daytime demand to see how much solar power your premises could use directly."
+summary: "A business can use more of its own solar power when energy-intensive work happens during daylight, even outside trading hours."
 sourceSha256: 1cba893f7406d3ce145ac95802046d151c4de3cbc728d65b7b0ef0addc978ed1
 published: true
 ---
 
-Posted hours tell customers when the door is open. They do not tell a solar assessment when the site is actually drawing power. Generation follows daylight. The bill follows a billing cycle. Those two clocks only help a proposal when they are lined up against the hours equipment really runs.
+Your business saves on electricity purchases when it can use solar power as the panels generate it. Start with the hours your largest appliances run, including the hours before opening and after closing.
 
-Weekday, weekend and daytime loads change the brief for that reason. A roof size and a monthly kilowatt-hour total can look the same for two businesses and still describe two different jobs for an array. We start with the operating calendar, then the equipment schedule, then the closed-day pattern, because those three facts decide how much generation the site can use on the premises and how much is left over.
+A bakery might run its ovens before sunrise. Its fridges, however, may draw power through the afternoon even on days when the shop is closed. An installer needs both schedules to estimate how much solar power the bakery can use.
 
 ## Opening Hours And Equipment Hours Are Separate Records
 

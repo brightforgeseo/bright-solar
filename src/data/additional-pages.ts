@@ -1,35 +1,578 @@
-import type {SolarPage} from './solar-pages';
-export const additionalPages:SolarPage[]=[
-{"slug": "felicity-solar", "label": "Felicity Solar range", "title": "Felicity Solar Inverters & Batteries | Bright Solar", "description": "Explore our Felicity Solar inverter and battery options. Compare system roles, compatibility questions and the documents to request before choosing equipment.", "eyebrow": "OUR FELICITY SOLAR RANGE", "heading": "One system.", "accent": "The right combination.", "intro": "We offer Felicity Solar equipment for solar projects. Start with the role each component needs to play, then confirm the exact inverter, battery and panel specification in your proposal.", "image": "/installed-felicity-solar-system.webp", "imageAlt": "Felicity Solar inverter and battery installation", "question": "Choosing equipment, or choosing a complete system?", "answer": "An inverter handles power conversion and system operation; a battery stores energy. Their individual ratings do not tell you whether they work together or provide the backup behaviour you need. Compare the proposed configuration, not isolated labels.", "points": [{"title": "Inverter options", "body": "Define whether the property is grid-connected, needs selected backup, or operates off-grid. Ask for the exact Felicity Solar model and its documented operating modes."}, {"title": "Battery options", "body": "Ask about usable energy, discharge limits, supported inverter pairing and expansion requirements. A capacity label is not a runtime guarantee."}, {"title": "Panel specification", "body": "The proposal should identify the actual panel manufacturer, model, quantity and rating. Do not assume the panel brand or compatibility from the inverter badge."}], "sections": [{"title": "Felicity Solar inverters: start with the application.", "paragraphs": ["For a home using electricity during daylight, discuss grid-connected operation first. For outage supply, identify essential circuits and the required transfer behaviour. For an off-grid property, the load inventory and any existing generator become part of the design.", "Ask for the inverter datasheet and installation manual for the exact proposed model. The technical designer must check the electrical supply, input limits, battery support and installation conditions. We do not treat a hybrid label as proof of whole-home backup."]}, {"title": "Felicity Solar batteries: compare more than capacity.", "paragraphs": ["Nameplate energy, usable energy and maximum discharge power answer different questions. A battery can have energy remaining while a connected load exceeds the system power limit. Starting loads, reserve settings and conversion losses also affect the outcome.", "Before adding storage to an existing installation, provide the current inverter and battery model details. Ask for documented compatibility, supported communications and expansion conditions. Being the same brand does not establish a supported pairing."]}, {"title": "Request the documents before committing.", "paragraphs": ["Your equipment schedule should list exact models and quantities alongside current datasheets, installation requirements and the applicable written warranty. Ask who supplies the equipment, completes the installation, registers the warranty and handles support.", "Current availability, model specifications and prices are confirmed through the proposal, not assumed from this overview. Request the model-specific documents before placing an order. Use the system assessment pages to decide what the equipment needs to do before comparing quotations."]}], "checklist": ["Exact proposed inverter and battery models", "Manufacturer-supported pairing and operating limits", "Panel model, quantity and array specification", "Written installation scope and warranty route"], "related": ["hybrid-solar", "off-grid-solar", "solar-panel-cost"]},
-{
-slug:'commercial-solar',label:'Commercial solar',title:'Commercial Solar Packages Philippines | Bright Solar',description:'Plan a supplied and installed commercial solar package around operating hours, demand, roof access and business priorities.',eyebrow:'SOLAR FOR BUSINESS',heading:'Match the roof',accent:'to the working day.',intro:'We supply and install commercial solar packages shaped around operating hours, property constraints and equipment requirements. A busy weekday and a quiet weekend can look very different to the system.',image:'/equipment-delivery.webp',imageAlt:'Solar equipment prepared for delivery',question:'When does the business actually need power?',answer:'A business running through the daylight hours has a different demand pattern from an evening venue or a seasonal site. The useful starting point is consumption during operating hours, not simply the size of the roof.',
-points:[{title:'Read the operating pattern',body:'Opening hours, weekend use and changing production schedules help explain the bill. Where available, interval consumption data gives the technical designer more detail than a monthly total.'},{title:'Establish roof rights',body:'Ownership, lease terms, shared facilities and future roof work can affect the project. Identify who can approve the work and what access restrictions apply.'},{title:'Separate generation and resilience',body:'Lower daytime grid use and keeping a critical process running through an outage are different objectives. Storage and backup loads need their own design discussion.'}],
-sections:[{title:'Bring operations into the first conversation.',paragraphs:['Your opening hours alone may not capture the larger loads. Refrigeration can continue after closing, while machinery may run only on particular days. Record these patterns and identify any expected changes, such as additional equipment or longer shifts.','We use that information to shape the package. Our installation team then evaluates the electrical connection, layout, roof conditions and proposed system. We do not infer a technically suitable capacity from a photograph or a bill total.']},{title:'Compare a complete scope, not a panel count.',paragraphs:['For a commercial proposal, ask how the design relates to the operating profile and how it deals with periods of low on-site demand. Ask what is included for mounting, protection, cabling, testing and utility coordination, and what remains outside the price.','Felicity Solar inverter and storage options should be named by exact model in the proposal. Phase arrangement, compatible batteries, operating limits and any backup circuits need explicit confirmation. “Hybrid” is not a complete specification.']},{title:'Plan the handover before installation.',paragraphs:['Nominate the person responsible for the site, access and handover. The written proposal should identify who owns installation, permits, warranty registration and after-sales, along with the documents and operating information to be supplied.','If export to the grid is being considered, utility assessment is a separate project dependency. Meralco’s net-metering process includes technical evaluation and grid-safety checks. Do not treat a commercial quotation as permission to energise a system.']}],checklist:['Bills and available consumption data','Opening hours, weekend loads and planned growth','Roof ownership, lease and access restrictions','Electrical supply details and site contact'],related:['solar-panel-cost','hybrid-solar','net-metering']
-},
-{
-slug:'hybrid-solar',label:'Hybrid solar & batteries',title:'Hybrid Solar & Battery Systems Philippines | Bright Solar',description:'Explore Felicity Solar hybrid and battery options with Bright Solar. Define essential loads, duration and compatibility before choosing a storage system.',eyebrow:'HYBRID SOLAR & STORAGE',heading:'Keep the essentials.',accent:'Define what matters.',intro:'A battery becomes easier to choose when its job is clear. Start with the appliances or circuits you want to support, the power they draw and the hours you need them, then assess a compatible Felicity Solar system.',image:'/installed-felicity-solar-system.webp',imageAlt:'Installed Felicity Solar inverter with battery storage',question:'Is the goal stored solar, outage backup, or both?',answer:'Storing daytime energy for later use is not the same as maintaining supply during a grid outage. Backup requires suitable inverter operation, circuit separation and a design that safely isolates the property from the grid.',
-points:[{title:'Power is the immediate load',body:'The equipment running together determines the instantaneous demand. Starting surges and inverter limits matter, even when the battery has energy remaining.'},{title:'Energy determines duration',body:'Battery capacity and appliance running time are related, but nameplate capacity is not all usable energy. Reserve settings, losses and operating limits reduce what can be delivered.'},{title:'Compatibility is model-specific',body:'An inverter and battery carrying the same brand name are not automatically a compatible pair. The exact models, supported configuration and installation requirements need checking.'}],
-sections:[{title:'Write an essential-load list.',paragraphs:['List the fridge, lighting, communications or other equipment that must remain available. Separate genuinely essential loads from those you could leave off. A shorter, realistic list creates a more useful assessment than “back up the whole house”.','Record rated power where you can obtain it safely from documentation or a label. Do not open equipment or electrical enclosures. Motors and compressors can have starting demands that are not represented by a simple running-power figure. The designer must account for these.']},{title:'Treat runtime as a design output.',paragraphs:['A battery’s kWh label is not a promise that particular appliances will run for a fixed number of hours. Useful duration depends on charge level, permitted discharge, reserve settings, losses and the actual load. Conditions can also change during an outage.','Our planner collects the demand assumptions for discussion. It does not certify a battery size, switching behaviour or whole-property backup. Our installation team confirms the system design and agreed backup circuits.']},{title:'Make the Felicity Solar configuration explicit.',paragraphs:['We work with Felicity Solar product options. For a hybrid proposal, ask for the inverter model, battery model, supported configuration, installation location and warranty route together. Future battery expansion should be checked against that specific system rather than assumed.','If you already have solar, an existing inverter or existing storage, bring the model details. Retaining equipment is a compatibility question, not simply a matter of adding more capacity. For grid-connected projects, the relevant utility requirements remain part of the design.']}],checklist:['Essential appliances or circuits','Rated running power and any known surge loads','Desired duration and acceptable interruptions','Existing inverter/battery model details'],related:['home-solar','off-grid-solar','solar-panel-cost']
-},
-{
-slug:'off-grid-solar',label:'Off-grid solar',title:'Off-Grid Solar Planning Philippines | Bright Solar',description:'Prepare an off-grid solar brief with Bright Solar. Review daily loads, low-sunlight periods and Felicity Solar equipment before a site-specific assessment.',eyebrow:'OFF-GRID SOLAR',heading:'Beyond the grid.',accent:'Plan the whole day.',intro:'An independent system has to make sense when sunlight is limited as well as when the roof is producing. We help organise the load, storage and site information needed to assess an off-grid system.',image:'/solar-equipment-transport.webp',imageAlt:'Solar equipment in transport',question:'Is there no grid, or just an unreliable one?',answer:'A property without a dependable connection needs a different design from a grid-connected home that wants selected backup. Establish what supply exists, what can be retained and what must work independently.',
-points:[{title:'List every daily load',body:'Separate equipment that runs continuously from occasional use. Include operating hours and which appliances may run together, rather than relying on a single monthly estimate.'},{title:'Plan for limited generation',body:'Storage and other backup options need to be assessed for periods of low solar output. A sunny-day energy balance alone is not a complete off-grid design.'},{title:'Bring the site constraints',body:'Access, roof or mounting area, cable routes, equipment locations and existing generator arrangements shape the assessment. Remote location does not automatically establish service availability.'}],
-sections:[{title:'Build the load inventory first.',paragraphs:['Write down each appliance, its rated power where known, and its typical hours of operation. Pumps, refrigeration and other motor-driven equipment also need attention to start-up demand. Include seasonal changes and loads you expect to add.','Where usage is uncertain, flag the uncertainty. A designer can investigate a missing load more usefully than an assumed number presented as fact. Do not attempt electrical measurements or wiring changes without a qualified person.']},{title:'Agree what can wait.',paragraphs:['Some loads may be flexible; others may be essential. Explain which appliances can be scheduled or left off during limited generation. That operational choice affects the storage and backup discussion.','Avoid treating “off-grid” as a promise of uninterrupted power. Required autonomy, equipment limits, weather assumptions and any generator integration belong in the technical proposal. The complete system must be assessed together.']},{title:'Select the system, not isolated components.',paragraphs:['Felicity Solar off-grid inverter and battery families provide options to investigate. Exact compatibility, charging configuration and supported external supplies need confirmation for the selected models. We do not choose those details from a product-family label.','Send the location, access constraints and existing equipment information with the load inventory. We assess feasibility, confirm the final design and provide the package, delivery scope and installation responsibilities in writing.']}],checklist:['Grid availability and existing generator details','Appliance power, hours and simultaneous loads','Essential versus flexible demand','Access, mounting area and proposed equipment location'],related:['hybrid-solar','solar-panel-cost','home-solar']
-},
-{
-slug:'solar-panel-cost',label:'Solar costs',title:'Solar Panel Price Philippines | Bright Solar',description:'Compare solar panel price and installation cost in the Philippines. Check 3 kW, 5 kW and 10 kW labels, equipment, site work and quote exclusions.',eyebrow:'SOLAR COSTS & QUOTATIONS',heading:'Compare the scope.',accent:'Then the price.',intro:'A panel price, an equipment bundle and a fully scoped installation are different purchases. Before comparing totals, check that each proposal covers the same job, equipment and responsibilities.',image:'/battery-units.webp',imageAlt:'Felicity Solar battery units ready for a system installation',question:'What exactly is included in the number?',answer:'A useful solar price names the equipment and the work. A headline package can leave out roof preparation, electrical modifications, connection-related work or storage requirements that become important later.',
-points:[{title:'Equipment and configuration',body:'Panel quantity and rating, inverter model, battery model and compatible configuration must be clear. A larger nameplate number does not by itself make the system more suitable.'},{title:'The work at the property',body:'Mounting, cable routes, electrical protection, access and site-specific work affect the scope. Ask what the survey has confirmed and what remains provisional.'},{title:'Connection and after-sales',body:'Check who handles documentation, utility coordination, applicable fees, warranty registration and after-sales. Record exclusions alongside the included work.'}],
-sections:[{"title": "Solar panel prices in Manila: what is being priced?", "paragraphs": ["For a Manila property, compare panel-only prices with panel-only prices, and installed-system proposals with equivalent installation scopes. Roof access, electrical work, the connection route and storage can change the total even when two quotations show the same panel capacity.", "Ask for a current, property-specific quotation with exclusions stated. Prices and service availability are confirmed for the property and agreed scope; this guide is not a package price list."]}, {"title": "3 kW, 5 kW or 10 kW: what changes in the quotation?", "paragraphs": ["First establish what the number describes. A 3 kWp or 5 kWp panel array, a 5 kW inverter and a 5 kWh battery are different specifications. Ask each provider to separate panel-array capacity, inverter power and battery energy rather than calling every figure the system size.", "A proposal described as 10 kW is not automatically twice the cost, twice the useful household generation or twice the backup duration of a 5 kW proposal. Daytime demand, available roof area, inverter selection, installation work and utility assessment determine what is suitable.", "For a 3 kW, 5 kW or 10 kW comparison, request the panel schedule, inverter rating, any battery capacity, expected generation assumptions and included electrical works side by side. A technical assessment must establish suitability; a bill total alone cannot choose between them."]},{title:'Keep panel prices separate from system costs.',paragraphs:['A solar panel is one part of the system. The inverter, mounting, protection, wiring and installation work have different roles. Adding a battery also introduces storage equipment and design requirements that are not reflected in a panel-only price.','We do not publish a fixed package figure without a current, approved scope. Tell us about the property, usage and priorities so the assessment can lead to a proposal with named equipment and clear responsibilities.']},{title:'Compare Felicity Solar models like for like.',paragraphs:['When comparing our Felicity Solar options with another proposal, use exact model references rather than brand names alone. Check the inverter’s intended application, compatible battery configuration and the proposed installation environment.','For storage, distinguish nameplate energy from the usable capacity and operating assumptions. For backup, identify the circuits and limitations. A bigger battery figure does not resolve an inverter power limit or an unsuitable configuration.']},{title:'Ask about the exclusions before committing.',paragraphs:['A quotation should say which survey findings could change the scope and who would approve any variation. Discuss roof work, electrical upgrades and utility requirements explicitly rather than assuming they are included in a single total.','Keep the written warranty terms and after-sales contact route with the proposal. Equipment warranty, installation responsibilities and operating requirements may be different matters. We confirm the technical work and agreed support in the project scope.']}],checklist:['Exact equipment models and quantities','Included installation and electrical work','Utility tasks, fees and exclusions','Warranty documents and after-sales responsibility'],related:['home-solar','solar-installation','commercial-solar','hybrid-solar'],guides:[{title:'Can solar panels run an air conditioner?',href:'/news/solar-panels-for-aircon-philippines/',summary:'Check how the appliance label, operating hours and backup requirement affect the proposal you compare.'}]
-},
-{
-slug:'solar-installation',label:'Solar installation',title:'Solar Panel Installers Philippines | Bright Solar',description:'Choose a solar package and qualified installation in the Philippines with a clear survey, named equipment, written scope, testing and handover.',eyebrow:'SOLAR PACKAGE & INSTALLATION',heading:'Choose the package.',accent:'Install it properly.',intro:'We supply solar packages and manage qualified installation from site survey and system design through testing and handover. Every proposal names the equipment, work and responsibilities included.',image:'/equipment-delivery.webp',imageAlt:'Solar equipment prepared for an installation project',question:'Who owns each part of the installation?',answer:'Bright Solar scopes and supplies the package, then manages the qualified design, installation, testing and handover. Your written proposal identifies the exact equipment, included permits, utility tasks, warranty route and after-sales contact.',
-points:[{title:'Assessment before equipment',body:'Bills, operating hours, backup priorities, roof access and future loads give our installation team a real project brief. A panel count alone does not establish a suitable system.'},{title:'Named technical scope',body:'The proposal should identify our qualified installation team, exact equipment, mounting, protection, cable routes, testing and any utility or local-government tasks. Record exclusions beside the included work.'},{title:'Documents after commissioning',body:'Keep the equipment schedule, serials, manuals, monitoring access, test records, warranties and named after-sales contacts. Handover is part of the installation scope, not an optional extra.'}],
-sections:[{title:'Build the project brief before our site survey.',paragraphs:['Bring recent bills with kWh consumption, the hours when major appliances run and any planned changes such as another air conditioner, pump or business equipment. State whether the goal is daytime grid reduction, stored energy, selected backup or independent supply.','Provide property location, roof photographs that can be taken safely, ownership or landlord approval, and known access limits. These details prepare the survey; they do not replace structural, roof or electrical inspection.']},{title:'Confirm who will install and approve the work.',paragraphs:['Your Bright Solar proposal should identify the qualified people responsible for design, electrical work, testing and documentation. The Department of Energy publishes a Solar PV Installer Registry as a reference for government entities, but the registry is not an endorsement and does not replace project due diligence.','The written scope should allocate site survey, engineering, installation, local permits, Certificate of Final Electrical Inspection where applicable, utility coordination, commissioning and any corrective work. Do not assume one total price assigns every responsibility to one company.']},{title:'Lock the exact system schedule.',paragraphs:['List the panel manufacturer, model, quantity and rating, plus the exact inverter and battery models where included. For Felicity Solar equipment, confirm the proposed models, supported configuration, operating modes and warranty documents rather than relying on the brand badge alone.','Separate panel-array capacity in kWp, inverter power in kW and battery energy in kWh. Also identify backup circuits, protection equipment and any existing generator or solar equipment that must be integrated. Similar headline sizes can describe materially different systems.']},{title:'Make handover testable.',paragraphs:['Before work starts, agree what the completed handover pack will contain. It should identify the installed models and serials, manuals, monitoring access, commissioning or test records, warranty registration evidence, as-built information where supplied and the named contact for installation and product issues.','At handover, confirm that the documents match what is physically installed. Record any outstanding utility step or corrective item with an owner and date. Do not open equipment, alter settings or carry out live testing yourself to fill a missing handover record.']}],
-checklist:['Recent bills and major-load operating hours','Roof, access, ownership and location details','Exact panel, inverter and battery schedule','Installer, permit, utility and handover responsibilities'],related:['home-solar','solar-panel-cost','commercial-solar'],guides:[{title:'Can solar panels run an air conditioner?',href:'/news/solar-panels-for-aircon-philippines/',summary:'Prepare the exact appliance and schedule information before the installer sizes around cooling.'},{title:'Solar panel maintenance owner checks',href:'/news/solar-panel-maintenance-philippines/',summary:'See which monitoring, records and safety boundaries should be clear at handover.'}],sources:[{title:'Official DOE Solar PV Installer Registry, updated 13 July 2026',url:'https://doe.gov.ph/official-doe-solar-pv-installer-registry-updated-as-of-july-13-2026'}]
-},
-{
-slug:'net-metering',label:'Net metering',title:'Solar Net Metering & Meralco Guidance | Bright Solar',description:'Understand solar net metering, import and export credits, and Meralco’s application stages. Prepare the right questions before connecting a solar system.',eyebrow:'UTILITY CONNECTION GUIDANCE',heading:'Solar on your roof.',accent:'Connected correctly.',intro:'Solar equipment and permission to connect it are separate parts of the project. Understand how on-site consumption, exported energy and utility approval fit together before committing to the system.',image:'/rooftop-solar-array.webp',imageAlt:'Rooftop photovoltaic solar panel array',question:'What does net metering actually credit?',answer:'Meralco describes net metering as a programme under RA 9513 for renewable energy facilities up to 100 kW. Excess energy exported to its grid receives a corresponding bill credit; electricity imported from the grid is still charged.',
-points:[{title:'Use electricity on site',body:'Generation can supply your property while it is available. Solar production and consumption vary, so the property may still need electricity from the grid.'},{title:'Measure imports and exports',body:'Meralco’s bi-directional meter records the electricity you import and the excess you export. Do not assume an exported kWh offsets every retail bill component on a one-for-one basis.'},{title:'Complete the connection process',body:'Technical evaluation, documentation, inspection and commissioning are separate requirements. Buying a system does not establish utility approval.'}],
-sections:[{"title": "Meralco net-metering requirements: prepare by responsibility.", "paragraphs": ["Customer documents: complete the current Net-Metering Application Form. If using an authorized representative, Meralco asks for the representative\u2019s valid ID and the required authorization documents. Use the official Documentary Requirements Checklist for the applicable phase.", "Technical information: have the qualified implementation team confirm the proposed system details. Meralco asks for an Annex Sheet where the system has multiple models or ratings of panels, inverters or batteries, or where the customer is primary-metered. Meralco may request additional supporting documents during evaluation.", "Completion documents: coordinate the Certificate of Final Electrical Inspection (CFEI) with the local government unit. Meralco supplies the Net-Metering Agreement and Fixed-Asset Boundary Document (FABD). If choosing not to install a REC meter, its published process calls for the applicable signed and notarized affidavit and waiver.", "Fees and filing: confirm which payments apply to your case and follow the current Meralco and ERC instructions. Keep payment evidence and assign responsibility for the remaining documents. Requirements and local-government procedures can differ; this checklist does not replace Meralco\u2019s current forms or approval."]},{title:'Follow the utility’s current process.',paragraphs:['Meralco’s published sequence starts with the application and required documents, then technical evaluation of the proposed connection. Its Distribution Impact Study considers whether the network can accommodate the system and whether changes may be necessary.','Further stages cover service-entrance inspection, remaining documentation and applicable payments, energisation and commissioning, and transmittal for ERC processing. Requirements depend on the project and current utility and local-government rules. Use the official checklist rather than a copied list that may become outdated.']},{title:'Do not confuse grid connection with backup.',paragraphs:['Meralco’s commissioning guidance includes an anti-islanding check: the solar PV system must disconnect during a grid outage to protect equipment and people who may come into contact with electrical lines. Ordinary grid-connected solar is not a substitute for a separately designed backup supply.','If outage power matters, discuss the compatible inverter, battery and selected backup circuits as part of a hybrid assessment. A battery does not waive the grid-safety requirements or establish permission to export.']},{title:'Confirm who handles each requirement.',paragraphs:['We assess the proposed system and confirm the technical design, installation and permit scope in writing. The utility makes the connection decision; we do not issue utility approval or claim Meralco affiliation.','Meralco guidance is relevant to properties served by Meralco. If another distribution utility serves the property, confirm its current procedure directly. Keep the system models, connection route, application responsibility and any excluded tasks clear in the written proposal.']}],checklist:['Your distribution utility and existing connection','Proposed or existing equipment details','Current official application checklist','Written allocation of documentation and technical tasks'],related:['home-solar','commercial-solar','hybrid-solar'],sources:[{title:'Meralco: solar and net metering',url:'https://www.meralco.com.ph/residential/electric-service/solar-net-metering'},{title:'Meralco: application process and grid-safety checks',url:'https://company.meralco.com.ph/advocacies/net-metering/application-process'}]
-}
+import type { SolarPage } from './solar-pages';
+
+export const additionalPages: SolarPage[] = [
+  {
+    slug: 'felicity-solar',
+    label: 'Felicity Solar range',
+    title: 'Felicity Solar Inverters & Batteries | Bright Solar',
+    description: 'Compare Felicity Solar inverters and LiFePO4 batteries for Philippine homes and businesses. See how model numbers affect power, storage and expansion.',
+    eyebrow: 'Equipment guide',
+    heading: 'Felicity Solar',
+    accent: 'inverters & batteries',
+    intro: 'Building a new solar system or adding storage to an existing one? We check how the inverter, batteries and panels will work together before you order.',
+    image: '/installed-felicity-solar-system.webp',
+    imageAlt: 'A wall-mounted Felicity Solar inverter above a battery cabinet',
+    question: 'Can two 5.12 kWh batteries perform differently?',
+    answer: 'Yes. Felicity Solar lists the same nominal energy for the LPBA48100WG1 and LPBA48100WG1-P. Their maximum discharge power differs by 1 kW. That small change in the model number can affect which appliances run together.',
+    points: [
+      {
+        title: 'Inverter power',
+        body: 'Check the continuous power available during a brownout. The figure for normal operation may differ from what the inverter can deliver on backup.',
+      },
+      {
+        title: 'Battery capacity',
+        body: 'Look for the energy you can use after allowing for reserve and system losses. A battery’s nominal capacity is the figure on its label.',
+      },
+      {
+        title: 'Solar panels',
+        body: 'Ask for the panel maker, model, rating and quantity. The designer checks that the proposed array falls within the inverter’s input limits.',
+      },
+    ],
+    sections: [
+      {
+        title: 'How to read a Felicity Solar battery datasheet',
+        paragraphs: [
+          'In the manufacturer’s LPBA series datasheet, the 5.12 kWh LPBA48100WG1 has a maximum discharge power of 6.1 kW. The 5.12 kWh LPBA48100WG1-P lists 5.1 kW. Both use lithium iron phosphate (LiFePO4) cells.',
+          'These are battery specifications. The inverter, temperature, state of charge and installation can all limit what reaches your appliances. These models illustrate how to compare a quote. We confirm local stock and the exact model for your property in writing.',
+        ],
+      },
+      {
+        title: 'Hybrid or off-grid inverter?',
+        paragraphs: [
+          'If you have a grid connection and want stored solar for evenings, consider a hybrid inverter. If you also want backup, ask which circuits it can supply and whether the changeover could interrupt your router or computer.',
+          'For a property without grid power, the inverter needs to handle the appliances you use together, including the brief extra demand when a pump starts. Tell us about any existing generator so we can check whether the proposed model supports it.',
+        ],
+      },
+      {
+        title: 'Can I add a battery later?',
+        paragraphs: [
+          'Start with the full inverter model number from your paperwork. Ask the installer to show that the manufacturer supports the proposed battery, the way the units communicate and the number of modules you plan to add.',
+          'If you already have storage, include the age and model of each unit. Check the manufacturer’s expansion rules and how adding new modules would affect the existing warranty.',
+        ],
+      },
+      {
+        title: 'What to keep with your system',
+        paragraphs: [
+          'Keep the equipment list, current datasheets, manuals, serial numbers and warranty registration together. Make a note of who handles product claims, who covers installation work and whether a callout or replacement involves extra fees.',
+        ],
+      },
+    ],
+    checklist: [
+      'Full inverter and battery model numbers, including suffixes',
+      'Manufacturer confirmation of compatibility and expansion limits',
+      'Panel count, rating, model and proposed roof layout',
+      'Written terms for installation, registration and support',
+    ],
+    related: ['hybrid-solar', 'off-grid-solar', 'solar-panel-cost', 'solar-installation'],
+    guides: [
+      {
+        title: 'How long will a Felicity Solar battery last?',
+        href: '/news/felicity-solar-battery-runtime/',
+        summary: 'Estimate runtime from usable energy and the appliances you plan to run.',
+      },
+      {
+        title: 'What does a solar warranty cover?',
+        href: '/news/solar-warranties-panels-inverters-labour/',
+        summary: 'Compare the terms for equipment, labour and callouts.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Felicity Solar LPBA battery specifications (PDF, page 2)',
+        url: 'https://doc.felicitysolar.com/Datasheet/LPBA48100WG1_LPBA48100WG1-P_LPBA48200WG1_LPBA48250WG1_Datasheet_-_English.pdf#page=2',
+      },
+    ],
+  },
+  {
+    slug: 'commercial-solar',
+    label: 'Commercial solar',
+    title: 'Commercial Solar Systems in the Philippines | Bright Solar',
+    description: 'Plan commercial solar for a shop, office or warehouse in the Philippines. Compare daytime demand, installation costs, backup and weekend output.',
+    eyebrow: 'Solar for Philippine businesses',
+    heading: 'Commercial',
+    accent: 'solar systems',
+    intro: 'An office may close on Friday while the cold store next door runs all weekend. We design and install rooftop solar around the hours your business buys power.',
+    image: '/equipment-delivery.webp',
+    imageAlt: 'Packaged solar equipment ready for delivery',
+    question: 'What happens when your business closes?',
+    answer: 'Imagine a roof producing 40 kWh on both Friday and Sunday. If the site uses 32 kWh of that solar directly on Friday and only 8 kWh on Sunday, the surplus rises from 8 to 32 kWh. How you handle that extra energy changes the value of the project.',
+    points: [
+      {
+        title: 'Shops and offices',
+        body: 'Compare an ordinary trading day with a Sunday or public holiday. Include cooling, lighting, tills and equipment left running after staff go home.',
+      },
+      {
+        title: 'Cold storage',
+        body: 'Record refrigeration use during daylight and overnight. If a brownout could spoil stock, tell us which units need backup and for how long.',
+      },
+      {
+        title: 'Warehouses and workshops',
+        body: 'List shift changes, motor starts and production peaks. A large roof can have very little electricity demand beneath it for much of the day.',
+      },
+    ],
+    sections: [
+      {
+        title: 'How to size a commercial solar installation',
+        paragraphs: [
+          'Bring recent bills and, where available, meter readings by hour or half hour. Mark quiet periods, busy months and any planned expansion. We compare those figures with expected solar production across the working week.',
+          'Ask to see how much generation the business could use directly, how much might go into storage and what happens to the rest. Without an approved export arrangement or somewhere to store the excess, some potential output may go unused.',
+        ],
+      },
+      {
+        title: 'Which bill charges could change?',
+        paragraphs: [
+          'Separate the energy you buy in kWh from any peak demand charge in kW. If your highest demand comes at 7 pm, rooftop generation during lunch may reduce energy purchases while leaving that evening peak unchanged.',
+          'For a fair comparison, ask each supplier to use the same tariff, operating calendar and export assumptions. Request a second estimate for a quieter year so you can see how the projected savings change.',
+        ],
+      },
+      {
+        title: 'Planning around staff and customers',
+        paragraphs: [
+          'For leased premises, agree roof access, responsibility for repairs and what happens when the lease ends. Flag shared meters, planned roof works and any areas where deliveries or access equipment would interrupt trade.',
+          'Our survey checks mounting space, shade, electrical supply and cable routes. Before installation, agree any shutdown window, who can authorise it and which services must keep running.',
+        ],
+      },
+      {
+        title: 'What the facilities team needs',
+        paragraphs: [
+          'The proposal should name the panels, inverter, any Felicity Solar storage and the circuits covered by backup. Check the supply phase, testing, permits, utility coordination and any work priced separately.',
+          'Choose a site contact to receive monitoring access, test records, manuals and warranty details. Agree who checks production against the forecast and who investigates a drop in output.',
+        ],
+      },
+    ],
+    checklist: [
+      'Recent bills and interval readings where available',
+      'Trading hours, weekend demand and changes to shifts or equipment',
+      'Lease terms, roof access and permitted shutdown times',
+      'Site contact, electrical supply and essential business equipment',
+    ],
+    related: ['solar-panel-cost', 'hybrid-solar', 'net-metering', 'solar-installation'],
+    guides: [
+      {
+        title: 'How trading hours affect solar savings',
+        href: '/news/business-opening-hours-solar-savings/',
+        summary: 'Compare sites that spend similar amounts on electricity at different times.',
+      },
+      {
+        title: 'Checking a roof for shade',
+        href: '/news/roof-shade-solar-site-survey/',
+        summary: 'Identify nearby buildings, trees and rooftop equipment to discuss at the survey.',
+      },
+    ],
+  },
+  {
+    slug: 'hybrid-solar',
+    label: 'Hybrid solar & batteries',
+    title: 'Hybrid Solar & Batteries in the Philippines | Bright Solar',
+    description: 'Plan a hybrid solar system in the Philippines. Estimate backup needs, see which appliances can run together and compare Felicity Solar batteries.',
+    eyebrow: 'Battery storage in the Philippines',
+    heading: 'Hybrid solar',
+    accent: 'with battery backup',
+    intro: 'Store spare solar for tonight or keep a reserve for the next brownout. We design the system around the appliances you want to run and how long you need them.',
+    image: '/installed-felicity-solar-system.webp',
+    imageAlt: 'Installed Felicity Solar inverter and battery storage',
+    question: 'How much energy do you need for a brownout?',
+    answer: 'If your essentials draw an average of 500 watts for four hours, they use 2 kWh. Add an aircon averaging 1,000 watts for the same four hours and the total rises to 6 kWh. The battery also needs to cover conversion losses and any reserve you want to keep.',
+    points: [
+      {
+        title: 'What runs together?',
+        body: 'Add up the power of appliances that may run at the same time. Pumps and compressors can demand extra power as they start.',
+      },
+      {
+        title: 'How long should it last?',
+        body: 'Multiply each appliance’s average watts by its running hours and divide by 1,000 to get kWh. Add the results for the devices you need.',
+      },
+      {
+        title: 'What stays in reserve?',
+        body: 'Using stored solar every evening can leave less for a late brownout. Ask how much charge the system can hold back for emergencies.',
+      },
+    ],
+    sections: [
+      {
+        title: 'Will the whole house have power?',
+        paragraphs: [
+          'A hybrid installation can supply selected circuits during a brownout when the equipment and electrical design support it. The system must safely isolate those circuits from the grid. Ask for a written list of which sockets, lights and appliances will work.',
+          'Start with a short list such as the fridge, Wi-Fi router, fans and a few lights. Then price a second version with one bedroom aircon. You can see the extra cost of cooling and what it does to expected runtime.',
+        ],
+      },
+      {
+        title: 'How long will a solar battery last at night?',
+        paragraphs: [
+          'Suppose a system can deliver 4 kWh to your appliances after allowing for reserve and losses. At a steady 500 W that is about eight hours. At 2 kW it is about two hours, provided the equipment can supply that much power.',
+          'Actual runtime changes as appliances cycle on and off. Ask for an estimate with the battery partly charged as well as full. A brownout can start just before sunrise or after a rainy afternoon.',
+        ],
+      },
+      {
+        title: 'Can the panels recharge the battery?',
+        paragraphs: [
+          'Look at the energy left after daytime use. If your roof produces 18 kWh one day and the house uses 14 kWh of that solar directly, at most 4 kWh remains for charging before losses. A larger battery alone cannot increase that surplus.',
+          'Check how the proposed system manages cloudy days, whether grid charging is available and what happens to the panels during an extended outage.',
+        ],
+      },
+      {
+        title: 'Adding storage to an existing system',
+        paragraphs: [
+          'Bring the full model numbers of any existing inverter and batteries. We check which Felicity Solar options are compatible, where they can be installed and whether you can add more storage later.',
+          'If your home depends on equipment that cannot tolerate a brief interruption, explain this before we specify the changeover. Ask about any additional protection or independent backup it needs.',
+        ],
+      },
+    ],
+    checklist: [
+      'Appliances and sockets you want during a brownout',
+      'Running watts and any known motor starting loads',
+      'Backup hours and whether a brief interruption is acceptable',
+      'Existing inverter and battery model numbers',
+    ],
+    related: ['home-solar', 'off-grid-solar', 'solar-panel-cost', 'felicity-solar'],
+    guides: [
+      {
+        title: 'Will solar panels work during a brownout?',
+        href: '/news/solar-panels-during-brownout/',
+        summary: 'Understand what happens to the grid connection and your backup circuits.',
+      },
+      {
+        title: 'Estimating battery runtime',
+        href: '/news/felicity-solar-battery-runtime/',
+        summary: 'See how a low starting charge or a bigger load affects the hours available.',
+      },
+    ],
+  },
+  {
+    slug: 'off-grid-solar',
+    label: 'Off-grid solar',
+    title: 'Off-Grid Solar Systems in the Philippines | Bright Solar',
+    description: 'Plan off-grid solar for a Philippine home or farm. Work out daily energy use, overnight storage and backup for cloudy days before choosing equipment.',
+    eyebrow: 'Independent power in the Philippines',
+    heading: 'Off-grid solar',
+    accent: 'for homes & farms',
+    intro: 'What needs to keep working after two wet days? We plan panels, storage and backup around the water pump, fridge, lights and other essentials your property depends on.',
+    image: '/solar-equipment-transport.webp',
+    imageAlt: 'Solar inverter and battery equipment packed for transport',
+    question: 'Do you need to go off-grid?',
+    answer: 'An off-grid system supplies the property independently of the electricity network. If you already have a connection and want to get through brownouts, compare a hybrid system first. You may only need backup for a few circuits.',
+    points: [
+      {
+        title: 'Daytime jobs',
+        body: 'If a pump fills a storage tank, you may be able to run it in daylight. Record its power, operating hours and how often the tank needs topping up.',
+      },
+      {
+        title: 'Overnight essentials',
+        body: 'List lighting, refrigeration, fans and communications separately. They draw on stored energy when the panels are no longer producing.',
+      },
+      {
+        title: 'Long rainy spells',
+        body: 'Decide how long essential services must run with little sunshine. Include any generator you already use and which tasks can wait.',
+      },
+    ],
+    sections: [
+      {
+        title: 'A daily energy budget for a small property',
+        paragraphs: [
+          'Suppose a 750 W pump runs for two hours, four 10 W lights run for five hours and a 20 W router stays on all day. They use 1.5 kWh, 0.2 kWh and 0.48 kWh respectively. Together that is 2.18 kWh per day.',
+          'This example covers only those three jobs. Add the fridge, fans, tools, other appliances and the system’s own consumption. Use measured or documented daily figures for equipment that cycles on and off.',
+        ],
+      },
+      {
+        title: 'What if the sun stays behind clouds?',
+        paragraphs: [
+          'If your essential appliances use 3 kWh a day, two days with no useful generation would require 6 kWh delivered to those appliances. The installer must also allow for losses, battery limits and reserve.',
+          'Ask how quickly the panels could recharge the battery while still supplying the property when sunshine returns. Discuss whether you need another source of power during a longer spell of poor weather.',
+        ],
+      },
+      {
+        title: 'Can the inverter start the pump?',
+        paragraphs: [
+          'A pump can use little energy over a day but draw substantial power when it starts. Record its model and what else tends to be on at that moment. The designer checks the starting demand against the inverter and battery limits.',
+          'If you plan to keep a generator, bring its model and existing paperwork. We check whether the proposed Felicity Solar equipment supports the generator and how the two supplies would work together.',
+        ],
+      },
+      {
+        title: 'What access does the installation team need?',
+        paragraphs: [
+          'Describe the road, any boat transfer, last stretch on foot and storage space for deliveries. Include the approximate distance between the proposed panels, battery location and buildings they will serve.',
+          'We confirm whether we can serve the location and what the survey, transport and installation include. Ask how maintenance or a warranty callout would work after handover.',
+        ],
+      },
+    ],
+    checklist: [
+      'Existing power sources and any generator model',
+      'Appliance watts, hours and equipment that runs together',
+      'Essential overnight loads and days of backup needed',
+      'Location, delivery access and space for panels and batteries',
+    ],
+    related: ['hybrid-solar', 'solar-panel-cost', 'home-solar', 'felicity-solar'],
+    guides: [
+      {
+        title: 'Make an off-grid appliance list',
+        href: '/news/off-grid-appliance-load-list/',
+        summary: 'Separate daily energy needs from the power needed to start equipment.',
+      },
+      {
+        title: 'How the rainy season affects solar output',
+        href: '/news/solar-output-rainy-season-philippines/',
+        summary: 'See which weather assumptions matter for an independent supply.',
+      },
+    ],
+  },
+  {
+    slug: 'solar-panel-cost',
+    label: 'Solar costs',
+    title: 'Solar Panel Prices in the Philippines | Bright Solar',
+    description: 'Compare Philippine solar panel prices for 3 kW, 5 kW and 10 kW systems. See how batteries, roof work and utility fees affect the installed cost.',
+    eyebrow: 'Philippine price guide',
+    heading: 'Solar panel prices',
+    accent: 'in the Philippines',
+    intro: 'Compare the cost of a complete installation, from the panels on your roof to the paperwork for your utility. See what changes when you add battery storage.',
+    image: '/battery-units.webp',
+    imageAlt: 'Two crated lithium iron phosphate batteries ready for delivery',
+    question: 'What does a solar package include?',
+    answer: 'A panel price covers one module. An installed system also needs an inverter, mounting, cabling, electrical protection and labour. Ask whether the total includes delivery, permits, testing, utility work and any battery backup you want.',
+    points: [
+      {
+        title: 'Panels and inverter',
+        body: 'Check the total rated panel capacity in kWp and the inverter output in kW. Ask for the number, make and model of the panels behind the package name.',
+      },
+      {
+        title: 'Battery and backup',
+        body: 'Ask for a separate price for storage in kWh and for any work to supply selected circuits during a brownout. Compare usable battery energy across quotes.',
+      },
+      {
+        title: 'Work at your property',
+        body: 'A steep roof, long cable route or switchboard upgrade can change the total. Ask which costs are fixed and which depend on the site survey.',
+      },
+    ],
+    sections: [
+      {
+        title: 'Why do quotes in Manila vary?',
+        paragraphs: [
+          'Two Manila homes might have the same bill and enough space for eight panels. One has a clear metal roof close to the inverter location. The other needs scaffolding, a longer cable route and roof repairs. Those jobs belong on separate lines in the estimate.',
+          'For a home outside Metro Manila, confirm coverage, delivery costs and the cost of a return trip for service. Check whether the final figure includes applicable taxes and how long the quotation is valid.',
+        ],
+      },
+      {
+        title: 'Comparing 3 kW, 5 kW and 10 kW systems',
+        paragraphs: [
+          'A package labelled 5 kW may describe the inverter or a rounded panel rating. With 630 W panels, five modules give 3.15 kWp, eight give 5.04 kWp and sixteen give 10.08 kWp. These are example layouts, and the survey determines which will fit.',
+          'For each size ask how much solar your property could use as it is generated. If a larger system sends most of its extra output to the grid, the value of that energy depends on the export terms your utility approves.',
+        ],
+      },
+      {
+        title: 'How to compare the installed cost per watt',
+        paragraphs: [
+          'Divide the installed price in pesos by the total panel rating in watts. For example, a hypothetical ₱252,000 installation with 5,040 W of panels works out at ₱50 per watt. This example shows the calculation only.',
+          'Use that figure to compare similar systems. If one quote includes storage or a major electrical upgrade, ask for a separate breakdown before comparing the cost per watt.',
+        ],
+      },
+      {
+        title: 'Is it worth paying extra for a battery?',
+        paragraphs: [
+          'Ask for two versions of the same proposal, one with storage and one without. Compare the difference in price with the spare daytime solar available to charge the battery and the evening grid use it could replace.',
+          'If backup is the priority, list the appliances that must run during a brownout. Check the exact inverter and battery models, including any Felicity Solar equipment, against that list before paying for extra capacity.',
+        ],
+      },
+      {
+        title: 'Which costs could come later?',
+        paragraphs: [
+          'Check who pays for permit fees, metering, any changes the utility requests and work outside the original survey. Ask how you would approve a change in writing before extra work starts.',
+          'Keep the warranty terms for panels, inverter, battery and labour. Ask who pays for diagnosis, transport and reinstallation if the manufacturer agrees to replace a part.',
+        ],
+      },
+    ],
+    checklist: [
+      'Itemised equipment models, ratings and quantities',
+      'Installation, delivery, taxes and electrical work',
+      'Permit and utility costs, exclusions and provisional prices',
+      'Warranty terms and responsibility for callouts',
+    ],
+    related: ['home-solar', 'solar-installation', 'commercial-solar', 'hybrid-solar'],
+    guides: [
+      {
+        title: 'Can solar panels run an air conditioner?',
+        href: '/news/solar-panels-for-aircon-philippines/',
+        summary: 'See how daytime and evening cooling change the package you might need.',
+      },
+      {
+        title: 'What you may still pay Meralco after solar',
+        href: '/news/meralco-bill-after-solar/',
+        summary: 'Check a savings estimate against grid imports, credits and other bill charges.',
+      },
+    ],
+  },
+  {
+    slug: 'solar-installation',
+    label: 'Solar installation',
+    title: 'Solar Panel Installation in the Philippines | Bright Solar',
+    description: 'See how Bright Solar manages solar panel installation in the Philippines, from the roof survey and equipment proposal to testing, warranties and handover.',
+    eyebrow: 'Bright Solar Philippines',
+    heading: 'Solar panel',
+    accent: 'installation',
+    intro: 'We supply the equipment and manage your installation from the first roof survey to the day our team shows you how to check your solar output.',
+    image: '/equipment-delivery.webp',
+    imageAlt: 'Packaged inverter and battery equipment outside a property',
+    question: 'Who handles the permits and connection?',
+    answer: 'Your Bright Solar proposal sets out who is responsible for design, installation, permits, utility paperwork and testing. We spell out which tasks and fees are included, which need your input and which decisions rest with the local authority or electricity provider.',
+    points: [
+      {
+        title: 'Site survey',
+        body: 'Our team checks roof condition, shade, mounting, cable routes and your electrical supply. We ask when you use power and which appliances need backup.',
+      },
+      {
+        title: 'Written proposal',
+        body: 'Review the panel layout, equipment models, cost and exclusions. Agree how to handle a necessary change before the team starts work.',
+      },
+      {
+        title: 'Testing and handover',
+        body: 'Our qualified team checks the installation and explains the controls. Keep the test records, warranty documents and support contacts together.',
+      },
+    ],
+    sections: [
+      {
+        title: 'Before the installer arrives',
+        paragraphs: [
+          'Have recent electricity bills and the operating hours of major appliances ready. Mention anything you expect to add, such as another aircon, a water pump or a new shop freezer. Tell us whether you want daytime savings, stored energy or backup during brownouts.',
+          'If you have photos taken safely from ground level, include nearby trees, buildings and roof obstructions. Check landlord or building approval and tell us about any restrictions on deliveries or access.',
+        ],
+      },
+      {
+        title: 'How to choose a solar installer',
+        paragraphs: [
+          'Ask who will design the system, supervise the electrical work and sign the test records. Request the relevant qualifications and a written breakdown of the work. The Philippine Department of Energy publishes a Solar PV Installer Registry for government projects. The department explicitly says a listing carries no endorsement.',
+          'For a grid connection, agree who will prepare technical documents, obtain local permits and arrange the Certificate of Final Electrical Inspection where required. Confirm how the team will handle any corrections requested by the utility.',
+        ],
+      },
+      {
+        title: 'What happens on installation day?',
+        paragraphs: [
+          'Before the team fits the panels, confirm the roof layout, inverter and battery locations, cable route and any planned power interruption. If you work from home, arrange an alternative for calls during that window.',
+          'Suppose you expect your home office to stay online during a brownout. Ask the team to identify the sockets for your router and computer on the backup plan. A powered desk is little help if the router is in another room on an ordinary circuit.',
+        ],
+      },
+      {
+        title: 'Before you sign off',
+        paragraphs: [
+          'Match the listed panel quantity, inverter and battery models to the handover record. Keep serial numbers, manuals, final drawings where supplied, warranty registration and any monitoring login. Ask for a demonstration of the normal display and how to report a fault.',
+          'For backup systems, have the qualified team demonstrate the agreed circuits. Record open items, the person responsible and a follow-up date. Your utility may still need to approve and commission the grid connection after the equipment is in place.',
+        ],
+      },
+    ],
+    checklist: [
+      'Recent bills and hours of use for major appliances',
+      'Property location, roof access and owner permission',
+      'Panel layout, inverter, battery and backup circuit details',
+      'Named installer, permit responsibilities and handover documents',
+    ],
+    related: ['home-solar', 'solar-panel-cost', 'commercial-solar', 'net-metering'],
+    guides: [
+      {
+        title: 'Planning solar for aircon',
+        href: '/news/solar-panels-for-aircon-philippines/',
+        summary: 'Gather the model and operating hours before the survey.',
+      },
+      {
+        title: 'Solar panel maintenance after installation',
+        href: '/news/solar-panel-maintenance-philippines/',
+        summary: 'Know what to check from the ground and when to arrange a service.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Philippine Department of Energy Solar PV Installer Registry, 13 July 2026',
+        url: 'https://doe.gov.ph/official-doe-solar-pv-installer-registry-updated-as-of-july-13-2026',
+      },
+    ],
+  },
+  {
+    slug: 'net-metering',
+    label: 'Net metering',
+    title: 'Meralco Net Metering Requirements & Credits | Bright Solar',
+    description: 'Understand solar net metering in the Philippines. Check Meralco’s application steps, documents and fees, and see how exported solar earns bill credits.',
+    eyebrow: 'Grid connections in the Philippines',
+    heading: 'Solar net metering',
+    accent: 'with Meralco',
+    intro: 'When your roof produces more power than you use, an approved net metering connection can turn the surplus into peso credits on your electricity bill.',
+    image: '/rooftop-solar-array.webp',
+    imageAlt: 'Rooftop solar panels on a metal roof',
+    question: 'How much is your exported solar worth?',
+    answer: 'Multiply eligible exports in kWh by the export rate for that billing month. For example, 50 kWh at a hypothetical ₱6 per kWh earns ₱300 in credit. Meralco bases the rate on its monthly blended generation cost, which differs from the full retail price you pay.',
+    points: [
+      {
+        title: 'Use solar at home',
+        body: 'Running appliances on solar reduces the energy you buy from the grid. Your solar monitoring app can show more generation than the bill shows as exports.',
+      },
+      {
+        title: 'Export spare energy',
+        body: 'The bidirectional meter records eligible surplus sent to the grid separately from electricity drawn from it. Look for both readings on your bill.',
+      },
+      {
+        title: 'Check your credit',
+        body: 'Compare the exported kWh and monthly credit rate with the peso credit. If you imported and exported equal amounts of energy, you may still have a balance to pay.',
+      },
+    ],
+    sections: [
+      {
+        title: 'Who can apply for Meralco net metering?',
+        paragraphs: [
+          'Under Republic Act 9513, Meralco’s programme covers qualifying renewable energy systems up to 100 kW. Your account should be in good standing and the service registered to you or supported by the required authorisation. The network review determines what your connection can accept.',
+          'If you use another distribution utility or electric cooperative, get its own checklist. Bright Solar can help define the equipment and paperwork in your proposal. Your electricity provider decides whether to approve the connection.',
+        ],
+      },
+      {
+        title: 'Which documents do you need?',
+        paragraphs: [
+          'Use Meralco’s latest application form and documentary checklist. Complete the account, provider and equipment details. If an “authorized representative” handles the filing, include their valid ID and the required authorisation.',
+          'Ask for the Annex Sheet if your panels, inverters or batteries come in more than one model or rating. Meralco also requires it for primary metered accounts.',
+          'Arrange applicable local permits and a Certificate of Final Electrical Inspection (CFEI) through your local government unit. Meralco provides the Net Metering Agreement and Fixed-Asset Boundary Document (FABD). Declining the optional Renewable Energy Certificate meter requires a notarised affidavit and waiver.',
+        ],
+      },
+      {
+        title: 'What does the application cost?',
+        paragraphs: [
+          'Meralco charges no fee to submit the application. Its guide lists a ₱1,500 Energy Regulatory Commission (ERC) application fee for the Certificate of Compliance and a residential meter cost difference of up to ₱3,000 where applicable.',
+          'Local permits, corrections or network work could add to your costs. Check your own assessment and the current official payment instructions before paying. Keep receipts with the signed documents.',
+        ],
+      },
+      {
+        title: 'When can you start exporting?',
+        paragraphs: [
+          'Meralco reviews the application, studies the impact on the network and inspects the service entrance. After any corrections, documents and applicable payments, it arranges metering, testing and commissioning. Wait for clearance before operating in parallel with the grid or exporting.',
+          'A special meter reading marks the start of net metering service. Meralco forwards the documents to the ERC for compliance processing. Keep the first bill so you can compare later imports, exports and credits.',
+        ],
+      },
+      {
+        title: 'Will net metering cover a brownout?',
+        paragraphs: [
+          'No. The installation must stop feeding the grid when the supply fails. To keep selected circuits running, discuss a hybrid system that can safely isolate those circuits and supply them from stored energy.',
+        ],
+      },
+    ],
+    checklist: [
+      'Distribution utility and name on the account',
+      'Current application form and supporting documents',
+      'Panel, inverter and battery models and ratings',
+      'Who files each document and pays each fee',
+    ],
+    related: ['home-solar', 'commercial-solar', 'hybrid-solar', 'grid-tied-solar'],
+    guides: [
+      {
+        title: 'Understanding a Meralco bill after solar',
+        href: '/news/meralco-bill-after-solar/',
+        summary: 'Trace the difference between rooftop generation, exports and credits.',
+      },
+      {
+        title: 'What happens during a brownout?',
+        href: '/news/solar-panels-during-brownout/',
+        summary: 'Find out what allows a property to keep selected appliances running.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Meralco solar eligibility, meters and bill credits',
+        url: 'https://www.meralco.com.ph/residential/energy-solutions/solar-and-renewables/solar-net-metering',
+      },
+      {
+        title: 'Meralco application forms, fees and commissioning steps',
+        url: 'https://www.meralco.com.ph/residential/energy-solutions/solar-and-renewables/re-net-metering-application',
+      },
+    ],
+  },
 ];

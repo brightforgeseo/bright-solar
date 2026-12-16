@@ -5,16 +5,14 @@ slug: off-grid-appliance-load-list
 title: "Making an Appliance Load List for an Off-Grid Property"
 metaTitle: "Off-Grid Solar Appliance Load List Before Assessment"
 description: "Learn what appliance power, hours, surge and occupancy to record before an off-grid solar feasibility review, including unknowns and no-sun needs."
-summary: "How to record appliance power, hours, surge and occupancy before an off-grid solar assessment."
+summary: "List each appliance, its running watts and when you use it. Mark the appliances that must work together after sunset."
 sourceSha256: 3bea1cef33cb78e3169bd36986feeb64fa9700f740fa9b24f838ce4e1252604f
 published: true
 ---
 
-Before an off-grid review can start, someone has to write down what the property actually uses. Not a preferred kit, not a panel count, and not a round number copied from a neighbour. The useful document is a load inventory: each appliance or circuit, how many of them, what the paperwork says they draw while running, whether a starting figure exists, how long they run, and at what time of day.
+For each appliance, record the quantity, running watts, hours of use and time of day. Two 10 W lights running for five hours use 100 Wh, or 0.1 kWh. If both are on together, they draw 20 W at that moment.
 
-An off-grid system is not connected to utility power lines. There is no distributor covering a missed pump start after sunset, and a monthly bill, if you even have an old one, does not show which loads overlapped. We help organise load, storage and site information for an off-grid solar assessment. That work begins with your list, including the lines you cannot yet complete.
-
-If the site still has a dependable grid connection and you only want selected circuits during an outage, stop here. That is [backup for a grid-connected property](/hybrid-solar/), not an independent supply. Keep this inventory for a property that has to stand on its own.
+Mark which appliances must run at the same time, especially overnight. List any known starting demand for motors and pumps separately. If your property has a grid connection and you only need power during outages, explore [backup for a grid-connected property](/hybrid-solar/).
 
 ## Write Loads Before Anyone Talks Equipment
 

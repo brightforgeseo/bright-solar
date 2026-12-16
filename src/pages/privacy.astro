@@ -1,6 +1,56 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { ShieldCheck } from '@lucide/astro';
 ---
-<SiteLayout title="Website Privacy & Local Brief Tool | Bright Solar" description="How the Bright Solar website and local assessment brief tool handle information, including downloads, third-party fonts and external reference links.">
-<section class="utility-copy"><h1>Website privacy</h1><p>This notice covers the current Bright Solar website and its local assessment brief tool. It does not describe a future enquiry service or the separate processing required to quote and deliver an installation.</p><h2>The assessment brief stays on your device.</h2><p>The form generates a text file in your browser. Its fields are not submitted to Bright Solar, stored by this tool in browser storage, or sent to our installation team. Changing the fields after generating a brief requires you to rebuild it. Reloading or leaving the page can lose your notes.</p><p>Do not enter account numbers, identity documents or other sensitive information. If you download a brief, you control where that file is stored and who receives it. Online enquiry delivery and booking are not available through this tool.</p><h2>Website requests and outside services</h2><p>Your browser requests page files and images from the website host. It also requests font files from Google Fonts. Those requests can expose technical information, including your IP address, to the service receiving them. <a href="https://policies.google.com/privacy">Read Google’s privacy policy</a> for its processing details.</p><p>Links to Meralco or other reference sites take you to separate services with their own policies. The current site does not include advertising trackers, an analytics integration or a customer-account system.</p><h2>Before any online enquiry service is added</h2><p>The responsible business contact, collection purpose, recipients, retention arrangements and enquiry-delivery terms will need to be published before the site collects enquiries. This local brief tool is not consent to receive marketing or share information beyond Bright Solar.</p><p><a href="/assessment/">Return to the brief tool</a></p></section>
+<SiteLayout title="Website Privacy and Solar Planning Tools | Bright Solar" description="Learn how the Bright Solar calculator and planning tool use your information, what may appear in your browser history and how to keep your notes private.">
+  <article class="privacy">
+    <header>
+      <div class="page-shell">
+        <p class="eyebrow">Bright Solar Philippines</p>
+        <h1>Website privacy</h1>
+        <p class="lead">You can calculate an example and make a solar plan in your browser. Neither tool sends your entries to Bright Solar or books a survey.</p>
+      </div>
+    </header>
+    <div class="page-shell layout">
+      <aside>
+        <ShieldCheck size={30} aria-hidden="true" />
+        <h2>Keep your notes private</h2>
+        <p>A city or province is enough. Leave out your street address, phone number, utility account number and other sensitive details.</p>
+        <a class="text-link" href="/assessment/">Return to the solar planner</a>
+      </aside>
+      <div class="details">
+        <section>
+          <h2>What travels in a calculator link?</h2>
+          <p>When you take an estimate from the <a class="text-link" href="/solar-calculator/">solar calculator</a> to the planner, the part of the address after the # can contain your monthly bill, electricity rate, daytime use, panel count and expected daily output per kWp.</p>
+          <p>Your browser reads those numbers to fill in an editable example. It leaves that part of the address out of the page request to the website host. The full link can still appear in your browser history, on synced devices or in a message if you share it.</p>
+          <p>To share a blank plan, use <a class="text-link" href="/assessment/">brightsolar.com.ph/assessment/</a> without any extra text after the final slash.</p>
+        </section>
+        <section>
+          <h2>What happens to your plan?</h2>
+          <p>The planner creates your brief in the current page. It does not submit the form to a server or save a copy in a Bright Solar account. You may lose your edits when you close or reload the page.</p>
+          <p>Downloading saves a text file. Copying puts your plan on the clipboard. Printing passes it to your device’s print service, where you may also have the option to save a PDF. Check where your device stores or syncs these copies, especially on a shared computer.</p>
+        </section>
+        <section>
+          <h2>Website requests and external links</h2>
+          <p>Your browser requests pages, images, scripts and fonts from the website host. The host can receive technical details such as your IP address, the page requested and the time of the request. Choosing a topic for your plan can include that topic in the page address.</p>
+          <p>Bright Solar serves its own font files. Links to Meralco, government agencies and other sources open websites that follow their own privacy policies.</p>
+        </section>
+      </div>
+    </div>
+  </article>
 </SiteLayout>
+<style>
+  .privacy header { background: #f2f6f8; padding-block: clamp(3.2rem,6.5vw,6rem); }
+  .lead { margin-top: 1.3rem; font-size: clamp(1rem,1.6vw,1.23rem); line-height: 1.7; color: #344e62; max-width: 42rem; }
+  .layout { display: grid; grid-template-columns: 28% minmax(0, 45rem); gap: 8%; padding-block: clamp(3rem,6vw,5.75rem); }
+  aside { align-self: start; border-top: 3px solid #ff992e; padding-top: 1.6rem; }
+  aside h2 { font-size: 1.5rem; margin: .95rem 0; letter-spacing: -.025em; line-height: 1.25; }
+  aside p { color: #455f73; line-height: 1.75; margin-bottom: 1.35rem; }
+  .details section + section { border-top: 1px solid #d6e1e8; padding-top: 2.25rem; margin-top: 2.25rem; }
+  .details h2 { font-size: clamp(1.6rem,2.7vw,2.2rem); line-height: 1.2; letter-spacing: -.035em; }
+  .details p { font-size: clamp(1rem,1.3vw,1.1rem); margin-top: 1.05rem; line-height: 1.85; color: #263f55; }
+  .details a { display: inline; overflow-wrap: anywhere; }
+  @media (max-width: 840px) {
+    .layout { grid-template-columns: 1fr; gap: 2.7rem; max-width: 44rem; }
+  }
+</style>

@@ -9,6 +9,7 @@ export const GET: APIRoute = async () => {
   const paths = [
     '/',
     '/assessment/',
+    '/solar-calculator/',
     '/news/',
     '/privacy/',
     ...solarPages.map((page) => `/${page.slug}/`),

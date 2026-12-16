@@ -1,21 +1,12 @@
----
----
-<section class="daylight" aria-labelledby="solar-title">
-  <div class="daylight-photo" aria-hidden="true"></div>
-  <div class="daylight-copy">
-    <p class="solar-kicker">BRIGHT SOLAR / PHILIPPINES</p>
-    <h1 id="solar-title">Your roof.<br/>Your power.<br/><span>A brighter day.</span></h1>
-    <p class="daylight-intro">Looking for solar panel installers in Manila? We supply home and commercial solar packages, match the equipment to your property and manage qualified installation through testing and handover.</p>
-    <a class="solar-action" href="/solar-installation/">Explore packages and installation <span aria-hidden="true">↗</span></a>
-    <p class="daylight-footnote">Home packages · Commercial packages · Felicity Solar equipment · Installation</p>
+<section id="power-story" class="section">
+ <div class="page-shell">
+  <div class="lesson">
+   <p class="eyebrow">A day on solar</p>
+   <h2>What powers your home after sunset?</h2>
+   <p>Move the slider through the day, then switch on the battery to see when you might need the grid.</p>
   </div>
-  <a class="photo-caption" href="#projects">See the equipment <span aria-hidden="true">↗</span></a>
-  <div class="daylight-bottom"><span>SUNLIGHT IS ONLY HALF THE STORY.</span><span>How you use it matters. ↓</span></div>
-</section>
-<section class="power-story" id="power-story" aria-labelledby="power-heading">
- <div class="story-heading"><p class="solar-kicker">01 / FOLLOW THE ENERGY</p><h2 id="power-heading">Same roof.<br/><em>Different priorities.</em></h2><p>Move through the day. See why reducing daytime grid use and keeping essential circuits running are two different design questions.</p></div>
  <div class="power-workbench">
-  <div class="power-toolbar"><span>AN ILLUSTRATED DAY</span><output id="time-output" for="sun-time">12:00 / Midday</output></div>
+  <div class="power-toolbar"><span>Power flow</span><output id="time-output" for="sun-time">12:00 / Midday</output></div>
   <div class="energy-scene" data-phase="day" data-battery="false">
    <svg viewBox="0 0 800 340" role="img" aria-labelledby="scene-title scene-description">
     <title id="scene-title">Solar energy flow through a home</title><desc id="scene-description">Illustration of rooftop solar, a home, a battery and the electricity grid. The explanation below changes with the time and battery controls.</desc>
@@ -35,20 +26,21 @@
    </svg>
   </div>
   <div class="time-control"><label for="sun-time">Move through the day</label><input id="sun-time" type="range" min="6" max="22" value="12" step="1"/><div class="time-labels"><span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span></div></div>
-  <label class="battery-toggle"><input id="battery-mode" type="checkbox"/><span class="switch-track" aria-hidden="true"></span><span>Explore a battery system</span></label>
+  <label class="battery-toggle"><input id="battery-mode" type="checkbox"/><span class="switch-track" aria-hidden="true"></span><span>Add battery storage</span></label>
   <div class="energy-explanation" aria-live="polite" aria-atomic="true"><h3 id="energy-heading">Use the sunshine while it’s here.</h3><p id="energy-copy">When generation is available, solar can supply daytime loads. Output and demand change, so the grid may still supply part of your electricity.</p></div>
-  <p class="model-note">Concept illustration, not a production forecast. Weather, shading, system size, battery charge and actual electricity use are not modelled.</p>
+  <p class="model-note">Illustration only. Actual power flow depends on the weather, system size, battery charge and electricity use.</p>
  </div>
+</div>
 </section>
-<section class="solar-finder" aria-labelledby="finder-heading">
- <div><p class="solar-kicker">02 / MAKE IT ABOUT YOUR PROPERTY</p><h2 id="finder-heading">What would you<br/>like solar to do?</h2><p>No bill upload. No made-up payback figure.<br/>Just a useful starting point.</p></div>
+<section class="section" id="enquiry"><div class="page-shell">
+ <div class="lesson" id="assessment"><p class="eyebrow">Your solar plan</p><h2>What do you want solar to do?</h2><p>Choose your priority and get a checklist for your property. You can download a plan without sharing your details.</p></div>
  <div class="finder-panel">
   <label for="solar-goal">My main priority is</label>
   <select id="solar-goal"><option value="day">Lower daytime grid use</option><option value="backup">Keep selected essentials running</option><option value="business">Power a business during opening hours</option><option value="remote">Explore power for a remote property</option></select>
-  <div aria-live="polite" aria-atomic="true"><p class="route-label">YOUR STARTING POINT</p><h3 id="route-title">Explore grid-connected solar.</h3><p id="route-copy">Match generation to when the property uses electricity. A battery is a separate decision, not an automatic extra.</p><h4>Bring these to the conversation</h4><ul id="route-checklist"><li>A recent bill showing kWh usage</li><li>Your usual daytime appliances</li><li>Roof photographs and property location</li></ul></div>
-  <a id="route-action" class="solar-action" href="/assessment/?system=home-solar">Build my assessment brief <span aria-hidden="true">↗</span></a>
+  <div aria-live="polite" aria-atomic="true"><p class="route-label">Suggested starting point</p><h3 id="route-title">Explore grid-tied solar.</h3><p id="route-copy">Use solar for appliances that run during the day. A battery can wait if daytime savings are your priority.</p><h3>What to prepare</h3><ul id="route-checklist"><li>A recent bill showing kWh usage</li><li>Your usual daytime appliances</li><li>Roof photographs and property location</li></ul></div>
+  <a id="route-action" class="button button-solar" href="/assessment/?system=home-solar">Build my solar plan</a>
  </div>
-</section>
+</div></section>
 <script>
  const time = document.querySelector<HTMLInputElement>('#sun-time')!;
  const battery = document.querySelector<HTMLInputElement>('#battery-mode')!;
@@ -58,7 +50,7 @@
   const hour=Number(time.value), stored=battery.checked;
   const phase=hour<9?'morning':hour<17?'day':hour<19?'evening':'night';
   scene.dataset.phase=phase;scene.dataset.battery=String(stored);
-  setText('time-output',`${String(hour).padStart(2,'0')}:00 / ${phase==='day'?'Midday':phase.charAt(0).toUpperCase()+phase.slice(1)}`);
+  setText('time-output',`${String(hour).padStart(2,'0')}:00 / ${phase==='day'?(hour===12?'Midday':'Daylight'):phase.charAt(0).toUpperCase()+phase.slice(1)}`);
   const copy: Record<string,string[]>={
    morning:['Your electricity use starts before peak sunshine.','Morning output depends on light and roof conditions. The grid can meet demand that solar does not cover.'],
    day:['Use the sunshine while it’s here.','When generation is available, solar can supply daytime loads. Output and demand change, so the grid may still supply part of your electricity.'],
@@ -74,10 +66,10 @@
  time.addEventListener('input',updateEnergy);battery.addEventListener('change',updateEnergy);
  const goal=document.querySelector<HTMLSelectElement>('#solar-goal')!;
  const routes:Record<string,{title:string,copy:string,checks:string[]}>={
- day:{title:'Explore grid-connected solar.',copy:'Match generation to when the property uses electricity. A battery is a separate decision, not an automatic extra.',checks:['A recent bill showing kWh usage','Your usual daytime appliances','Roof photographs and property location']},
+ day:{title:'Explore grid-tied solar.',copy:'Use solar for appliances that run during the day. A battery can wait if daytime savings are your priority.',checks:['A recent bill showing kWh usage','Your usual daytime appliances','Roof photographs and property location']},
  backup:{title:'Start with the circuits, then the battery.',copy:'Name what must keep running, how much power it needs and for how long. Whole-property backup is not the default.',checks:['The appliances or circuits that matter','Their rated power and desired running time','Space for compatible battery and inverter equipment']},
  business:{title:'Match solar to your operating day.',copy:'Opening hours and daytime demand help shape the design. Roof area alone does not tell you how much generation the business can use.',checks:['Recent bills and operating hours','Major daytime equipment and loads','Roof access and electrical supply details']},
- remote:{title:'Assess the complete off-grid load.',copy:'An independent system needs a design for periods of low generation, not just a sunny afternoon. Storage and backup options need to be considered together.',checks:['Daily appliance use and seasonal changes','Existing grid or generator access','Site conditions and autonomy requirements']}
+ remote:{title:'Assess the complete off-grid load.',copy:'An independent system needs a design for periods of low generation, not just a sunny afternoon. Allow for shorter days and longer stretches of rain.',checks:['Daily appliance use and seasonal changes','Existing grid or generator access','Site conditions and autonomy requirements']}
  };
  goal.addEventListener('change',()=>{const r=routes[goal.value];setText('route-title',r.title);setText('route-copy',r.copy);const list=document.getElementById('route-checklist')!;list.replaceChildren(...r.checks.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));});
  const routeAction=document.getElementById('route-action') as HTMLAnchorElement;
@@ -86,5 +78,47 @@
  goal.addEventListener('change',syncRoute);syncRoute();
 </script>
 <style>
-.daylight{position:relative;min-height:850px;background:#092844;color:#fff;overflow:hidden}.daylight-photo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,27,49,.96),rgba(4,27,49,.6) 49%,rgba(4,27,49,.07)),url('/rooftop-solar-array.webp') 78% 47%/cover}.daylight-copy{position:relative;max-width:1500px;margin:auto;padding:85px 6vw 130px}.solar-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;margin-bottom:28px}.daylight h1{font-size:clamp(64px,7.3vw,112px);line-height:.96;letter-spacing:-.055em;font-weight:700;max-width:900px}.daylight h1 span{color:#ffae51}.daylight-intro{max-width:500px;font-size:17px;line-height:1.8;margin:30px 0;color:#e1e9ee}.solar-action{display:inline-flex;justify-content:space-between;gap:40px;align-items:center;background:#f9a13a;color:#102b42;font-size:14px;font-weight:800;padding:19px 25px;transition:background .2s,transform .2s}.solar-action:hover{background:#ffb969;transform:translateY(-2px)}.solar-action span{font-size:24px}.daylight-footnote{font-size:12px;margin-top:24px;color:#d5e0e9}.photo-caption{position:absolute;right:5vw;bottom:115px;border-bottom:1px solid #ffffff70;padding-bottom:12px;font-size:12px}.daylight-bottom{position:absolute;bottom:0;left:0;right:0;padding:25px 6vw;border-top:1px solid #ffffff30;display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.08em;background:#08233dd9}.power-story{background:#f3f1e9;display:grid;grid-template-columns:.85fr 1.15fr;gap:7vw;padding:110px 6vw;color:#102b42}.story-heading{padding-top:40px}.story-heading h2,.solar-finder h2{font-size:clamp(40px,4.3vw,68px);line-height:1.04;letter-spacing:-.05em;font-weight:600}.story-heading em{font-family:var(--font-display);font-style:normal;font-weight:600;letter-spacing:-.04em}.story-heading>p:last-child{max-width:370px;line-height:1.8;margin-top:28px;color:#485d6c}.power-workbench{border:1px solid #b4c1c7;background:#fcfbf7;padding:26px}.power-toolbar{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.06em;font-weight:800}.power-toolbar output{font-size:12px}.energy-scene{margin:25px -10px 0;background:#e9eff0;transition:background .5s;border-radius:2px}.energy-scene svg{width:100%;height:auto;display:block}.horizon{stroke:#97a8ae;stroke-width:1}.sun-object{fill:#faab45;stroke:#faab45;stroke-width:3;transition:opacity .4s,transform .5s;transform-origin:400px 56px}.house{fill:#faf4e4;stroke:#28495f;stroke-width:2}.roof{fill:none;stroke:#29475c;stroke-width:5}.window{fill:#f8b253;stroke:#28495f;stroke-width:2}.grid-object{fill:none;stroke:#718b9a;stroke-width:3}.battery-object{fill:#dde4e5;stroke:#708897;stroke-width:2;opacity:.35;transition:opacity .4s}.battery-object path{fill:none}.solar-wire,.battery-wire,.grid-wire{fill:none;stroke:#f39d31;stroke-width:4;stroke-dasharray:7 6;animation:energy 1.4s linear infinite}.battery-wire{opacity:0}.grid-wire{stroke:#5f92ad;animation-direction:reverse}.energy-scene text{font-family:inherit;fill:#29475c;font-size:11px;letter-spacing:1px}.energy-scene[data-phase="night"]{background:#18374c}.energy-scene[data-phase="night"] text{fill:#dce5e9}.energy-scene[data-phase="night"] .sun-object,.energy-scene[data-phase="night"] .solar-wire{opacity:0}.energy-scene[data-phase="morning"] .sun-object{transform:translate(-185px,55px)}.energy-scene[data-phase="evening"] .sun-object{transform:translate(185px,55px)}.energy-scene[data-phase="evening"]{background:#f4dec7}.energy-scene[data-battery="true"] .battery-object,.energy-scene[data-battery="true"] .battery-wire{opacity:1}.energy-scene[data-phase="night"] .battery-wire{animation-direction:reverse}.time-control{margin-top:25px}.time-control label{font-size:12px;font-weight:700;display:block;margin-bottom:15px}.time-control input{width:100%;accent-color:#174e78;cursor:pointer;min-height:28px}.time-labels{display:flex;justify-content:space-between;font-size:10px;color:#536778}.battery-toggle{display:flex;align-items:center;gap:10px;margin:25px 0;cursor:pointer;font-size:13px;font-weight:700}.battery-toggle input{width:20px;height:20px;accent-color:#174e78}.switch-track{display:none}.energy-explanation{border-top:1px solid #cdd5d6;padding-top:22px;min-height:135px}.energy-explanation h3{font-size:22px;letter-spacing:-.03em}.energy-explanation p{font-size:14px;line-height:1.7;color:#485d6c;margin-top:10px}.model-note{font-size:11px;line-height:1.6;margin-top:20px;color:#536371}.solar-finder{padding:100px 6vw;background:#103756;color:white;display:grid;grid-template-columns:1fr 1fr;gap:8vw}.solar-finder>div>p:last-child{line-height:1.8;color:#cedae3;margin-top:30px}.finder-panel{border-top:1px solid #87a3b5;padding-top:24px}.finder-panel label{display:block;font-size:12px;margin-bottom:12px}.finder-panel select{width:100%;background:#fcfbf7;color:#102b42;border:0;border-radius:0;padding:18px 12px;font:inherit;font-size:15px}.route-label{color:#ffb969;font-size:10px;font-weight:800;letter-spacing:.12em;margin:30px 0 14px}.finder-panel h3{font-size:30px;line-height:1.2;letter-spacing:-.04em}.finder-panel #route-copy{line-height:1.8;color:#d0dde5;margin:18px 0}.finder-panel h4{font-size:12px;margin:25px 0 10px}.finder-panel ul{list-style:disc;padding-left:20px;font-size:14px;line-height:2;color:#d0dde5;min-height:90px}.finder-panel .solar-action{margin-top:25px}.solar-action:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e38517;outline-offset:5px}@keyframes energy{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:800px){.daylight{min-height:auto}.daylight-photo{background-position:60% center;background-image:linear-gradient(90deg,rgba(4,27,49,.92),rgba(4,27,49,.57)),url('/rooftop-solar-array.webp')}.daylight-copy{padding:65px 6vw 125px}.daylight h1{font-size:clamp(54px,11.8vw,86px)}.daylight-intro{font-size:15px;max-width:470px}.photo-caption{display:none}.daylight-bottom{font-size:9px;padding:22px 6vw}.power-story,.solar-finder{grid-template-columns:1fr;gap:40px;padding:65px 6vw}.story-heading{padding-top:0}.story-heading>p:last-child{max-width:none}.power-workbench{padding:20px}.energy-explanation{min-height:165px}.solar-finder h2{font-size:44px}}
+.page-shell{display:grid;grid-template-columns:.84fr 1.16fr;gap:8%;align-items:center}
+#power-story{background:#0b243d;color:white}
+.lesson>p:last-child{margin-top:20px;font-size:1.08rem;line-height:1.8;color:#455f73}
+#power-story .lesson>p{color:#d9e8f3}
+.power-workbench,.finder-panel{border-radius:22px;padding:clamp(25px,3vw,40px);background:white;color:#0b243d;min-width:0}
+.power-toolbar,.time-labels{display:flex;align-items:center;justify-content:space-between;font-weight:750;gap:10px}
+#time-output{font-variant-numeric:tabular-nums}
+.energy-scene{margin:18px 0;border-radius:14px;background:linear-gradient(#d7effe,#fffaf0);padding:15px 2px;transition:background .25s}
+.energy-scene svg{width:100%;overflow:visible}
+.energy-scene text{font-size:19px;fill:#0b243d;font-weight:700}
+.horizon,.grid-object,.house,.roof,.battery-object,.solar-wire,.grid-wire,.battery-wire,.window{stroke:#1e4567;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.horizon{stroke:#95acbd}.house,.battery-object{fill:white}.window{fill:#b1dcff}
+.sun-object{stroke:#ef9024;fill:#ffb443;stroke-width:5;transition:transform .35s}
+.solar-wire,.battery-wire,.grid-wire{stroke-width:6;stroke-dasharray:10 10;animation:flow 2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-80}}
+.solar-wire{stroke:#e27809}.battery-wire{stroke:#188363}.grid-wire{animation-direction:reverse}
+[data-battery=false] :is(.battery-object,.battery-wire){opacity:.25;animation:none}
+[data-phase=morning] .sun-object{transform:translate(-190px,36px)}
+[data-phase=evening] .sun-object{transform:translate(160px,36px)}
+[data-phase=evening],[data-phase=morning]{background:linear-gradient(#ffce8e,#fff7e4)}
+[data-phase=night]{background:#193c5d}
+[data-phase=night] .sun-object{opacity:0}
+[data-phase=night] .solar-wire{opacity:.18;animation:none}
+[data-phase=night] :is(.grid-object,.grid-wire,.roof){stroke:#9ebdd9}
+[data-phase=night] text{fill:white}
+[data-phase=night] .window{fill:#ffc04b}
+[data-battery=true]:not([data-phase=day]) .battery-wire{animation-direction:reverse}
+.time-control label,.battery-toggle,.finder-panel label{font-weight:700}
+.time-control input{display:block;width:100%;height:30px;accent-color:#cd6207}
+.time-labels,.model-note{color:#546b7d;font-size:.83rem}
+.battery-toggle{display:flex;align-items:center;gap:10px;margin:17px 0;cursor:pointer;font-size:.98rem}
+.battery-toggle input{appearance:none;width:46px;height:26px;border-radius:40px;background:#63798c;padding:4px}
+.battery-toggle input:before{display:block;content:'';width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .22s}
+.battery-toggle input:checked{background:#006f5e}.battery-toggle input:checked:before{transform:translateX(20px)}
+.switch-track{display:none}.energy-explanation{border-top:1px solid #dae5ec;padding:20px 0 12px}
+.energy-explanation h3{font-size:1.22rem}.energy-explanation p,.finder-panel p{margin-top:8px;color:#455f73}
+#enquiry{background:#f2f6f8}.finder-panel{border:1px solid #d9e4ec}
+.finder-panel select{display:block;max-width:100%;width:100%;font-size:1rem;padding:12px 42px 12px 14px;border:1px solid #91a7b7;margin:10px 0 24px;border-radius:10px;white-space:normal}
+.finder-panel .route-label{font-size:.85rem;margin-bottom:8px;font-weight:650}
+.finder-panel h3:not([id]){font-size:1rem;margin:20px 0 8px}
+.finder-panel ul{list-style:disc;padding-left:20px;margin-bottom:24px;color:#455f73}
+@media(max-width:860px){.page-shell{grid-template-columns:1fr;gap:30px}.energy-scene text{font-size:23px}}
+@media(max-width:520px){.power-workbench,.finder-panel{padding:20px 16px}.power-toolbar{font-size:.88rem}.energy-scene text{font-size:25px}.energy-scene{margin:14px -5px}}
 </style>

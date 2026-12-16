@@ -5,16 +5,14 @@ slug: solar-panel-maintenance-philippines
 title: "Solar Panel Maintenance in the Philippines: What Owners Should Check"
 metaTitle: "Solar Panel Maintenance Philippines: Owner Checks"
 description: "Know what to monitor, what to check safely from ground level, when to call your installer and which solar maintenance records to keep."
-summary: "A safe owner routine for monitoring, visible changes, maintenance records and professional escalation."
+summary: "Check your monitoring records regularly and note visible changes from ground level. Leave roof and electrical work to qualified professionals."
 sourceSha256: 9f41164ca12cd6a785262ebc6c8ba09d0df76831b7af0d97d3f6388e0c12e38a
 published: true
 ---
 
-A useful solar panel maintenance routine starts with knowing what your system normally does. If generation changes or an alert appears, that history gives your installer something to investigate. A cleaning appointment booked without checking the monitoring portal may not address the reason you noticed a problem.
+Start with your monitoring app and the equipment manual. Compare daily generation with earlier days that had similar weather. From ground level, look for changes such as a new branch shading part of the roof.
 
-Maintenance should start with monitoring data, visible changes and the exact equipment manuals, not a fixed cleaning calendar.
-
-For a Philippine household, the owner’s role is to notice changes safely, preserve the evidence and recognise when professional inspection is needed. Roof work and electrical diagnosis belong with qualified people. We help households understand their equipment documents and prepare questions for the responsible installer or warranty contact, rather than provide maintenance work.
+If readings stay unusually low or an alert appears, save a screenshot and note the date. Share those details with your installer before arranging an inspection. Leave roof work and electrical checks to qualified professionals.
 
 ## Start With Your Production Baseline
 

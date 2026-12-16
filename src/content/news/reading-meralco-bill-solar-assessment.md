@@ -5,12 +5,14 @@ slug: reading-meralco-bill-solar-assessment
 title: "Reading Your Meralco Bill Before a Solar Assessment"
 metaTitle: "Read Your Meralco Bill Before a Solar Assessment"
 description: "See which Meralco bill fields help a home solar assessment. Use billing-period kWh and daytime use, not the peso total, before you compare a quotation."
-summary: "Which Meralco bill fields help a home solar assessment, and why the peso total is the wrong starting point."
+summary: "Your Meralco bill shows how much electricity you use. A few notes about your daily routine show how much of it falls in daylight."
 sourceSha256: f59a8e1952336aff16a1066d2ba8263fae0e0d720651e8558d2511d0369b8f91
 published: true
 ---
 
-The figure you pay this month is the one that catches the eye. For a solar conversation, it is the wrong starting point. A home assessment needs the energy the house actually used in a dated billing period, and a plain note of when the larger appliances run. The peso total mixes that energy with rates and charges that move from cycle to cycle. When you read a Meralco bill for solar with those two jobs in mind, you bring inputs that describe the house instead of a payment that cannot size anything.
+Look for Billing Period and Actual Consumption on your Meralco bill. Divide the kWh by the number of days in the period. For example, 600 kWh over 30 days works out at 20 kWh a day.
+
+Then note when you run your largest appliances. An air conditioner that runs from noon to 4 pm can use electricity as your panels generate it. The same unit running at bedtime draws on the grid or stored energy.
 
 ## Start With The Billing Period And Actual Consumption
 

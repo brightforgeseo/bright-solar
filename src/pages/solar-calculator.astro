@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Calculator from '../components/Calculator.astro';
+---
+<SiteLayout title="Solar Calculator Philippines | Panel Size & Savings" description="Estimate solar output and monthly electricity savings in pesos. Adjust your bill, daytime use, panel count and rate for a Philippine home or business.">
+ <Calculator full/>
+ <section class="examples section">
+  <div class="page-shell">
+   <div><p class="eyebrow">Worked example</p><h2>Same bill, different savings</h2></div>
+   <div>
+    <p>Take two homes with an ₱8,000 bill and eight 630 W panels each. That gives each roof 5.04 kWp of panel capacity. At 3.6 kWh per kWp a day, both produce about 544 kWh over 30 days.</p>
+    <h3>Aircon on after work</h3>
+    <p>With only 25% of electricity used in daylight, the first home uses about 133 kWh directly from the roof in this example. At ₱12 per kWh, that offsets around <strong>₱1,600</strong> in grid purchases.</p>
+    <h3>Aircon on in the home office</h3>
+    <p>The second home uses 60% in daylight. Using the same 80% overlap assumption, it uses about 320 kWh of solar power directly and offsets <strong>₱3,840</strong>. Try both percentages above with the default bill and panel count.</p>
+    <h3>Where does the remaining energy go?</h3>
+    <p>A <a href="/hybrid-solar/">hybrid system with a battery</a> can store some surplus. Approved exports can earn <a href="/net-metering/">net metering credits</a>. Without storage or permission to export, the inverter may limit production.</p>
+    <p>For a closer estimate, check the actual consumption line on your <a href="/news/reading-meralco-bill-solar-assessment/">Meralco bill</a>. Commercial demand charges and changing electricity rates need a separate review.</p>
+    <a href="/solar-panel-cost/" class="button button-ink">Compare installed solar prices</a>
+   </div>
+  </div>
+ </section>
+</SiteLayout>
+<style>
+.examples{background:#f2f6f8}
+.examples .page-shell{display:grid;grid-template-columns:1fr 1.6fr;gap:8%}
+.examples p:not(.eyebrow){line-height:1.85;font-size:1.06rem;color:#38566e;margin-bottom:20px}
+h3{margin:32px 0 12px}
+p a{color:#0b3758;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.button{margin-top:20px}
+@media(max-width:760px){.examples .page-shell{grid-template-columns:1fr;gap:30px}}
+</style>

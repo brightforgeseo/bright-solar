@@ -4,15 +4,15 @@ job: 4036
 slug: felicity-solar-battery-runtime
 title: "Felicity Solar Batteries: What Determines Appliance Runtime?"
 metaTitle: "Felicity Solar Battery Runtime: What Determines Appliance Hours"
-description: "Same kWh labels can run appliances for different hours. See how usable capacity, load duty and inverter limits shape Felicity Solar battery runtime, and which documents to send us."
-summary: "What actually determines appliance hours on a Felicity Solar battery, beyond the kWh label."
+description: "Estimate how long a Felicity Solar battery could power your appliances. Check usable energy, reserve settings and inverter limits before comparing models."
+summary: "Your usable battery energy and the appliances running together determine how long you can keep the lights on."
 sourceSha256: 60b08c43923f15fb904f25c775bc895251edc402e9cf9ce40b86d27eedfef08e
 published: true
 ---
 
-A kilowatt-hour figure on a battery tells you how much energy the pack is rated to hold. It does not tell you how long a fridge, a lighting circuit or a modem will stay on when you need stored power. Felicity Solar battery runtime is an outcome of usable energy, the appliances you actually run, how full the battery is when you start, and the inverter’s power limits. Two packs with the same advertised capacity can therefore support different hours of use.
+To estimate runtime, divide the energy available to your appliances in kWh by their average combined demand in kW. For example, if a system can deliver 4 kWh after allowing for the battery reserve and conversion losses, a steady 500 W load would run for about eight hours.
 
-We sell Felicity Solar brand products and help you clarify what storage is for before anyone treats a label as a promise. The useful comparison is not which sticker looks larger. It is which limits apply to the exact battery and inverter on a quotation, and which appliances those limits have to serve.
+For a Felicity Solar battery, check the exact model, starting charge and reserve settings. The inverter must also handle brief peaks, such as a fridge compressor starting while other appliances are running.
 
 ## Why The Capacity Label Is Not Runtime
 

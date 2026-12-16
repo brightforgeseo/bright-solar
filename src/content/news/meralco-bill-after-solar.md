@@ -5,14 +5,14 @@ slug: meralco-bill-after-solar
 title: "Why Your Meralco Bill May Not Fall to Zero After Solar"
 metaTitle: "Why Your Meralco Bill May Not Fall to Zero After Solar"
 description: "Direct solar use, remaining imports and generation-based Meralco export credits explain why a charge can remain even when exported energy is recorded."
-summary: "Why a Meralco bill can remain after solar, including direct use, remaining imports and generation-based credits."
+summary: "Solar can cut the electricity you buy from Meralco while leaving charges for evening use and other parts of your bill."
 sourceSha256: 6e54a482dc9d8782aedfe5f857b30960df34836646156cbcb7313b32a349fcdb
 published: true
 ---
 
-You expected the peso line to go quiet once the panels were producing. Export is on the meter. Generation happened. A charge is still there. A Meralco bill after solar panels can look like a failure when it is actually showing three different effects on one statement: electricity the house used from the roof as it was generated, electricity still imported when the roof was not covering the load, and credits created only from energy that left the property.
+You can still owe Meralco money after installing solar because your home buys electricity whenever the panels and any battery fall short. Under net metering, export credits are based on the generation charge, so they may cover only part of the bill.
 
-Electricity you use directly from solar and electricity you export are not the same bill benefit.
+For example, you might export 5 kWh at midday and buy 5 kWh back to cool the bedrooms at night. Those quantities match, but the peso credit and the cost of the imported electricity can differ.
 
 ## Direct Use Shrinks Imports; Export Creates Credits
 

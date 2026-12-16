@@ -1,0 +1,44 @@
+---
+const {compact=false}=Astro.props;
+const examples=[
+ ['3 kWp','Grid-tied','₱150,000','₱200,000'],
+ ['5 kWp','Grid-tied','₱230,000','₱300,000'],
+ ['8 kWp','Grid-tied','₱330,000','₱420,000'],
+ ['10 kWp','Grid-tied','₱400,000','₱550,000'],
+ ['5 kWp','Hybrid with 10 to 16 kWh battery','₱300,000','₱450,000']
+];
+---
+<section class="price-section section" id="prices">
+ <div class="page-shell price-wrap">
+  <div>
+   <p class="eyebrow">Philippine price guide</p>
+   <h2>{compact?'How much do solar panels cost?':'Installed solar system prices'}</h2>
+   <p>A 5 kWp grid-tied system typically costs ₱230,000 to ₱300,000 installed. With a hybrid inverter and battery, the example range rises to ₱300,000 to ₱450,000.</p>
+   {!compact&&<p>A single 550 to 620 W panel costs about ₱5,500 to ₱9,500 before installation. Multiplying that by the panel count leaves out the inverter, mounting, wiring and labour.</p>}
+   <a class="text-link" href={compact?'/solar-panel-cost/':'/solar-calculator/'}>{compact?'Read the full price guide':'Estimate monthly savings'}</a>
+  </div>
+  <div>
+   <table>
+    <caption>Philippine market examples · December 2026</caption>
+    <thead><tr><th scope="col">Size</th><th scope="col">System</th><th scope="col">Installed cost</th></tr></thead>
+    <tbody>{examples.map(([size,kind,min,max])=><tr><th scope="row">{size}</th><td>{kind}</td><td><span>{min}</span> to <span>{max}</span></td></tr>)}</tbody>
+   </table>
+   <p class="credit">Based on the <a href="https://solarinstallers.ph/guides/solar-panel-price-philippines/">SolarInstallers.ph price guide</a>. These are independent estimates. Bright Solar quotes each property separately after a survey.</p>
+  </div>
+ </div>
+</section>
+<style>
+.price-section{background:#f2f6f8}
+.price-wrap{display:grid;grid-template-columns:1fr 1.44fr;align-items:center;gap:7%}
+.price-wrap>div{min-width:0}
+.price-wrap p:not(.eyebrow){margin:20px 0;color:#455f73;line-height:1.85}
+table{width:100%;text-align:left;line-height:1.45;font-size:.97rem}
+caption{text-align:left;margin-bottom:12px;color:#435d72;font-weight:650;font-size:.85rem}
+thead{background:#0c2b47;color:white;font-size:.88rem}thead th:first-child{border-radius:12px 0 0 0}thead th:last-child{border-radius:0 12px 0 0}
+th,td{padding:17px 15px}tbody{background:white}
+th:first-child{white-space:nowrap}td:last-child,th:last-child{text-align:right;font-weight:700}
+td span{white-space:nowrap}tbody tr{border-bottom:1px solid #dae3e9}
+.credit{font-size:.87rem}.credit a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:950px){.price-wrap{grid-template-columns:1fr;gap:36px}}
+@media(max-width:600px){table{font-size:.86rem}th,td{padding:14px 8px}thead{font-size:.8rem}td:last-child{width:38%}th:first-child{white-space:normal}}
+</style>

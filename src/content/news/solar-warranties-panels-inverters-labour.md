@@ -5,14 +5,14 @@ slug: solar-warranties-panels-inverters-labour
 title: "Solar Warranties: Who Covers Panels, Inverters and Labour?"
 metaTitle: "Solar Warranties: Who Covers Panels, Inverters and Labour?"
 description: "Check who covers panels, inverters and labour before you sign. Separate equipment paper from workmanship, and name claim contacts and excluded costs."
-summary: "How to separate panel, inverter and labour cover before signing a solar proposal."
+summary: "The company replacing a faulty inverter may cover the part while leaving you to pay for labour and transport."
 sourceSha256: dc018ddb8bec5209b39cb8c80ffe37c38418bfef5b025be930732af0cc5be010
 published: true
 ---
 
-A panel that stops delivering, an inverter that faults, and a roof penetration that weeps after rain are not one claim. They sit on different pieces of paper, often with different named companies and different costs left outside the cover. If you treat the quotation total as a single promise that “solar is under warranty,” you still will not know who to call, or whether labour, removal, freight or a site visit is included.
+Check the written warranty for each panel and inverter, then read the installer’s workmanship terms. Ask for a named contact for each claim and a list of costs you would have to pay.
 
-We help buyers understand solar quotation scope and ask the right product and installation support questions before committing. The decision is practical: who should you contact for each kind of failure, and which exclusions matter while you can still change the agreement. Equipment documentation and installation obligations need to be read separately. 
+For example, a manufacturer might supply a replacement inverter while the installer charges for removal and refitting. A leak around a roof mounting point could fall under a separate workmanship agreement.
 
 ## Separate Equipment Documents From Installation Obligations
 

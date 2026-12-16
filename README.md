@@ -6,11 +6,11 @@ A responsive Bright Solar website for Philippine home, commercial, hybrid, batte
 
 - Approved Bright Solar blue-and-orange identity
 - Five supplied project and equipment photographs
-- Current Felicity Solar panel, inverter and LiFePO4 battery families
-- Residential, commercial, hybrid and off-grid system routes
+- Felicity Solar equipment guidance with model-specific references
+- Residential, commercial, grid-tied, hybrid and off-grid system routes
 - Practical bill, roof, electrical and connection assessment guidance
 - Clear Bright Solar package, installation and handover responsibilities
-- Local assessment brief tool for package and installation preparation
+- Interactive savings calculator, appliance load examples and local assessment plans
 - Mobile navigation and FAQ interactions
 - SEO and privacy/source-claim QA scripts
 
@@ -23,22 +23,11 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4322
 ```
 
-With the production preview running:
+See [release checks and search targets](LAUNCH-CHECKLIST.md) for the current page inventory, estimator assumptions, QA commands and production verification steps.
 
-```bash
-node scripts/interaction-qa.mjs
-node scripts/a11y-qa.mjs
-python scripts/seo-qa.py
-python scripts/privacy-source-qa.py
-```
+## Enquiries and illustrations
 
-## Before public launch
-
-- Add the verified Bright Solar phone number, email and confirmed service areas.
-- Connect the enquiry form to a secure CRM, email platform or API.
-- Add the final privacy policy and terms.
-- Configure the live domain, canonical URL, Open Graph image and production analytics.
-- Confirm current equipment availability, exact model compatibility, warranty route and implementation scope for every customer proposal.
+The planner runs on the device. Visitors can edit, copy, print and download notes. There is no enquiry endpoint. Do not report a lead from this action. The main home and business images are illustrative. The gallery contains the original five supplied photographs.
 
 ## Commercial and technical boundary
 

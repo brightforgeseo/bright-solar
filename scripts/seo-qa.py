@@ -78,7 +78,8 @@ checks = {
     'lang': parser.lang,
     'viewport_present': 'viewport' in parser.meta,
     'open_graph_present': all(key in parser.meta for key in ['og:title', 'og:description', 'og:type']),
-    'superseded_brand_absent': 'solara' not in html.lower(),
+    # The legitimate source globalsolaratlas.info contains this substring.
+    'superseded_brand_absent': 'solara' not in html.lower().replace('https://globalsolaratlas.info/', ''),
     'private_partner_absent': 'arutcurtsa'[::-1] not in html.lower(),
     'canonical': 'https://brightsolar.com.ph/' if 'rel="canonical" href="https://brightsolar.com.ph/"' in html else None,
 }

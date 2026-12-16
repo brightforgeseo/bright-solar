@@ -4,15 +4,15 @@ job: 4035
 slug: roof-shade-solar-site-survey
 title: "Roof Shade and Solar: What to Check Before a Site Survey"
 metaTitle: "Roof Shade Checks Before a Solar Site Survey"
-description: "Prepare safe, dated roof and shade notes before a solar survey in the Philippines. See what to photograph from the ground and what only a professional can decide."
-summary: "Safe, dated roof and shade notes to gather before a solar site survey in the Philippines."
+description: "Learn how to record roof shade from ground level, when to take photos and what to ask your installer before a solar site survey in the Philippines."
+summary: "A few timed photos from ground level can show an installer where shade moves across your roof during the day."
 sourceSha256: 202a99a2ce6a581635a7669fb36438e3cb8ae1a79adcfa7cfc7d31ef8421f8f6
 published: true
 ---
 
-A later site survey is only as sharp as the information it starts with. You do not need to climb anything, open an electrical enclosure, or decide whether a roof can carry equipment. You do need a clear picture of what already stands between the sun and the roof, when that happens, and who can approve work on the property. Those notes do not replace a qualified roof or electrical assessment. They stop the first conversation from guessing.
+Note what shades your roof, which area it covers and when. From a safe spot on the ground, take a morning photo and another in the afternoon. Record the date and time of each.
 
-We help households prepare those inputs: roof photographs taken from a safe place, visible shade, and access information. The same preparation helps a business put operating hours and roof rights into one brief. In both cases the job is observation, not a design.
+A neighbour’s wall might shade the lower edge of your roof at 9 am while a tree shades the opposite end by 3 pm. Both photos help an installer decide where to check for shade during the survey. Leave roof access and structural checks to the survey team.
 
 ## Record Shade From a Safe Place
 

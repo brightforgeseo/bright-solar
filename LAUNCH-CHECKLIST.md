@@ -1,50 +1,39 @@
-# Bright Solar launch checklist
+# Bright Solar Philippines release checks
 
-## Implemented locally
+This version keeps all existing public routes, adds the grid-tied solar guide and savings calculator, and builds 25 indexable pages plus a noindex 404 page. The canonical origin is https://brightsolar.com.ph. The separate review preview is private.
 
-The homepage links to six distinct routes: `/home-solar/`, `/commercial-solar/`, `/hybrid-solar/`, `/off-grid-solar/`, `/solar-panel-cost/` and `/net-metering/`. Each includes Felicity Solar product-range context, a decision tool and links to related pages. `/assessment/` builds and downloads a local brief. It does not send an enquiry. `/privacy/` describes that behaviour.
+## Search targets
 
-## Passed checks for this expansion
+Use this map when reviewing Philippine organic queries in Search Console. It is a set of editorial targets. Search volume and current positions have not been measured here.
 
-- Astro type check: zero errors, warnings or hints.
-- Static build: ten pages, including `/felicity-solar/`.
-- All six route decision controls tested, including invalid raw-load input.
-- Homepage slider, battery mode, four goals and assessment routing tested at 390, 768 and 1440 pixels.
-- Full-site Chromium and automated WCAG A/AA scan: 20 page/viewport combinations, no reported violations, overflow, broken images or JavaScript exceptions.
-- Six new routes also checked at 320 pixels.
-- Internal links: 248 links checked against ten generated pages, including target fragments; no missing targets.
-- Local brief creation/download and no fake send confirmation tested.
-- SEO and privacy source checks passed.
-- Independent bounded expansion code/security review passed. This is not public-launch approval.
-- npm audit: zero reported vulnerabilities after lockfile update.
+| Main search intent | Preferred URL | Primary action |
+| --- | --- | --- |
+| Solar panels Philippines, solar power Philippines | / | Compare how systems work |
+| Solar panel price Philippines, installed 3 kW, 5 kW and 10 kW package costs | /solar-panel-cost/ | Compare dated peso examples and quote inclusions |
+| Solar panel installation Philippines, solar installers | /solar-installation/ | Check survey and handover responsibilities |
+| Residential solar systems, solar panels for home | /home-solar/ | Match use to daylight |
+| Commercial solar systems, business rooftop solar | /commercial-solar/ | Compare schedules with production |
+| On-grid solar, grid-tied solar without batteries | /grid-tied-solar/ | Compare grid imports, exports and curtailment |
+| Hybrid solar Philippines, solar battery backup | /hybrid-solar/ | Estimate appliance energy for a brownout |
+| Off-grid solar systems for homes and farms | /off-grid-solar/ | Prepare a daily load inventory |
+| Felicity Solar inverters and batteries | /felicity-solar/ | Check model compatibility |
+| Meralco net metering requirements and credits | /net-metering/ | Check the application stage |
+| Solar calculator Philippines, solar savings calculator | /solar-calculator/ | Change inputs and prepare a local plan |
+| Solar aircon, brownouts, bills, warranties and rainy season questions | /news/ and the individual guides | Answer each question and link to the relevant system |
 
-## Launch remains blocked
+## Checks before release
 
-1. Confirm the public domain and hosting target. Set Astro's `site` option in `astro.config.mjs` to that confirmed origin, then verify canonical URLs, social URLs, crawl directives and sitemap on the actual deployed origin.
-2. Supply the approved business contact and enquiry destination. Implement delivery, appropriate privacy/consent controls and spam protection, then verify receipt end to end. The current local brief tool is not lead delivery.
-3. Confirm the currently offered Felicity Solar models and supporting documentation. The old homepage's numeric panel, inverter and battery ranges remain supplied legacy copy, not independently verified current stock or model specifications.
-4. Confirm geographical service coverage and responsibility for technical design, installation and after-sales before expanding those claims.
-5. Run final HTTPS, live navigation, form delivery and performance checks on the public site. Repository CI and localhost checks do not prove deployment.
+- Run `npm ci`, `npm run check`, `npm run build`, `npm run qa:seo` and `npm run qa:privacy`.
+- On Node 24, run `node scripts/estimate-qa.mjs`. Use `node --experimental-strip-types scripts/estimate-qa.mjs` on Node 22.
+- Install `scripts/requirements-qa.txt` for Python and run `python scripts/technical-seo-qa.py --out .qa-report.json` after building. Keep the generated report outside the published directory.
+- Check the home and commercial views, navigation by keyboard, calculator resets, battery examples, mobile layout, article filters and checklist progress. Confirm the correct system and amounts carry into the downloadable plan.
+- The two new rooftop images are conceptual illustrations. Only the original project and equipment photographs appear in the installation gallery.
+- Market prices are dated third-party examples, separate from Bright Solar pricing. Review the source, current regulations, product specifications and availability when updating the site.
+- The assessment remains a browser-only tool. Before enabling online enquiries, confirm the business contact and where leads should go, publish the correct privacy terms and verify successful delivery and failure handling. Confirm service areas before adding local pages or service-area claims.
 
-## Reproduce local QA
+## After production deployment
 
-Run `npm ci`, `npm run check` and `npm run build`. Start `npm run preview -- --host 127.0.0.1 --port 4322` in a separate process. Then run:
-
-```sh
-npm run qa:seo
-npm run qa:privacy
-node scripts/gap-qa.mjs
-node scripts/daylight-qa.mjs
-node scripts/routes-qa.mjs
-node scripts/planner-qa.mjs
-node scripts/brief-qa.mjs
-node scripts/navigation-qa.mjs
-node scripts/site-browser-qa.mjs
-npm audit
-```
-
-Browser scripts require a Chromium executable. Most accept `CHROME_PATH`; the existing daylight script uses `/opt/google/chrome/chrome`. Automated accessibility checks supplement, but do not replace, manual accessibility testing.
-
-## Article work
-
-A separate local research plan proposes ten supporting topics. No articles were written or published in this expansion. Long-tail volumes have not been measured; priorities reflect buyer usefulness, not traffic forecasts. Product-specific articles require the confirmed offered model list and matching manufacturer evidence first.
+- Check HTTPS, the preferred hostname, redirects, real 404 status, robots.txt and sitemap.xml on the production domain.
+- Check the two new URLs and updated service pages in Search Console. Inspect their rendered HTML and verify Google's selected canonical.
+- Record non-brand Philippine clicks, impressions, click-through rate and average position by query and landing page for 28 days before release. Compare equivalent windows after recrawling, segment by device and check for overlapping pages.
+- When contact delivery is connected, verify enquiries from end to end before treating them as conversions. Calculator use and file creation alone do not represent a lead.

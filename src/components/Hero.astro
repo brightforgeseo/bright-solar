@@ -1,0 +1,73 @@
+---
+import {House, Building2, Calculator, Sun} from '@lucide/astro';
+---
+<section class="hero" aria-labelledby="solar-title" data-view="home">
+  <img class="scene home" fetchpriority="high" src="/solar-home.webp" srcset="/solar-home-sm.webp 1080w, /solar-home.webp 1921w" sizes="(max-width:640px) 150vw, 100vw" alt="" width="1921" height="819"/>
+  <img class="scene work" fetchpriority="low" src="/commercial-roof.webp" alt="" width="1280" height="853"/>
+  <div class="page-shell">
+    <div class="hero-copy">
+      <p class="tag"><Sun size={21} stroke-width={2} aria-hidden="true"/> Solar panel installation</p>
+      <h1 id="solar-title">Solar power for<br/><span>the Philippines.</span></h1>
+      <p class="intro" aria-live="polite">Run your aircon on sunshine. Add battery backup for brownouts. We design and install solar around the way your home uses power.</p>
+      <div class="actions">
+       <a href="#calculator" class="button button-solar"><Calculator size={20} aria-hidden="true"/>Estimate my savings</a>
+       <a href="/home-solar/" class="button outline-light">Explore home solar</a>
+      </div>
+    </div>
+    <div class="scene-controls" role="group" aria-label="Choose property type">
+      <button type="button" aria-pressed="true" data-property="home"><House size={17} aria-hidden="true"/>Home</button>
+      <button type="button" aria-pressed="false" data-property="business"><Building2 size={17} aria-hidden="true"/>Business</button>
+    </div>
+  </div>
+</section>
+<script>
+ const hero = document.querySelector<HTMLElement>('.hero')!;
+ const intro = hero.querySelector<HTMLElement>('.intro')!;
+ const residential = intro.textContent;
+ const link = hero.querySelector<HTMLAnchorElement>('.outline-light')!;
+ const buttons = hero.querySelectorAll<HTMLButtonElement>('[data-property]');
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+   const business=btn.dataset.property==='business';
+   hero.dataset.view=btn.dataset.property;
+   buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+   intro.textContent=business?'Put your roof to work during trading hours. We design commercial solar around your cooling, machinery and weekday demand.':residential;
+   link.href=business?'/commercial-solar/':'/home-solar/';
+   link.textContent=business?'Commercial solar':'Explore home solar';
+   const plan=document.querySelector<HTMLAnchorElement>('#use-plan');
+   if(plan) plan.search='?system='+(business?'commercial-solar':'home-solar');
+   const full=document.querySelector<HTMLAnchorElement>('#full-calc');
+   if(full) full.search=business?'?system=commercial-solar':'';
+ }));
+</script>
+<style>
+.hero{position:relative;isolation:isolate;background:#091f34;color:white;overflow:hidden}
+.scene,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .6s;object-position:60% center}
+.hero:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(4,23,41,.93),rgba(7,29,49,.79) 27%,rgba(9,32,54,.53) 46%,rgba(8,22,36,0) 70%),linear-gradient(0deg,#05152562,transparent 30%)}
+.hero[data-view=home] .work,.hero[data-view=business] .home{opacity:0}
+.hero[data-view=business]:before{background:linear-gradient(90deg,#041729f7,#071d31c9 37%,#09203600 82%),linear-gradient(0deg,#05152572,transparent 30%)}
+.hero .page-shell{position:relative;display:flex;align-items:center;min-height:clamp(560px,45vw,735px);padding-block:78px 100px}
+.tag{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;font-size:.83rem;color:#fff}
+.tag svg{color:#ffaf4b}
+h1{font-weight:750;line-height:1.045;letter-spacing:-.045em;font-size:clamp(3.35rem,5.55vw,5.45rem);margin:23px 0 24px}
+h1 span{color:#ffae4b}
+.intro{font-size:clamp(1.04rem,1.35vw,1.2rem);font-weight:500;line-height:1.68;max-width:495px;color:#f1f5f9;text-wrap:pretty}
+.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.outline-light{border:1px solid #ffffff99;background:#0a1c3045;backdrop-filter:blur(10px)}
+.outline-light:hover{background:#fff;color:#0b243d}
+.scene-controls{display:flex;align-items:center;background:#081c30ab;border:1px solid #ffffff55;border-radius:100px;backdrop-filter:blur(13px);padding:5px;position:absolute;right:0;bottom:76px}
+.scene-controls button{display:flex;align-items:center;gap:8px;font-size:.87rem;font-weight:700;padding:10px 18px;border-radius:99px;transition:background-color .22s}
+.scene-controls button[aria-pressed=true]{color:#0b243d;background:white}
+.scene-controls button[aria-pressed=false]:hover{background:#ffffff29}
+@media(max-width:1040px){.hero .page-shell{min-height:550px;padding-block:62px 132px}.scene-controls{bottom:60px}.intro{max-width:460px}}
+@media(max-width:740px){
+ .hero .page-shell{min-height:650px;align-items:flex-start;padding:48px 0 286px}
+ .scene{object-position:78% center;top:auto;bottom:0;height:64%}
+ .hero:before,.hero[data-view=business]:before{background:linear-gradient(180deg,#091f34 35%,#091f34ed 41%,#091f34b0 51%,#091f3400 70%,#06172645 87%,#061726b0)}
+ h1{font-size:clamp(2rem,10.65vw,4.4rem);margin:17px 0 20px}
+ .tag{font-size:.735rem;letter-spacing:.12em}.intro{max-width:520px;font-size:1rem;line-height:1.6}
+ .actions{margin-top:22px;gap:12px}.actions .button{font-size:.88rem;min-height:48px;padding:12px 17px}
+ .scene-controls{bottom:48px;right:auto;left:0}.scene-controls button{padding:8px 15px}
+}
+@media(max-width:520px){.actions .outline-light{border:none;background:transparent;backdrop-filter:none;text-decoration:underline;text-underline-offset:4px;padding-inline:0;color:#fff}.actions{column-gap:13px}.actions .button{font-size:.846rem}.actions .button-solar{padding:12px 15px;gap:6px}.actions svg{width:17px}}
+@media(max-width:373px){.actions{flex-direction:column;align-items:flex-start;gap:0}.hero .page-shell{padding-bottom:260px}.scene{height:50%}.hero:before,.hero[data-view=business]:before{background:linear-gradient(180deg,#091f34 50%,#091f34ed 55%,#091f34a0 64%,#091f3400 73%,#061726b0)}}
+</style>
