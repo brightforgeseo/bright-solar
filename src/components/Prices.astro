@@ -1,44 +1,115 @@
 ---
+import { Sun, BatteryCharging, BookOpen, Calculator } from '@lucide/astro';
 const {compact=false}=Astro.props;
 const examples=[
- ['3 kWp','Grid-tied','₱150,000','₱200,000'],
- ['5 kWp','Grid-tied','₱230,000','₱300,000'],
- ['8 kWp','Grid-tied','₱330,000','₱420,000'],
- ['10 kWp','Grid-tied','₱400,000','₱550,000'],
- ['5 kWp','Hybrid with 10 to 16 kWh battery','₱300,000','₱450,000']
+  {size:3,min:150000,max:200000},
+  {size:5,min:230000,max:300000},
+  {size:8,min:330000,max:420000},
+  {size:10,min:400000,max:550000},
+  {size:5,min:300000,max:450000,battery:true},
 ];
+const ceiling=Math.max(...examples.map(row=>row.max));
+const peso=(value:number)=>'₱'+value.toLocaleString('en-PH');
+const ActionIcon=compact?BookOpen:Calculator;
 ---
-<section class="price-section section" id="prices">
- <div class="page-shell price-wrap">
-  <div>
-   <p class="eyebrow">Philippine price guide</p>
-   <h2>{compact?'How much do solar panels cost?':'Installed solar system prices'}</h2>
-   <p>A 5 kWp grid-tied system typically costs ₱230,000 to ₱300,000 installed. With a hybrid inverter and battery, the example range rises to ₱300,000 to ₱450,000.</p>
-   {!compact&&<p>A single 550 to 620 W panel costs about ₱5,500 to ₱9,500 before installation. Multiplying that by the panel count leaves out the inverter, mounting, wiring and labour.</p>}
-   <a class="text-link" href={compact?'/solar-panel-cost/':'/solar-calculator/'}>{compact?'Read the full price guide':'Estimate monthly savings'}</a>
+<section class="price-section section" id="prices" aria-labelledby="price-title">
+  <div class="page-shell price-wrap">
+    <div class="price-intro">
+      <p class="price-kicker"><Sun size={19} aria-hidden="true"/>Philippine price guide</p>
+      <h2 id="price-title">{compact?'How much do':'Installed solar'}{' '}<em>{compact?'solar panels cost?':'system prices'}</em></h2>
+      <p>A 5 kWp grid-tied system typically costs <strong>₱230,000 to ₱300,000</strong> installed. With a hybrid inverter and battery, the example range rises to <strong>₱300,000 to ₱450,000</strong>.</p>
+      {!compact&&<p>A single 550 to 620 W panel costs about ₱5,500 to ₱9,500 before installation. Multiplying that by the panel count leaves out the inverter, mounting, wiring and labour.</p>}
+      <a class="button button-ink" href={compact?'/solar-panel-cost/':'/solar-calculator/'}>
+        <ActionIcon size={18} aria-hidden="true"/>{compact?'Read the full price guide':'Estimate monthly savings'}
+      </a>
+    </div>
+    <div class="market">
+      <table aria-describedby="price-source">
+        <caption><span>Philippine market examples</span> <time datetime="2026-12">December 2026</time></caption>
+        <thead><tr><th scope="col">Size</th><th scope="col">System</th><th scope="col">Installed cost</th></tr></thead>
+        <tbody>
+          {examples.map(({size,min,max,battery})=>(
+            <tr>
+              <th scope="row">{size} kWp</th>
+              <td>{battery
+                ? <><span class="hybrid"><BatteryCharging size={17} aria-hidden="true"/>Hybrid</span><small>With 10 to 16 kWh battery</small></>
+                : 'Grid-tied'}</td>
+              <td>
+                <span class="range"><span>{peso(min)}</span> <span class="to">to</span> <span>{peso(max)}</span></span>
+                <span class="track" aria-hidden="true">
+                  <span style={{left:(min/ceiling*100)+'%',width:((max-min)/ceiling*100)+'%'}}></span>
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p id="price-source">Based on the <a href="https://solarinstallers.ph/guides/solar-panel-price-philippines/">SolarInstallers.ph price guide</a>. These are independent estimates. Bright Solar quotes each property separately after a survey.</p>
+    </div>
   </div>
-  <div>
-   <table>
-    <caption>Philippine market examples · December 2026</caption>
-    <thead><tr><th scope="col">Size</th><th scope="col">System</th><th scope="col">Installed cost</th></tr></thead>
-    <tbody>{examples.map(([size,kind,min,max])=><tr><th scope="row">{size}</th><td>{kind}</td><td><span>{min}</span> to <span>{max}</span></td></tr>)}</tbody>
-   </table>
-   <p class="credit">Based on the <a href="https://solarinstallers.ph/guides/solar-panel-price-philippines/">SolarInstallers.ph price guide</a>. These are independent estimates. Bright Solar quotes each property separately after a survey.</p>
-  </div>
- </div>
 </section>
 <style>
-.price-section{background:#f2f6f8}
-.price-wrap{display:grid;grid-template-columns:1fr 1.44fr;align-items:center;gap:7%}
-.price-wrap>div{min-width:0}
-.price-wrap p:not(.eyebrow){margin:20px 0;color:#455f73;line-height:1.85}
-table{width:100%;text-align:left;line-height:1.45;font-size:.97rem}
-caption{text-align:left;margin-bottom:12px;color:#435d72;font-weight:650;font-size:.85rem}
-thead{background:#0c2b47;color:white;font-size:.88rem}thead th:first-child{border-radius:12px 0 0 0}thead th:last-child{border-radius:0 12px 0 0}
-th,td{padding:17px 15px}tbody{background:white}
-th:first-child{white-space:nowrap}td:last-child,th:last-child{text-align:right;font-weight:700}
-td span{white-space:nowrap}tbody tr{border-bottom:1px solid #dae3e9}
-.credit{font-size:.87rem}.credit a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:950px){.price-wrap{grid-template-columns:1fr;gap:36px}}
-@media(max-width:600px){table{font-size:.86rem}th,td{padding:14px 8px}thead{font-size:.8rem}td:last-child{width:38%}th:first-child{white-space:normal}}
+.price-section{
+  position:relative;
+  background:radial-gradient(ellipse at 6% 98%,#fff4df91,transparent 47%),radial-gradient(ellipse at 94% 16%,#e0f1ff,transparent 65%),#f7fafc;
+  color:#09223a;
+}
+.price-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);align-items:center;gap:clamp(44px,6vw,104px)}
+.price-kicker{display:flex;align-items:center;gap:12px;letter-spacing:.145em;text-transform:uppercase;font-weight:750;font-size:.8rem;color:#365067}
+.price-kicker svg{color:#e57318}
+#price-title{font:650 clamp(2.65rem,4.3vw,4.25rem)/1.06 var(--display,sans-serif);letter-spacing:-.055em;margin:20px 0 24px}
+#price-title em{display:block;font:italic 400 1.13em/1.03 var(--serif,serif);letter-spacing:-.026em;word-spacing:normal;color:#244b68}
+.price-intro p:not(.price-kicker){line-height:1.8;color:#415b70;font-size:clamp(1rem,1.18vw,1.12rem);margin-top:16px}
+.price-intro strong{color:#102d43;font-weight:700}
+.price-intro .button{margin-top:30px}.price-intro .button svg{color:#ffbc57}
+.market{min-width:0}
+table{width:100%;text-align:left;line-height:1.45;font-size:1rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;font:700 clamp(1.16rem,1.6vw,1.5rem)/1.4 var(--display,sans-serif);letter-spacing:-.025em;padding-bottom:18px;border-bottom:2px solid #102e46}
+caption span{display:inline-block}
+caption time{float:right;font:600 .9rem/1.6 var(--font-sans,sans-serif);color:#456076;letter-spacing:0;margin-top:4px}
+thead{font-size:.85rem;color:#426079;border-bottom:1px solid #b7cbd8}
+th,td{padding:19px 10px}
+th:first-child{white-space:nowrap;padding-left:0}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+thead th{padding-block:13px;font-weight:650}
+tbody tr{border-bottom:1px solid #cbdce6;transition:background .2s}
+tbody tr:hover{background:#ffffffa6}
+tbody th{font:750 clamp(1rem,1.38vw,1.21rem)/1.4 var(--display,sans-serif);letter-spacing:-.035em}
+td:nth-child(2){color:#405971;font-size:.96rem}
+.hybrid{display:inline-flex;gap:6px;align-items:center;color:#12344d;font-weight:700}
+.hybrid svg{color:#ad540e}
+td small{display:block;font-size:.84rem;line-height:1.55;max-width:14em}
+td:last-child{width:46%;font:750 clamp(1rem,1.3vw,1.19rem)/1.4 var(--display,sans-serif);letter-spacing:-.018em}
+.range span{white-space:nowrap}.range .to{font-size:.82em;color:#506b7d;font-weight:500}
+.track{display:block;position:relative;margin-top:9px;height:4px;background:#ccdce7;border-radius:5px}
+.track span{position:absolute;display:block;height:100%;background:linear-gradient(90deg,#f67e20,#ffb839);border-radius:5px}
+#price-source{font-size:.875rem;line-height:1.75;color:#506779;margin:20px 0 0}
+#price-source a{color:#1b4664;text-decoration:underline;text-underline-offset:3px}
+#price-source a:hover{color:#944a0c}
+@media(max-width:1020px){
+  .price-wrap{grid-template-columns:minmax(0,1fr);gap:44px;max-width:750px}
+  #price-title em{display:inline}
+  .price-intro .button{margin-top:22px}
+}
+@media(max-width:640px){
+  .price-wrap{gap:36px}
+  #price-title{font-size:clamp(2.2rem,9.1vw,3rem);margin:14px 0 18px}#price-title em{display:block}
+  caption{font-size:1.17rem;padding-bottom:13px}caption time{display:block;float:none;margin-top:3px;font-size:.85rem}
+  th,td{padding:16px 5px}thead{font-size:.81rem}
+  tbody th{font-size:.96rem}td:nth-child(2){font-size:.88rem}td small{font-size:.8rem}
+  td:last-child{width:41%;font-size:.94rem}
+  .track{margin-top:5px}
+  #price-source{font-size:.84rem}
+}
+@media(max-width:490px){
+  .range span:last-child{display:block}
+  .hybrid svg{display:none}
+  td:last-child{width:37%}
+}
+@media(max-width:360px){
+  .price-intro .button{font-size:.88rem;padding-inline:15px}
+  tbody th,td:last-child{font-size:.86rem}
+  td:nth-child(2){font-size:.81rem}
+  th,td{padding-inline:4px}
+}
 </style>

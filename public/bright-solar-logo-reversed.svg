@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 235" role="img" aria-labelledby="t d"><title id="t">Bright Solar orbit logo reversed</title><desc id="d">Reversed Bright Solar orbit lockup for dark backgrounds.</desc><g aria-label="Original solar orbit symbol">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 16 626 191" role="img" aria-labelledby="t d"><title id="t">Bright Solar orbit logo reversed</title><desc id="d">Reversed Bright Solar orbit lockup for dark backgrounds.</desc><g aria-label="Original solar orbit symbol">
 <defs><linearGradient id="dark-warm" x1=".05" y1=".1" x2=".95" y2=".85"><stop offset="0" stop-color="#FFB347"/><stop offset=".52" stop-color="#F47A1F"/><stop offset="1" stop-color="#E85D18"/></linearGradient></defs>
 <path d="M184 32C121 12 51 49 35 112C18 180 84 219 161 185C105 199 59 169 62 121C65 76 109 43 184 32Z" fill="url(#dark-warm)"/>
 <path d="M181 59C129 38 78 68 69 115C61 156 96 184 145 166C111 174 87 150 91 119C95 87 127 65 181 59Z" fill="url(#dark-warm)" opacity=".93"/>

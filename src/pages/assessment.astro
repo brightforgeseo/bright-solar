@@ -10,7 +10,7 @@ const options = [...solarPages].sort((a, b) => Number(b.slug === 'home-solar') -
     <div class="page-shell">
       <header class="intro">
         <p class="eyebrow">Solar assessment</p>
-        <h1>Build your solar plan</h1>
+        <h1>Build your <em class="display-italic">solar plan</em></h1>
         <p>Turn your electricity use and priorities into a checklist for your installer. You can download, copy or print your plan.</p>
       </header>
       <div class="workspace">
@@ -192,7 +192,7 @@ const options = [...solarPages].sort((a, b) => Number(b.slug === 'home-solar') -
 </script>
 
 <style>
-  .planner { padding-block: clamp(2.75rem, 5vw, 5rem) clamp(3.25rem, 6vw, 6rem); background: #f2f6f8; }
+  .planner { padding-block: clamp(2.75rem, 5vw, 5rem) clamp(3.25rem, 6vw, 6rem); background:radial-gradient(ellipse at 90% 5%,#ffedc8,transparent 30%),linear-gradient(127deg,#f7fafb,#e2f1fa); }
   .intro { margin-bottom: clamp(1.8rem, 3.4vw, 3rem); }
   .intro h1 { font-size: clamp(2.35rem,5vw,4.3rem); }
   .intro p:last-child { max-width: 41rem; margin-top: 1rem; font-size: clamp(1rem,1.45vw,1.15rem); line-height: 1.75; color: #455f73; }
@@ -214,7 +214,7 @@ const options = [...solarPages].sort((a, b) => Number(b.slug === 'home-solar') -
   .submit-row .hint { flex: 1 1 12rem; }
   .privacy { align-items: start; padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid #d6e1e8; }
   .privacy :global(svg), li :global(svg) { flex: none; margin-top: .13rem; }
-  .paper { background: #0b243d; color: white; }
+  .paper { background:radial-gradient(ellipse at 100% 0%,#1f4c72,transparent 70%),#081e32; color: white; }
   .label { color: #ffb15e; font-weight: 730; font-size: .93rem; }
   aside h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); margin: 1.25rem 0 1.4rem; }
   aside li { display: flex; align-items: start; gap: .95rem; border-top: 1px solid #ffffff3d; padding-block: 1.1rem; line-height: 1.6; }
@@ -242,6 +242,7 @@ const options = [...solarPages].sort((a, b) => Number(b.slug === 'home-solar') -
     .inputs, .paper { padding: 1.25rem; border-radius: 1rem; }
     .paper:has(#built-plan:not([hidden])) { padding: 1rem; }
   }
+  @media(min-width:881px) and (min-height:760px){.paper:has(#planning-list:not([hidden])){position:sticky;top:30px}}
   @media print {
     :global(body > :not(main)), .intro, .inputs, .tools, #brief-status, #copy-status { display: none !important; }
     .planner, .planner .page-shell, .workspace, .paper, #brief-result { display: block; width: 100%; max-width: none; margin: 0; padding: 0; background: white; color: black; }

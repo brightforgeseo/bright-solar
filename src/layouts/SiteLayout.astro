@@ -1,10 +1,13 @@
 ---
+import { ClipboardList } from '@lucide/astro';
 import MegaMenu from '../components/MegaMenu.astro';
 import SocialImage from '../components/SocialImage.astro';
 import TechnicalSEO from '../components/TechnicalSEO.astro';
 import '../styles/global.css';
 import '../styles/solar-pages.css';
 import font from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import display from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 interface Props {title:string;description:string;headline?:string;noindex?:boolean;}
 const {title,description,headline,noindex}=Astro.props;
 const groups = [
@@ -19,6 +22,8 @@ const groups = [
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title}</title><meta name="description" content={description}/>
   <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+  {Astro.url.pathname==='/'&&<link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />}
   <SocialImage />
   <meta name="theme-color" content="#0b243d"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
   <TechnicalSEO {title} {description} {headline} {noindex}/>
@@ -30,6 +35,14 @@ const groups = [
   <main id="main"><slot/></main>
   <footer>
     <div class="page-shell">
+      {Astro.url.pathname!=='/assessment/'&&<div class="outro">
+        <div class="horizon" aria-hidden="true"><i></i></div>
+        <div class="footer-title">Your solar plan.<br/><em>In your own time.</em></div>
+        <div class="footer-action">
+         <p>Bring your electricity use and backup needs together in a checklist you can save or print.</p>
+         <a href="/assessment/" class="button button-solar"><ClipboardList size={19} aria-hidden="true"/>Make my solar plan</a>
+        </div>
+      </div>}
       <div class="footer-main">
         <div><a href="/" aria-label="Bright Solar home"><img src="/bright-solar-logo-reversed.svg" width="626" height="191" alt="Bright Solar" loading="lazy"/></a><p>Solar panel design, supply and installation for Philippine homes and businesses.</p></div>
         {groups.map(([name,items])=><nav aria-label={name}><h2>{name}</h2>{items.map(([label,path])=><a href={path.startsWith('#')?'/'+path:'/'+path+'/'}>{label}</a>)}</nav>)}
@@ -40,15 +53,25 @@ const groups = [
  </body>
 </html>
 <style>
-footer{background:#091f34;color:#c7d6e3;font-size:.92rem}
+footer{background:#071d31;overflow:hidden;color:#c7d6e3;font-size:.92rem}
 .footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:4%;padding:70px 0 54px}
 footer img{display:block;width:190px;height:auto;margin-top:-9px}
 footer p{margin-top:18px;max-width:270px;line-height:1.85}
 footer h2{color:white;font-size:1.02rem;letter-spacing:-.015em;margin:7px 0 19px}
 footer nav a{display:block;padding:6px 0}
-footer a:hover{color:#ffb762;text-decoration:underline;text-underline-offset:5px}
+footer a:not(.button):hover{color:#ffb762;text-decoration:underline;text-underline-offset:5px}
 .footer-bottom{display:flex;align-items:center;gap:24px;border-top:1px solid #ffffff29;padding:22px 0;font-size:.87rem}
 .footer-bottom span{margin-right:auto}
 @media(max-width:940px){.footer-main{grid-template-columns:repeat(3,1fr);gap:30px}.footer-main>div{grid-column:1/-1}footer p{max-width:520px}}
 @media(max-width:670px){.footer-main{grid-template-columns:1fr 1fr;gap:24px 15px;padding:50px 0 36px}.footer-bottom{flex-wrap:wrap;gap:14px 24px}.footer-bottom span{width:100%}footer nav:last-child{grid-column:1/-1}footer h2{line-height:1.4;margin-bottom:12px}}
+
+.outro{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(58px,7.2vw,110px) 0;border-bottom:1px solid #ffffff29;position:relative;isolation:isolate;overflow:hidden}
+.footer-title{font:730 clamp(3.2rem,5.65vw,5.4rem)/1.02 var(--display);letter-spacing:-.066em;color:#fff}
+.footer-title em{font:italic 400 1.09em/1 var(--serif);letter-spacing:-.03em;color:#ffcc7b}
+.footer-action{width:min(36%,390px)}
+.footer-action p{font-size:1.04rem;color:#e4edf6;margin:0 0 24px;line-height:1.75;max-width:380px}
+.horizon{position:absolute;left:55%;width:50%;aspect-ratio:1;top:100%;transform:translate(-50%,-24%);border-radius:50%;background:linear-gradient(#ffc57624,transparent 50%);border:1px solid #f6ae4b3d;box-shadow:0 0 110px #ffbc4d1f;z-index:-1;pointer-events:none}
+.horizon:before,.horizon:after,.horizon i{content:'';position:absolute;inset:-6%;border:1px solid #ffbc4d32;border-radius:50%}
+.horizon i{inset:-13%;opacity:.66}.horizon:after{inset:-21%;opacity:.35}
+@media(max-width:810px){.outro{flex-direction:column;align-items:start;gap:24px}.footer-title{font-size:clamp(2.65rem,8.5vw,4.4rem)}.horizon{left:82%;width:86%}.footer-action{width:auto}.footer-action p{font-size:.98rem}}
 </style>

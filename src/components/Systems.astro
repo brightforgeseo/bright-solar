@@ -1,0 +1,106 @@
+---
+import { Sun, BatteryCharging, Building2, Trees, Check, ClipboardList } from '@lucide/astro';
+const goals = [
+  {
+    key:'day', priority:'Lower my bill', icon:Sun, system:'Grid-tied solar', slug:'grid-tied-solar',
+    photo:'solar-home', alt:'Illustration of rooftop solar panels on a home at sunset',
+    heading:'Put the sun to work while you’re home.',
+    copy:'If your aircon, washing machine or water pump runs in the daytime, solar can cover part of that demand. The grid supplies the rest. Standard grid-tied solar switches off in a brownout.',
+    prep:['Your latest bill showing kWh used','Appliances you run during daylight','A photo of your roof and any shade']
+  },{
+    key:'backup', priority:'Cover brownouts', icon:BatteryCharging, system:'Hybrid solar', slug:'hybrid-solar',
+    photo:'solar-evening-sm', alt:'Illustrated home with battery storage powering the lights at night',
+    heading:'Which lights should stay on?',
+    copy:'Choose the circuits you want to keep running. A fridge, router and two lights need a much smaller reserve than a home with several air conditioners. A compatible inverter and battery can supply those selected circuits.',
+    prep:['Your essential appliances and their wattages','The hours of backup you need','Space for the inverter and battery']
+  },{
+    key:'business', priority:'Power my business', icon:Building2, system:'Commercial solar', slug:'commercial-solar',
+    photo:'commercial-roof', alt:'Illustration of a commercial building with rows of rooftop solar panels',
+    heading:'Match your panels to opening hours.',
+    copy:'A bakery starting at 4 am and a shop opening at 10 am can have the same bill but use very different amounts of solar power. Compare working days, weekends and seasonal peaks.',
+    prep:['Recent bills and opening hours','Large equipment and its operating times','Roof access and supply details']
+  },{
+    key:'remote', priority:'Go off-grid', icon:Trees, system:'Off-grid solar', slug:'off-grid-solar',
+    photo:'rooftop-solar-array', alt:'Rows of solar panels on a pitched metal roof',
+    heading:'Plan for a run of rainy days.',
+    copy:'For a property without a grid connection, start with everything you use in 24 hours. The battery needs to cover overnight loads, with a reserve for stretches of poor weather.',
+    prep:['Each appliance and its daily hours','Your existing generator or backup supply','How long you need to run without sunshine']
+  }
+] as const;
+---
+<section id="systems" class="page-shell section" aria-labelledby="systems-title">
+ <div class="systems-intro" id="enquiry">
+   <div><p class="eyebrow">Compare solar systems</p><h2 id="systems-title">What matters <em class="display-italic">to you?</em></h2></div>
+   <p>When choosing solar panels in the Philippines, start with how you use electricity. Pick your priority to see which system fits and what to prepare.</p>
+ </div>
+ <div id="assessment">
+  <fieldset id="solar-goal">
+   <legend class="sr-only">Pick your main priority</legend>
+   {goals.map(({priority,key,icon:Icon},i)=><label>
+    <input type="radio" name="priority" value={key} checked={i===0} aria-controls={'plan-'+key} />
+    <span><Icon size={21} stroke-width={1.85} aria-hidden="true"/>{priority}</span>
+   </label>)}
+  </fieldset>
+  <div class="examples" aria-live="polite">
+   {goals.map(({key,system,slug,photo,alt,heading,copy,prep},i)=><article id={'plan-'+key} hidden={i!==0}>
+    <div class="visual">
+     <img src={'/'+photo+'.webp'} alt={alt} width="660" height="520" loading="lazy"/>
+     <div class="caption"><span>0{i+1} / 04</span><h3><a href={'/'+slug+'/'}>{system}</a></h3></div>
+    </div>
+    <div class="outline-copy">
+     <h3>{heading}</h3><p>{copy}</p>
+     <strong>Have these ready</strong>
+     <ul>{prep.map(item=><li><Check size={17} aria-hidden="true"/>{item}</li>)}</ul>
+     <div class="links"><a class="button button-ink" href={'/assessment/?system='+slug}><ClipboardList size={18}/>Build my plan</a>
+      <a class="text-link" href={'/'+slug+'/'}>Explore {system.toLowerCase()}</a></div>
+    </div>
+   </article>)}
+  </div>
+ </div>
+</section>
+<script>
+ const priorities=document.querySelectorAll<HTMLInputElement>('#solar-goal input');
+ const examples=document.querySelectorAll<HTMLElement>('#systems .examples article');
+ function chooseGoal(){
+  priorities.forEach((input,i)=>examples[i].hidden=!input.checked);
+ }
+ priorities.forEach(input=>input.addEventListener('change',chooseGoal));
+ window.addEventListener('pageshow',chooseGoal);
+ chooseGoal();
+</script>
+<style>
+.systems-intro{display:flex;align-items:end;gap:3rem;justify-content:space-between;margin-bottom:48px}
+.systems-intro>p{color:#425c6f;line-height:1.78;max-width:min(43%,480px);font-size:1.04rem}
+h2{word-spacing:.01em}
+h2 em{white-space:nowrap}
+fieldset{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px;border-bottom:1px solid #cbd6dd}
+label{cursor:pointer;position:relative}
+input{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer}
+label span{display:flex;align-items:center;gap:12px;font:720 clamp(.97rem,1.36vw,1.18rem)/1.35 var(--display);letter-spacing:-.025em;color:#52687a;justify-content:center;border-bottom:3px solid transparent;margin-bottom:-1px;padding-block:16px 22px;transition:.22s}
+input:focus-visible+span{outline:3px solid #036caf;outline-offset:3px}
+label:hover span,input:checked+span{color:#071e32;border-color:#f88919}
+input:checked+span svg{color:#c75d00}
+article{display:grid;grid-template-columns:48% 1fr;gap:7%;animation:show-result .42s ease-out;align-items:center}
+@keyframes show-result{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.visual{position:relative;background:#0b2c51;overflow:hidden;border-radius:24px;min-height:435px;align-self:stretch;isolation:isolate}
+.visual img,.visual:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#plan-day img{object-position:70% 55%}
+#plan-backup .visual{background:radial-gradient(ellipse at 70% 30%,#3d688c,#08203b)}
+#plan-backup img{object-fit:contain;height:90%}
+#plan-remote img{object-position:50% 10%}
+.visual:after{content:'';background:linear-gradient(0deg,#031324ed,transparent 53%)}
+.caption{position:absolute;inset:auto 7% 7%;color:white}
+.caption span{font-size:.81rem;letter-spacing:.15em;font-weight:700}
+.caption h3{font:italic 400 clamp(2.8rem,4.85vw,5.3rem)/1.15 var(--serif);letter-spacing:-.025em;margin-top:4px}
+.caption a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.outline-copy{padding:24px 1.9% 24px 0}
+.outline-copy h3{font-size:clamp(1.65rem,2.28vw,2.2rem);line-height:1.18;letter-spacing:-.045em;margin-bottom:16px}
+.outline-copy p{color:#435c70;line-height:1.81}
+strong{display:block;font:780 1rem/1.5 var(--display);margin:22px 0 9px}
+li{display:flex;gap:11px;align-items:start;color:#36546a;font-size:.95rem;padding-block:3px}
+li svg{color:#b95b04;flex:none;margin-top:4px}
+.links{margin-top:28px;display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;font-size:.95rem}
+@media(max-width:950px){.systems-intro{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:20px}.systems-intro>p{max-width:670px}article{gap:5%;grid-template-columns:45% 1fr}label span{gap:6px;font-size:.9rem}.outline-copy{padding-block:10px}.visual{min-height:340px}}
+@media(max-width:780px){article{grid-template-columns:1fr;gap:25px}.visual{min-height:0;aspect-ratio:2/1}.systems-intro>p{font-size:1rem}.outline-copy{padding:0}fieldset{gap:0 8px;margin-bottom:22px}label span{font-size:.84rem;flex-direction:column;text-align:center}.caption h3{font-size:2.45rem}}
+@media(max-width:580px){fieldset{grid-template-columns:1fr 1fr;gap:8px;border:none}label span{border-radius:12px;border:1px solid #ccd8e2;padding:12px 6px;gap:6px;font-size:.81rem;flex-direction:row;letter-spacing:-.015em}label svg{width:17px}input:checked+span{background:#fff6e6;border-color:#ec940e}.visual{aspect-ratio:1.55;border-radius:16px}.visual:after{background:linear-gradient(0deg,#031324e8,transparent 65%)}.caption h3{font-size:2.25rem}.caption span{font-size:.76rem}.links{gap:16px;font-size:.86rem}.button{padding:12px 16px;font-size:.87rem}.links svg{display:none}}
+</style>

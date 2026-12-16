@@ -1,36 +1,43 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { ShieldCheck } from '@lucide/astro';
+import { ArrowDown, ArrowUpRight, ShieldCheck } from '@lucide/astro';
 ---
 <SiteLayout title="Website Privacy and Solar Planning Tools | Bright Solar" description="Learn how the Bright Solar calculator and planning tool use your information, what may appear in your browser history and how to keep your notes private.">
   <article class="privacy">
     <header>
-      <div class="page-shell">
+      <div class="page-shell intro">
+        <div>
         <p class="eyebrow">Bright Solar Philippines</p>
-        <h1>Website privacy</h1>
+        <h1>Website <em class="display-italic">privacy</em></h1>
         <p class="lead">You can calculate an example and make a solar plan in your browser. Neither tool sends your entries to Bright Solar or books a survey.</p>
+        <nav aria-label="Privacy topics">
+          <a href="#links">Calculator links <ArrowDown size={15} aria-hidden="true"/></a>
+          <a href="#plan">Your plan <ArrowDown size={15} aria-hidden="true"/></a>
+          <a href="#requests">Website requests <ArrowDown size={15} aria-hidden="true"/></a>
+        </nav>
+        </div>
+        <div class="sun" aria-hidden="true"><ShieldCheck size={90} stroke-width={1.2} /></div>
       </div>
     </header>
     <div class="page-shell layout">
       <aside>
-        <ShieldCheck size={30} aria-hidden="true" />
         <h2>Keep your notes private</h2>
         <p>A city or province is enough. Leave out your street address, phone number, utility account number and other sensitive details.</p>
-        <a class="text-link" href="/assessment/">Return to the solar planner</a>
+        <a class="text-link" href="/assessment/">Return to the solar planner <ArrowUpRight size={18} aria-hidden="true"/></a>
       </aside>
       <div class="details">
-        <section>
+        <section id="links">
           <h2>What travels in a calculator link?</h2>
           <p>When you take an estimate from the <a class="text-link" href="/solar-calculator/">solar calculator</a> to the planner, the part of the address after the # can contain your monthly bill, electricity rate, daytime use, panel count and expected daily output per kWp.</p>
           <p>Your browser reads those numbers to fill in an editable example. It leaves that part of the address out of the page request to the website host. The full link can still appear in your browser history, on synced devices or in a message if you share it.</p>
           <p>To share a blank plan, use <a class="text-link" href="/assessment/">brightsolar.com.ph/assessment/</a> without any extra text after the final slash.</p>
         </section>
-        <section>
+        <section id="plan">
           <h2>What happens to your plan?</h2>
           <p>The planner creates your brief in the current page. It does not submit the form to a server or save a copy in a Bright Solar account. You may lose your edits when you close or reload the page.</p>
           <p>Downloading saves a text file. Copying puts your plan on the clipboard. Printing passes it to your device’s print service, where you may also have the option to save a PDF. Check where your device stores or syncs these copies, especially on a shared computer.</p>
         </section>
-        <section>
+        <section id="requests">
           <h2>Website requests and external links</h2>
           <p>Your browser requests pages, images, scripts and fonts from the website host. The host can receive technical details such as your IP address, the page requested and the time of the request. Choosing a topic for your plan can include that topic in the page address.</p>
           <p>Bright Solar serves its own font files. Links to Meralco, government agencies and other sources open websites that follow their own privacy policies.</p>
@@ -40,17 +47,36 @@ import { ShieldCheck } from '@lucide/astro';
   </article>
 </SiteLayout>
 <style>
-  .privacy header { background: #f2f6f8; padding-block: clamp(3.2rem,6.5vw,6rem); }
+  .privacy header { isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 78% 120%,#ffe3ab,transparent 46%),linear-gradient(114deg,#fffdfa,#f0f8fc 51%,#d2e8fa); }
+  .intro { display: grid; grid-template-columns: 62% 1fr; align-items: center; padding-block: clamp(3rem,6vw,5.5rem); }
+  h1 { font-size: clamp(3rem,6.2vw,5.8rem); letter-spacing: -.06em; line-height: 1.04; }
+  .sun { position: relative; z-index: -1; justify-self: center; display: grid; place-items: center; width: clamp(9rem,15vw,13rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(150deg,#ffdb70,#ff8b27); box-shadow: 0 24px 55px #ffae4040; }
+  .sun::before,.sun::after { content: ''; position: absolute; border-radius: 50%; inset: -29%; border: 1px solid #45759436; }
+  .sun::after { inset: -60%; }
+  .sun :global(svg) { width: 47%; height: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: 1.4rem; }
+  nav a, aside a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 750; font-size: .94rem; }
+  nav a { min-height: 44px; border-bottom: 2px solid #eea241; }
+  nav a:hover { border-color: #09223a; }
   .lead { margin-top: 1.3rem; font-size: clamp(1rem,1.6vw,1.23rem); line-height: 1.7; color: #344e62; max-width: 42rem; }
   .layout { display: grid; grid-template-columns: 28% minmax(0, 45rem); gap: 8%; padding-block: clamp(3rem,6vw,5.75rem); }
-  aside { align-self: start; border-top: 3px solid #ff992e; padding-top: 1.6rem; }
+  aside { position: sticky; top: calc(var(--nav-h) + 2rem); align-self: start; padding: clamp(1.3rem,2.4vw,2.2rem); border-radius: 1.35rem; color: white; background: linear-gradient(150deg,#113959,#071e32); }
+  aside::before { content: ''; display: block; width: 2.1rem; height: 1.05rem; border-radius: 2rem 2rem 0 0; background: linear-gradient(#ffcc58,#ff8b27); }
+  aside a.text-link { color: #ffca69; display: inline-flex; text-decoration: none; }
+  aside a:hover { text-decoration: underline; }
+  aside a :global(svg) { flex: none; }
+  .details section { scroll-margin-top: calc(var(--nav-h) + 1rem); }
   aside h2 { font-size: 1.5rem; margin: .95rem 0; letter-spacing: -.025em; line-height: 1.25; }
-  aside p { color: #455f73; line-height: 1.75; margin-bottom: 1.35rem; }
+  aside p { color: #dce9f3; line-height: 1.75; margin-bottom: 1.35rem; }
   .details section + section { border-top: 1px solid #d6e1e8; padding-top: 2.25rem; margin-top: 2.25rem; }
   .details h2 { font-size: clamp(1.6rem,2.7vw,2.2rem); line-height: 1.2; letter-spacing: -.035em; }
   .details p { font-size: clamp(1rem,1.3vw,1.1rem); margin-top: 1.05rem; line-height: 1.85; color: #263f55; }
   .details a { display: inline; overflow-wrap: anywhere; }
   @media (max-width: 840px) {
+    .intro { grid-template-columns: 1fr; }
+    .sun { display: none; }
+    aside { position: static; }
+    nav { column-gap: 1rem; }
     .layout { grid-template-columns: 1fr; gap: 2.7rem; max-width: 44rem; }
   }
 </style>

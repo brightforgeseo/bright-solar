@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
-import { AirVent, BatteryCharging, BookOpen, Calculator, CloudRain, FileCheck, House, ListChecks, PlugZap, ReceiptText, Store, Wrench } from '@lucide/astro';
+import { AirVent, ArrowUpRight, BatteryCharging, BookOpen, Calculator, CloudRain, FileCheck, House, ListChecks, PlugZap, ReceiptText, Store, Wrench } from '@lucide/astro';
 
 const bills = 'Bills & savings';
 const backup = 'Batteries & backup';
@@ -32,11 +32,15 @@ const categories = ['All guides', ...new Set(articles.map(article => article.cat
 <SiteLayout title="Solar Guides for the Philippines | Bright Solar" description="Read your Meralco bill, plan for brownouts and understand solar panel output in the rainy season. Practical guides for Philippine homes and businesses.">
   <div class="library">
     <header class="masthead">
-      <img src="/rooftop-solar-array.webp" width="896" height="1195" alt="Solar panels on a metal rooftop under blue skies" fetchpriority="high" />
       <div class="page-shell">
-        <p class="byline"><BookOpen size={19} aria-hidden="true" /> Bright Solar guides</p>
-        <h1>Solar guides for<br/>the Philippines</h1>
-        <p class="intro">What happens in a brownout? Can solar run your aircon? Find answers for your home or business, from your first Meralco bill to caring for your panels.</p>
+        <div class="lead">
+          <p class="byline"><BookOpen size={19} aria-hidden="true" /> Bright Solar guides</p>
+          <h1>Solar guides <br/><em class="display-italic">for the Philippines</em></h1>
+          <p class="intro">What happens in a brownout? Can solar run your aircon? Find answers for your home or business, from your first Meralco bill to caring for your panels.</p>
+        </div>
+        <div class="cover">
+          <img src="/solar-home.webp" srcset="/solar-home-sm.webp 1080w, /solar-home.webp 1921w" sizes="(max-width:660px) 100vw, 53vw" width="1921" height="819" alt="Solar panels on a home in the evening light" fetchpriority="high" />
+        </div>
       </div>
     </header>
     <section class="page-shell catalogue" aria-label="Solar guides by topic">
@@ -60,6 +64,7 @@ const categories = ['All guides', ...new Set(articles.map(article => article.cat
               <h2><a href={`/news/${slug}/`}>{title}</a></h2>
               <p>{answer}</p>
             </div>
+            <span class="read-arrow" aria-hidden="true"><ArrowUpRight size={23} stroke-width={1.7}/></span>
           </article>
         ))}
         {!articles.length && <p>While we prepare more guides, explore our system and pricing pages below.</p>}
@@ -67,7 +72,7 @@ const categories = ['All guides', ...new Set(articles.map(article => article.cat
     </section>
     <nav aria-label="Solar options and costs">
       <div class="page-shell">
-        <h2>Planning a solar installation?</h2>
+        <h2>Planning a <em class="display-italic">solar installation?</em></h2>
         <div class="options">
           <a href="/home-solar/">Home solar systems</a>
           <a href="/commercial-solar/">Commercial solar</a>
@@ -99,48 +104,61 @@ const categories = ['All guides', ...new Set(articles.map(article => article.cat
   }
 </script>
 <style>
-  .library { background: white; color: #0b243d; }
+  .masthead { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 65% 110%,#ffe1ad 0%,transparent 40%), linear-gradient(110deg,#fffdf9,#f2f9fc 44%,#d6e9f8); }
+  .masthead .page-shell { display: grid; grid-template-columns: 52% 48%; align-items: center; }
+  .lead { padding-block: clamp(3.3rem,6.6vw,6rem); position: relative; z-index: 1; }
+  .masthead .byline { text-transform: uppercase; font: 800 .74rem var(--display); letter-spacing: .15em; }
+  .masthead .byline :global(svg) { color: #b45205; }
+  h1 { margin: 1.45rem 0; font-size: clamp(2.85rem,5.9vw,5.35rem); line-height: 1.01; letter-spacing: -.058em; font-weight: 770; }
+  .intro { max-width: min(95%,34rem); font-size: clamp(1rem,1.4vw,1.12rem); line-height: 1.78; color: #344e62; }
+  .cover { align-self: end; position: relative; width: 91%; aspect-ratio: 1.18; margin: 0 0 0 auto; }
+  .cover::before, .cover::after, .cover img { position: absolute; border-radius: 50% 50% 0 0 / 59% 59% 0 0; }
+  .cover::before { content: ''; inset: -5% -4.25% 0; border: 1px solid #719aaf70; z-index: -1; }
+  .cover::after { content: ''; left: 3%; top: 1%; width: 28%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#ffca52,#ff8929); z-index: -1; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 79% 55%; }
+  .read-arrow { display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border-radius: 50%; background: #edf5fa; pointer-events: none; }
+  article:is(:hover,:focus-within) .read-arrow { background: #ffb443; }
+  @media(prefers-reduced-motion:no-preference) {
+    .read-arrow { transition: background .2s, transform .2s; }
+    article:is(:hover,:focus-within) .read-arrow { transform: translate(3px,-3px); }
+  }
+  .library { background: white; color: #09223a; }
   .library [hidden] { display: none; }
-  .masthead { background: #0b243d; color: white; position: relative; isolation: isolate; }
-  .masthead img, .masthead::after { position: absolute; inset: 0 0 0 auto; height: 100%; width: 53%; z-index: -1; }
-  .masthead img { object-fit: cover; object-position: center 38%; }
-  .masthead::after { content: ''; background: linear-gradient(to right,#0b243d,transparent 68%); }
-  .masthead .page-shell { padding-block: clamp(3.25rem,6.25vw,6.5rem); }
   .byline { display: flex; align-items: center; gap: .7rem; font-size: .9rem; font-weight: 700; }
-  .masthead .byline { color: #ffb35e; }
-  h1 { margin: 1.3rem 0; font-size: clamp(2.65rem,5.25vw,4.7rem); line-height: 1.07; letter-spacing: -.05em; color: white; font-weight: 750; }
-  .intro { max-width: min(51%,33rem); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.75; color: #e3edf6; }
   .catalogue { padding-block: clamp(2rem,3.75vw,3.2rem) clamp(3.5rem,6vw,6rem); }
   .tool-row, .filters, .options { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
   .tool-row { justify-content: space-between; padding-bottom: 2rem; gap: 1.25rem; }
-  .filters button { font-weight: 700; font-size: .9rem; color: #0b243d; cursor: pointer; min-height: 44px; padding: .68rem 1.1rem; border-radius: 2rem; border: 1px solid #c5d3dd; background: white; }
-  .filters button:hover { background: #f2f6f8; border-color: #0b243d; }
-  .filters button[aria-pressed="true"] { color: white; background: #0b243d; border-color: #0b243d; }
+  .filters button { font-weight: 700; font-size: .9rem; color: #09223a; cursor: pointer; min-height: 44px; padding: .68rem 1.1rem; border-radius: 2rem; border: 1px solid #c5d3dd; background: white; }
+  .filters button:hover { background: #f2f6f8; border-color: #09223a; }
+  .filters button[aria-pressed="true"] { color: white; background: #09223a; border-color: #09223a; }
   .count, .minutes { color: #455f73; font-weight: 500; font-size: .9rem; }
-  article { display: grid; gap: 3%; grid-template-columns: 23% 1fr; position: relative; padding: clamp(1.75rem,3vw,2.6rem) 0; border-top: 1px solid #cfdae2; }
+  article { display: grid; gap: 3%; grid-template-columns: 22% 1fr 3rem; position: relative; padding: clamp(1.75rem,3vw,2.6rem) 0; border-top: 1px solid #cfdae2; }
   article .byline { display: grid; align-self: start; gap: .5rem .875rem; grid-template-columns: auto 1fr; padding-top: .36rem; }
   .minutes { grid-column: 2; }
   article h2 { text-wrap: balance; font-size: clamp(1.35rem,2.2vw,1.95rem); font-weight: 720; letter-spacing: -.035em; line-height: 1.28; }
   article a::after { position: absolute; inset: 0; content: ''; }
   article:hover a, article a:focus-visible, .options a { text-decoration: underline; text-decoration-color: #ff992e; text-underline-offset: .22em; text-decoration-thickness: .095em; }
   article p { max-width: 47rem; color: #455f73; margin-top: .85rem; line-height: 1.75; font-size: 1.04rem; }
-  nav { background: #f2f6f8; padding-block: clamp(2.8rem,5vw,5rem); }
+  nav { background: linear-gradient(105deg,#e4f0fa,#fff9ee); padding-block: clamp(2.8rem,5vw,5rem); }
   nav h2 { font-size: clamp(1.7rem,3.1vw,2.75rem); letter-spacing: -.04em; font-weight: 750; line-height: 1.2; }
   .options { margin-top: 1.6rem; gap: 1rem 2rem; }
   .options a { font-weight: 700; font-size: 1rem; }
   .options a:hover { text-decoration-color: currentColor; }
   @media(max-width: 860px) {
     article { grid-template-columns: 1fr; gap: .85rem; }
+    .read-arrow { display: none; }
     article .byline { display: flex; flex-wrap: wrap; padding-top: 0; }
     .minutes { margin-left: auto; }
   }
   @media(max-width: 660px) {
-    .masthead { display: flex; flex-direction: column-reverse; }
-    .masthead img { position: static; width: 100%; height: clamp(8rem,39vw,13rem); }
-    .masthead::after { width: 100%; inset: auto 0 0; height: clamp(8rem,39vw,13rem); background: linear-gradient(#0b243d,transparent 55%); }
-    .masthead .page-shell { padding-block: 2.6rem 1rem; }
-    h1 { font-size: clamp(2.15rem,9.6vw,3.35rem); }
+    .masthead .page-shell { grid-template-columns: 1fr; }
+    .lead { padding-block: 2.65rem 2.2rem; }
+    h1 { font-size: clamp(2.4rem,10.85vw,4.25rem); }
     .intro { max-width: 100%; }
+    .cover { width: 100%; margin-inline: auto; aspect-ratio: 2.45; }
+    .cover img, .cover::before { border-radius: 55% 55% 0 0 / 100% 100% 0 0; }
+    .cover::before { top: -10%; }
+    .cover::after { width: 18%; left: 8%; }
     .filters button { padding-inline: .85rem; }
     .tool-row { padding-bottom: 1rem; }
     .options { align-items: start; flex-direction: column; }

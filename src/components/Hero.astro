@@ -1,73 +1,230 @@
 ---
-import {House, Building2, Calculator, Sun} from '@lucide/astro';
+import {Sun, Moon, PlugZap, Calculator, Plus, X, SunMedium, BatteryCharging, LampDesk, Power, PanelsTopLeft} from '@lucide/astro';
+const modes = [
+  ['day','Daytime', Sun],
+  ['evening','Evening', Moon],
+  ['brownout','Brownout', PlugZap],
+] as const;
+const details = [
+ {title:'Solar panels',key:'panel',icon:PanelsTopLeft, copy:'The rooftop panels turn sunlight into electricity. Use it as it arrives, or store the surplus for tonight.',url:'/home-solar/',label:'Explore home solar'},
+ {title:'Hybrid inverter',key:'inverter',icon:PlugZap, copy:'The inverter converts electricity for your appliances. A backup design can also isolate selected circuits during a brownout.',url:'/hybrid-solar/',label:'How hybrid solar works'},
+ {title:'Battery storage',key:'battery',icon:BatteryCharging, copy:'Keep a reserve for outages, or use stored solar after sunset. Your appliances and the hours you need determine the capacity.',url:'/hybrid-solar/#checklist',label:'Check backup needs'}
+];
 ---
-<section class="hero" aria-labelledby="solar-title" data-view="home">
-  <img class="scene home" fetchpriority="high" src="/solar-home.webp" srcset="/solar-home-sm.webp 1080w, /solar-home.webp 1921w" sizes="(max-width:640px) 150vw, 100vw" alt="" width="1921" height="819"/>
-  <img class="scene work" fetchpriority="low" src="/commercial-roof.webp" alt="" width="1280" height="853"/>
-  <div class="page-shell">
-    <div class="hero-copy">
-      <p class="tag"><Sun size={21} stroke-width={2} aria-hidden="true"/> Solar panel installation</p>
-      <h1 id="solar-title">Solar power for<br/><span>the Philippines.</span></h1>
-      <p class="intro" aria-live="polite">Run your aircon on sunshine. Add battery backup for brownouts. We design and install solar around the way your home uses power.</p>
-      <div class="actions">
-       <a href="#calculator" class="button button-solar"><Calculator size={20} aria-hidden="true"/>Estimate my savings</a>
-       <a href="/home-solar/" class="button outline-light">Explore home solar</a>
-      </div>
+<section id="solar-house" data-scene="day" data-backup="on" aria-labelledby="solar-title">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true">{Array.from({length:66},(_,i)=><i style={'left:'+((i*137.7)%100)+'%;top:'+((Math.sin(i*7382)+1)*40)+'%;opacity:'+(0.12+0.6*(i%5)/5)}></i>)}</div>
+  <div class="page-shell stage">
+   <div class="words">
+    <h1 id="solar-title" class="tag"><SunMedium size={23} stroke-width={2} aria-hidden="true"/>Solar panels in the Philippines</h1>
+    <p class="slogan">Your roof. <br/><em>Your power<span>.</span></em></p>
+    <p class="intro">Cut your electricity bill with rooftop solar. Add a battery for evenings and backup during brownouts.</p>
+    <div class="actions">
+      <a href="#calculator" class="button estimate"><Calculator size={19}/>Estimate my savings</a>
+      <a href="#systems" class="more">Explore systems</a>
     </div>
-    <div class="scene-controls" role="group" aria-label="Choose property type">
-      <button type="button" aria-pressed="true" data-property="home"><House size={17} aria-hidden="true"/>Home</button>
-      <button type="button" aria-pressed="false" data-property="business"><Building2 size={17} aria-hidden="true"/>Business</button>
+   </div>
+   <div class="model">
+    <div class="sun-disc" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="house-shadow" aria-hidden="true"></div>
+    <div class="house">
+      <img class="day-model" src="/solar-model.webp" srcset="/solar-model-sm.webp 792w, /solar-model.webp 1448w" sizes="(max-width: 620px) 89vw, (max-width: 820px) 580px, (max-width: 1400px) 55vw, 760px" width="1448" height="1086" fetchpriority="high" alt="An illustrated home with solar panels, a hybrid inverter and a battery" />
+      <img class="night-model" src="/solar-evening.webp" srcset="/solar-evening-sm.webp 792w, /solar-evening.webp 1448w" sizes="(max-width: 620px) 89vw, (max-width: 820px) 580px, (max-width: 1400px) 55vw, 760px" width="1448" height="1086" fetchpriority="low" alt="" />
+      <img class="essentials" src="/solar-evening.webp" srcset="/solar-evening-sm.webp 792w, /solar-evening.webp 1448w" sizes="(max-width: 620px) 89vw, (max-width: 820px) 580px, (max-width: 1400px) 55vw, 760px" width="1448" height="1086" fetchpriority="low" alt="" />
+      <div class="charge" aria-hidden="true"></div>
     </div>
+    <div class="spots" role="group" aria-label="Explore the equipment on the house">
+      {details.map(({title,key})=><button type="button" class={'spot '+key} data-key={key} aria-label={title} aria-controls={'explain-'+key} aria-expanded="false"><span class="target"><Plus size={18} stroke-width={2.4}/></span><span class="caption">{title}</span></button>)}
+    </div>
+    {details.map(({key,title,copy,icon:Icon,url,label})=><div class="explainer" role="region" aria-label={title} hidden id={'explain-'+key}>
+      <button type="button" class="dismiss" aria-label="Close equipment details"><X size={20}/></button>
+      <h2><Icon size={22}/> {title}</h2><p>{copy}</p>
+      <a href={url} class="text-link">{label}</a>
+    </div>)}
+   </div>
+  </div>
+  <div class="page-shell simulator" id="power-story">
+    <div class="switcher" role="group" aria-label="Change the time or simulate a brownout">
+     {modes.map(([mode,label,Icon])=><button type="button" data-mode={mode} aria-pressed={mode==='day'?'true':'false'}><Icon size={19} stroke-width={1.9}/>{label}</button>)}
+    </div>
+    <div class="scenario" aria-live="polite" aria-atomic="true">
+     <div class="flow-icon" aria-hidden="true"><Sun size={25}/><Moon size={25}/><LampDesk size={25}/></div>
+     <div><strong id="power-heading">Sunlight is powering the house.</strong><p id="power-copy">In this example, spare solar power charges the battery.</p></div>
+    </div>
+    <button class="backup-switch" id="reserve" type="button" aria-pressed="true" hidden><Power size={16}/><span>Backup on</span></button>
   </div>
 </section>
 <script>
- const hero = document.querySelector<HTMLElement>('.hero')!;
- const intro = hero.querySelector<HTMLElement>('.intro')!;
- const residential = intro.textContent;
- const link = hero.querySelector<HTMLAnchorElement>('.outline-light')!;
- const buttons = hero.querySelectorAll<HTMLButtonElement>('[data-property]');
- buttons.forEach(btn=>btn.addEventListener('click',()=>{
-   const business=btn.dataset.property==='business';
-   hero.dataset.view=btn.dataset.property;
-   buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
-   intro.textContent=business?'Put your roof to work during trading hours. We design commercial solar around your cooling, machinery and weekday demand.':residential;
-   link.href=business?'/commercial-solar/':'/home-solar/';
-   link.textContent=business?'Commercial solar':'Explore home solar';
-   const plan=document.querySelector<HTMLAnchorElement>('#use-plan');
-   if(plan) plan.search='?system='+(business?'commercial-solar':'home-solar');
-   const full=document.querySelector<HTMLAnchorElement>('#full-calc');
-   if(full) full.search=business?'?system=commercial-solar':'';
+ const stage=document.querySelector<HTMLElement>('#solar-house')!;
+ const modes=stage.querySelectorAll<HTMLButtonElement>('[data-mode]');
+ const reserve=stage.querySelector<HTMLButtonElement>('#reserve')!;
+ const spots=stage.querySelectorAll<HTMLButtonElement>('.spot');
+ const heading=stage.querySelector<HTMLElement>('#power-heading')!;
+ const copy=stage.querySelector<HTMLElement>('#power-copy')!;
+ function closeSpot(focus=false){
+    for(const btn of spots){
+      if(btn.getAttribute('aria-expanded')==='true' && focus)btn.focus();
+      btn.setAttribute('aria-expanded','false');
+      document.getElementById(btn.getAttribute('aria-controls')!)!.hidden=true;
+    }
+ }
+ for(const btn of spots){
+   btn.addEventListener('click',()=>{
+     const opened=btn.getAttribute('aria-expanded')==='true';
+     closeSpot();
+     if(!opened){
+       const panel=document.getElementById(btn.getAttribute('aria-controls')!)!;
+       btn.setAttribute('aria-expanded','true');
+       panel.hidden=false;
+       panel.querySelector('button')?.focus({preventScroll:true});
+     }
+   });
+ }
+ stage.querySelectorAll('.dismiss').forEach(b=>b.addEventListener('click',()=>closeSpot(true)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSpot(true)});
+ document.addEventListener('click',e=>{if(e.target instanceof Element&&!e.target.closest('.explainer,.spot'))closeSpot();});
+ function draw(){
+   const state=stage.dataset.scene, on=stage.dataset.backup==='on';
+   const [title,detail]=state==='day'?['Sunlight is powering the house.','In this example, spare solar power charges the battery.']:state==='evening'?['The battery takes over.','Stored solar powers the lights. The grid can cover the rest.']:on?['The grid is down. The essentials stay on.','The battery powers the living room lights on a backup circuit.']:['The grid is down. The lights are out.','Turn on backup to light the living room.'];
+   heading.textContent=title;copy.textContent=detail;
+   reserve.hidden=state!=='brownout';
+   reserve.setAttribute('aria-pressed',String(on));
+   reserve.querySelector('span')!.textContent=on?'Backup on':'Backup off';
+   modes.forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.mode===state)));
+ }
+ modes.forEach(btn=>btn.addEventListener('click',()=>{
+   if(btn.dataset.mode!==stage.dataset.scene)stage.dataset.backup='on';
+   stage.dataset.scene=btn.dataset.mode;
+   closeSpot();draw();
  }));
+ reserve.addEventListener('click',()=>{stage.dataset.backup=stage.dataset.backup==='on'?'off':'on';draw()});
 </script>
 <style>
-.hero{position:relative;isolation:isolate;background:#091f34;color:white;overflow:hidden}
-.scene,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .6s;object-position:60% center}
-.hero:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(4,23,41,.93),rgba(7,29,49,.79) 27%,rgba(9,32,54,.53) 46%,rgba(8,22,36,0) 70%),linear-gradient(0deg,#05152562,transparent 30%)}
-.hero[data-view=home] .work,.hero[data-view=business] .home{opacity:0}
-.hero[data-view=business]:before{background:linear-gradient(90deg,#041729f7,#071d31c9 37%,#09203600 82%),linear-gradient(0deg,#05152572,transparent 30%)}
-.hero .page-shell{position:relative;display:flex;align-items:center;min-height:clamp(560px,45vw,735px);padding-block:78px 100px}
-.tag{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;font-size:.83rem;color:#fff}
-.tag svg{color:#ffaf4b}
-h1{font-weight:750;line-height:1.045;letter-spacing:-.045em;font-size:clamp(3.35rem,5.55vw,5.45rem);margin:23px 0 24px}
-h1 span{color:#ffae4b}
-.intro{font-size:clamp(1.04rem,1.35vw,1.2rem);font-weight:500;line-height:1.68;max-width:495px;color:#f1f5f9;text-wrap:pretty}
-.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.outline-light{border:1px solid #ffffff99;background:#0a1c3045;backdrop-filter:blur(10px)}
-.outline-light:hover{background:#fff;color:#0b243d}
-.scene-controls{display:flex;align-items:center;background:#081c30ab;border:1px solid #ffffff55;border-radius:100px;backdrop-filter:blur(13px);padding:5px;position:absolute;right:0;bottom:76px}
-.scene-controls button{display:flex;align-items:center;gap:8px;font-size:.87rem;font-weight:700;padding:10px 18px;border-radius:99px;transition:background-color .22s}
-.scene-controls button[aria-pressed=true]{color:#0b243d;background:white}
-.scene-controls button[aria-pressed=false]:hover{background:#ffffff29}
-@media(max-width:1040px){.hero .page-shell{min-height:550px;padding-block:62px 132px}.scene-controls{bottom:60px}.intro{max-width:460px}}
-@media(max-width:740px){
- .hero .page-shell{min-height:650px;align-items:flex-start;padding:48px 0 286px}
- .scene{object-position:78% center;top:auto;bottom:0;height:64%}
- .hero:before,.hero[data-view=business]:before{background:linear-gradient(180deg,#091f34 35%,#091f34ed 41%,#091f34b0 51%,#091f3400 70%,#06172645 87%,#061726b0)}
- h1{font-size:clamp(2rem,10.65vw,4.4rem);margin:17px 0 20px}
- .tag{font-size:.735rem;letter-spacing:.12em}.intro{max-width:520px;font-size:1rem;line-height:1.6}
- .actions{margin-top:22px;gap:12px}.actions .button{font-size:.88rem;min-height:48px;padding:12px 17px}
- .scene-controls{bottom:48px;right:auto;left:0}.scene-controls button{padding:8px 15px}
+#solar-house{--ink:#081f36;--body:#354c5d;--line:#193f552b;--glass:#ffffff8c;position:relative;isolation:isolate;overflow:hidden;padding-top:var(--nav-h);background:radial-gradient(ellipse at 85% 86%,#fff4d5 0%,#fff9e500 38%),linear-gradient(108deg,#fafcfb 13%,#f0f7fa 47%,#c5e5f7 99%);color:var(--ink);transition:color .45s}
+#solar-house:not([data-scene=day]){--ink:#fff;--body:#deebf6;--line:#ffffff36;--glass:#ffffff10;color-scheme:dark}
+.sky,.stars{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .55s;background:radial-gradient(ellipse at 80% 86%,#f29c6240,transparent 38%),linear-gradient(115deg,#07172b,#0b2c55 55%,#275584)}
+.stars{background:none;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;box-shadow:0 0 6px 1px #ecf8ffc4;border-radius:50%;background:#fff}
+#solar-house:not([data-scene=day]) :is(.stars,.sky){opacity:1}
+#solar-house[data-scene=brownout] .sky{background:linear-gradient(125deg,#030f1e,#112945)}
+.stage{display:grid;grid-template-columns:43% 57%;align-items:center;position:relative;min-height:clamp(570px,46.2vw,695px);padding:3.4% 0 3.5%}
+.words{position:relative;z-index:2;pointer-events:none}
+.words a{pointer-events:auto}
+.tag{display:flex;gap:.68rem;align-items:center;color:var(--ink);font:800 .78rem/1.4 var(--display);letter-spacing:.145em;word-spacing:normal;text-transform:uppercase}
+.tag svg{color:#ed7916;flex:none}
+.slogan{font:720 clamp(4.3rem,7.42vw,6.95rem)/.98 var(--display);letter-spacing:-.077em;word-spacing:.018em;margin:26px 0 28px;white-space:nowrap;text-wrap:nowrap}
+.slogan em{font:italic 400 1.11em/.93 var(--serif);letter-spacing:-.042em;word-spacing:.018em}
+.slogan span{color:#f68220}
+.intro{max-width:445px;width:95%;font-size:clamp(1.04rem,1.3vw,1.2rem);font-weight:500;line-height:1.7;letter-spacing:-.015em;color:var(--body);text-wrap:pretty}
+.actions,.more,.switcher,.switcher button,.backup-switch,.scenario,.simulator,.spot,.explainer h2{display:flex;align-items:center}
+.actions{gap:clamp(16px,2.15vw,32px);margin-top:34px;flex-wrap:wrap}
+.estimate{color:#09223a;background:#ffb345;font-size:1.015rem;min-height:58px;padding-inline:26px;box-shadow:0 9px 22px #e07a101e}
+.estimate:hover{background:#ffbf5a;box-shadow:0 8px 28px #e977202b}
+.more{font-family:var(--display);font-size:1rem;font-weight:750;letter-spacing:-.015em;min-height:48px;text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--ink);text-decoration-thickness:1.25px}
+.more:hover{text-decoration-color:#f68220}
+.model{position:relative;width:105.5%;margin-left:0;aspect-ratio:4/3;isolation:isolate}
+.house,.house img,.spots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.house{z-index:2}
+.house img{display:block;transition:opacity .48s,filter .45s}
+.night-model,.essentials{opacity:0}
+.essentials{clip-path:polygon(17% 59.5%,50% 61%,50% 81%,17% 80%);filter:brightness(.97)}
+#solar-house:not([data-scene=day]) .day-model{opacity:0}
+#solar-house:not([data-scene=day]) .night-model{opacity:1}
+[data-scene=brownout] .night-model{filter:saturate(.25) sepia(.1) hue-rotate(175deg) brightness(.31)}
+[data-scene=brownout][data-backup=on] .essentials{opacity:1}
+.charge{position:absolute;left:69%;top:72.4%;width:.65%;height:.4%;background:#acff87;box-shadow:0 0 8px 2px #44ff73cc;border-radius:1rem}
+[data-backup=off] .charge{opacity:0}
+.house-shadow{position:absolute;inset:71% 4% 5% 2%;filter:blur(20px);transform:rotate(3deg) skew(-34deg);background:#081d32;opacity:.28;z-index:0}
+#solar-house:not([data-scene=day]) .house-shadow{opacity:.68}
+.sun-disc,.moon{position:absolute;left:23%;top:-2%;width:45%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ffce65,#ffab38 46%,#ffb04005 78%);z-index:0;transition:opacity .55s,transform .7s;box-shadow:0 0 62px 8px #ffeeb08f}
+.sun-disc i{display:block;position:absolute;inset:-8%;border:1px solid #f9a2396b;border-radius:50%;mask-image:linear-gradient(180deg,black 10%,transparent 78%)}
+.sun-disc i:nth-child(2){inset:-19%;opacity:.5}
+.sun-disc i:nth-child(3){inset:-33%;opacity:.32}
+.moon{width:18%;left:33%;top:3%;opacity:0;transform:translateY(80%);background:linear-gradient(145deg,#fff,#cadce9);box-shadow:0 0 35px #dcf4ff6b,0 0 130px #a7d2ff73}
+#solar-house:not([data-scene=day]) .moon{opacity:1;transform:none}
+#solar-house:not([data-scene=day]) .sun-disc{opacity:0;transform:translateY(24%)}
+.spots{z-index:3}
+.spot{pointer-events:auto;position:absolute;min-height:46px;justify-content:center;gap:12px;transform:translate(-50%,-50%);border-radius:50%}
+.panel{top:26%;left:49%}
+.inverter{top:64%;left:70%}
+.battery{top:77%;left:69.5%}
+.target{width:33px;height:33px;background:white;color:#0b243d;border-radius:50%;box-shadow:0 0 0 6px #ffffff48,0 4px 16px #081e3440;display:grid;place-items:center;transition:background .25s,transform .25s}
+.target:before{content:'';position:absolute;inset:6px -1px;border:1px solid #fff;border-radius:50%;animation:ripple 3.6s ease-out infinite}
+.inverter .target:before{animation-delay:1.2s}.battery .target:before{animation-delay:2.4s}
+@keyframes ripple{0%{opacity:0;transform:scale(1)}10%{opacity:.86}60%,100%{opacity:0;transform:scale(1.8)}}
+.spot:hover .target,.spot:focus-visible .target,.spot[aria-expanded=true] .target{background:#ffb345;transform:scale(1.1)}
+.caption{position:absolute;left:calc(100% + 12px);border-radius:8px;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;padding:8px 12px;background:#fff;color:#0c2940;box-shadow:0 4px 18px #091a3026;opacity:0;transform:translateX(-5px);pointer-events:none;transition:.22s}
+.spot:hover .caption,.spot:focus-visible .caption{transform:none;opacity:1}
+.explainer{position:absolute;z-index:5;right:37%;bottom:12%;background:#fff;color:#082035;max-width:330px;border-radius:18px;padding:24px 26px;box-shadow:0 12px 48px #0414274d;animation:appear .24s ease-out}
+.explainer h2{gap:9px;font-size:1.27rem;line-height:1.4;letter-spacing:-.035em}
+.explainer h2 svg{color:#bc590e}
+.explainer p{color:#3e596a;line-height:1.6;margin:12px 0 16px;font-size:.94rem}
+.explainer a{font-size:.9rem}
+.dismiss{position:absolute;right:5px;top:5px;width:40px;height:40px;display:grid;place-items:center}
+@keyframes appear{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.simulator{border-top:1px solid var(--line);padding:clamp(24px,2.15vw,34px) 0;gap:clamp(26px,5vw,75px);position:relative;min-height:118px}
+.switcher{background:var(--glass);border:1px solid var(--line);padding:5px;border-radius:100px;gap:3px;flex:none}
+.switcher button,.backup-switch{padding:13px 20px;gap:9px;border-radius:40px;font:720 .938rem/1.5 var(--display);color:var(--ink);justify-content:center;transition:.25s}
+.switcher button[aria-pressed=true]{background:#09223a;color:white;box-shadow:0 4px 10px #0820351c}
+.switcher button[aria-pressed=true] svg{color:#ffb345}
+#solar-house:not([data-scene=day]) .switcher button[aria-pressed=true]{color:#09223a;background:#fff}
+#solar-house:not([data-scene=day]) .switcher button[aria-pressed=true] svg{color:#ab5200}
+.switcher button[aria-pressed=false]:hover{background:var(--line)}
+.scenario{gap:20px}
+.flow-icon{display:grid;place-items:center;color:var(--ink);flex:none}
+.flow-icon svg{display:none}
+[data-scene=day] .flow-icon svg:first-child,[data-scene=evening] .flow-icon svg:nth-child(2),[data-scene=brownout] .flow-icon svg:last-child{display:block}
+.scenario strong{font:750 1.1rem/1.4 var(--display);letter-spacing:-.021em}
+.scenario p{color:var(--body);font-size:.93rem;line-height:1.55;margin-top:4px}
+.backup-switch{margin-left:auto;flex:none;background:#ffbd4a;color:#09223a}
+.backup-switch[aria-pressed=false]{background:#fff}
+@media(max-width:1150px){.stage{min-height:530px}.model{width:102%;margin-left:2%}.actions{gap:18px}.estimate{font-size:.95rem;min-height:52px;padding-inline:19px}.more{font-size:.95rem}.switcher button{padding-inline:14px}.simulator{gap:25px}.flow-icon{display:none}.tag{font-size:.72rem}}
+@media(max-width:990px){.stage{min-height:475px;padding:48px 0}.model{width:101%;margin-left:3%}.tag{letter-spacing:.1em}.intro{font-size:1rem}.words .slogan{font-size:7.8vw}.actions{gap:10px 20px;margin-top:22px}.more{font-size:.89rem}.estimate{font-size:.89rem;padding-inline:16px;gap:7px}.simulator{flex-wrap:wrap}.scenario{flex:1}.backup-switch{margin-left:0}.switcher button{font-size:.88rem;padding-inline:12px}.explainer{right:31%;bottom:6%}}
+@media(max-width:820px){
+ .stage{grid-template-columns:1fr;padding:42px 0 15px;gap:14px}
+ .words{display:flex;flex-direction:column;align-items:center;text-align:center}
+ .intro{max-width:470px;line-height:1.6}
+ .words .slogan{font-size:clamp(3.8rem,10.5vw,5rem);margin:17px 0 20px;white-space:normal;text-wrap:initial}
+ .words .slogan br{display:none}.words .slogan em{white-space:nowrap;margin-left:0}
+ .model{width:min(95%,580px);margin:10px auto 0}
+ .sun-disc{width:41%;top:-3%}
+ .actions{justify-content:center}
+ .simulator{flex-direction:column;gap:15px;padding:20px 0 26px}
+ .scenario{text-align:center}
+ .switcher{width:min(100%,430px)}
+ .switcher button{flex:1}
+ .explainer{right:auto;left:50%;bottom:10%;transform:translateX(-50%);width:94%;animation:none}
 }
-@media(max-width:520px){.actions .outline-light{border:none;background:transparent;backdrop-filter:none;text-decoration:underline;text-underline-offset:4px;padding-inline:0;color:#fff}.actions{column-gap:13px}.actions .button{font-size:.846rem}.actions .button-solar{padding:12px 15px;gap:6px}.actions svg{width:17px}}
-@media(max-width:373px){.actions{flex-direction:column;align-items:flex-start;gap:0}.hero .page-shell{padding-bottom:260px}.scene{height:50%}.hero:before,.hero[data-view=business]:before{background:linear-gradient(180deg,#091f34 50%,#091f34ed 55%,#091f34a0 64%,#091f3400 73%,#061726b0)}}
+@media(max-width:620px){
+ .stage{padding-top:34px;gap:12px}
+ .tag{font-size:.69rem;letter-spacing:.11em;gap:8px}
+ .tag svg{width:19px}
+ .words .slogan{font-size:clamp(3.25rem,14vw,4.4rem);line-height:.97;letter-spacing:-.066em}
+ .words .slogan br{display:block}.words .slogan em{margin:0}
+ .intro{max-width:375px;width:100%;font-size:.95rem}
+ .actions{gap:16px}.estimate,.more{font-size:.86rem}.estimate{min-height:48px;padding-inline:15px}
+ .model{width:100%;margin-top:9px}
+ .switcher button{padding:11px 7px;font-size:.83rem;gap:6px}
+ .switcher button svg{width:16px}
+ .caption{display:none}
+ .spot{width:40px;height:40px;min-height:0}
+ .spot .target{height:27px;width:27px;box-shadow:0 0 0 4px #ffffff69,0 4px 15px #09223a33}
+ .target:before{inset:6px}.inverter{top:62%;left:71%}.battery{top:79%;left:69%}
+ .explainer{padding:18px 20px;bottom:5%}.explainer p{font-size:.89rem}
+ .scenario strong{font-size:1rem}.scenario p{font-size:.89rem}
+ .sun-disc{width:45%;top:-4%}
+ .switcher{padding:4px;gap:1px}
+}
+@media(max-width:379px){.switcher button{font-size:.8rem;padding-inline:5px}.switcher button svg{display:none}.actions{gap:14px}.estimate svg{display:none}.estimate{padding-inline:12px}.more,.estimate{font-size:.82rem}}
+
+@media(min-width:1100px) and (max-height:880px){
+ .stage{min-height:0;padding:23px 0 26px}
+ .model{width:clamp(88%,calc((100svh - 239px) * 1.333),105.5%);justify-self:center}
+ .simulator{min-height:96px;padding-block:17px}
+ .slogan{font-size:clamp(5rem,min(7.42vw,12.6vh),6.95rem);margin:22px 0 24px}
+ .actions{margin-top:26px}
+}
+@media(max-width:620px) and (max-height:830px){.stage{padding-top:22px}.words .slogan{margin-block:12px 16px}.actions{margin-top:17px}.simulator{padding-block:16px}}
+@media(max-width:350px){.tag{letter-spacing:.07em;font-size:.64rem}}
 </style>

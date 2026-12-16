@@ -81,6 +81,14 @@ const plans: Record<string, GuidePlan> = {
   },
 };
 const plan = plans[id];
+// Keep each headline in the article data, with a short phrase set in italic.
+const endings: Record<string, string> = {
+  A01: 'Before a Solar Assessment', A02: 'During a Brownout?', A03: 'for Solar Savings',
+  A04: 'After Solar', A05: 'Before a Site Survey', A06: 'Appliance Runtime?',
+  A07: 'Panels, Inverters and Labour?', A08: 'What Should You Expect?',
+  A09: 'for an Off-Grid Property', A11: 'in the Philippines?', A12: 'What Owners Should Check'
+};
+const ending = endings[id] && title.endsWith(endings[id]) ? endings[id] : '';
 const related = plan ? await getCollection('news', ({data}) => data.published && plan.related.includes(data.id)) : [];
 ---
 <SiteLayout title={metaTitle} {description} headline={title}>
@@ -91,7 +99,7 @@ const related = plan ? await getCollection('news', ({data}) => data.published &&
           <nav aria-label="Breadcrumb">
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/news/">Solar guides</a>
           </nav>
-          <h1>{title}</h1>
+          <h1>{ending ? <>{title.slice(0, -ending.length)}<em class="display-italic">{ending}</em></> : title}</h1>
           <p class="dek">{summary}</p>
           {minutes && <p class="duration"><Clock size={17} aria-hidden="true"/>{minutes} min read</p>}
         </div>
@@ -132,7 +140,7 @@ const related = plan ? await getCollection('news', ({data}) => data.published &&
   <section class="further">
     <div class="page-shell">
       <div class="entry">
-        <h2>Related solar guides</h2>
+        <h2>Related <em class="display-italic">solar guides</em></h2>
         <a href="/news/"><BookOpen size={19} aria-hidden="true"/> All guides</a>
       </div>
       <div class="stories">
@@ -152,7 +160,9 @@ const related = plan ? await getCollection('news', ({data}) => data.published &&
   if (checklist && count) {
     const inputs = checklist.querySelectorAll<HTMLInputElement>('input');
     const update = () => {
-      count.textContent = `${Array.from(inputs).filter(input => input.checked).length} of ${inputs.length} checked`;
+      const completed = Array.from(inputs).filter(input => input.checked).length;
+      count.style.setProperty('--completed', `${100 * completed / inputs.length}%`);
+      count.textContent = `${completed} of ${inputs.length} checked`;
     };
     checklist.addEventListener('change', update);
     window.addEventListener('pageshow', update);
@@ -182,39 +192,50 @@ const related = plan ? await getCollection('news', ({data}) => data.published &&
   }
 </script>
 <style>
-  .reading { background: white; color: #0b243d; }
-  .story-header { background: #0b243d; color: white; }
+  .reading { background: white; color: #09223a; }
+  .story-header { isolation: isolate; overflow: hidden; position: relative; background: radial-gradient(ellipse at 70% 110%,#ffeac8,transparent 44%),linear-gradient(112deg,#fffdfa,#eef7fc 54%,#d6eafb); }
+  .story-header::before { content: ''; position: absolute; z-index: -1; right: -1%; top: -19%; width: clamp(17rem,34vw,39rem); aspect-ratio: 1; border: 1px solid #6890ac3d; border-radius: 50%; box-shadow: 0 0 0 3rem #ffffff38,0 0 0 calc(3rem + 1px) #739ebb33; }
+  .story-intro { position: relative; }
+  .story-intro::before { content: ''; position: absolute; z-index: -1; right: -3%; top: 7%; width: clamp(6rem,10vw,10rem); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg,#ffce62,#ff8b27); }
   .story-intro { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(18rem, 1fr); gap: 6%; align-items: center; padding-block: clamp(3rem,5.5vw,5rem); }
   .story-header nav, .duration, .checklist p, .entry a { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
-  .story-header nav { font-size: .92rem; font-weight: 600; color: #d5e2eb; }
-  .story-header nav span, .duration :global(svg) { color: #ffb25b; }
+  .story-header nav { font-size: .92rem; font-weight: 600; color: #38556c; }
+  .story-header nav span, .duration :global(svg) { color: #a4530a; }
   .story-header nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
-  h1 { margin: 1.5rem 0; font-size: clamp(2.2rem,4.1vw,3.95rem); font-weight: 750; line-height: 1.13; letter-spacing: -.045em; text-wrap: balance; color: white; }
-  .dek { font-size: 1.125rem; line-height: 1.7; color: #e2edf5; max-width: 39rem; }
-  .duration { color: #d5e2eb; font-size: .9rem; margin-top: 1.35rem; }
-  .checklist { padding: 1.6rem 1.75rem; background: #153550; border: 1px solid #395570; border-radius: 1rem; min-width: 0; }
+  h1 { margin: 1.5rem 0; font-size: clamp(2.2rem,4.4vw,4.1rem); font-weight: 750; line-height: 1.13; letter-spacing: -.045em; text-wrap: balance; color: #09223a; }
+  .dek { font-size: 1.125rem; line-height: 1.7; color: #344e62; max-width: 39rem; }
+  .duration { color: #38556c; font-size: .9rem; margin-top: 1.35rem; }
+  .checklist { padding: 1.6rem 1.75rem; background: linear-gradient(130deg,#103754,#071e32); color: #f9fbff; box-shadow: 0 22px 44px -24px #09223a73; border: none; border-radius: 1.3rem; min-width: 0; }
   .checklist p { font-size: 1.13rem; font-weight: 750; letter-spacing: -.02em; color: #ffb25b; margin-bottom: .55rem; }
   .checklist label { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .8rem; line-height: 1.55; padding: .9rem 0; border-bottom: 1px solid #3d5870; cursor: pointer; font-size: 1rem; }
   .checklist input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: #ff992e; cursor: pointer; }
   .checklist input:focus-visible { outline: 3px solid #ffb25b; }
   .checklist output:not([hidden]) { display: block; margin-top: 1.05rem; font-weight: 600; color: #d5e2eb; font-size: .89rem; }
+  .checklist output::after { content: ''; margin-top: .8rem; display: block; height: .3rem; border-radius: 2rem; background: linear-gradient(90deg,#ff9327,#ffca56) left / var(--completed,0%) 100% no-repeat #365371; }
+  .checklist input:checked + span { color: #ffce78; }
+  @media(prefers-reduced-motion:no-preference) {
+    .checklist output::after { transition: background-size .3s; }
+  }
   .article-grid { display: grid; grid-template-columns: 25% minmax(0, 46rem); gap: 8%; padding-block: clamp(3rem,6vw,5.8rem); }
   .article-grid aside { align-self: start; position: sticky; top: 7rem; max-height: calc(100dvh - 8.5rem); overflow: auto; }
   .contents summary { display: flex; align-items: center; justify-content: space-between; font-weight: 750; cursor: pointer; font-size: 1.05rem; padding: .55rem .65rem .55rem .25rem; list-style: none; }
   .contents summary::-webkit-details-marker { display: none; }
-  .contents summary:focus-visible, .contents nav a:focus-visible { outline: 2px solid #0b243d; outline-offset: -2px; }
+  .contents summary:focus-visible, .contents nav a:focus-visible { outline: 2px solid #09223a; outline-offset: -2px; }
   .contents[open] summary :global(svg) { transform: rotate(180deg); }
   .contents nav { margin: .75rem 0 0; display: grid; }
-  .contents nav a { font-size: .915rem; font-weight: 550; line-height: 1.52; padding: .54rem .65rem .54rem 1rem; border-left: 2px solid #d7e1e9; color: #455f73; }
-  .contents nav a:hover, .contents nav a[aria-current] { border-color: #df7511; color: #0b243d; background: #f2f6f8; }
+  .contents nav { counter-reset: heading; }
+  .contents nav a::before { counter-increment: heading; content: counter(heading, decimal-leading-zero); font: 700 .76rem/1.85 var(--display); color: #607589; }
+  .contents nav a[aria-current]::before { color: #a04c06; }
+  .contents nav a { display: grid; grid-template-columns: 2em 1fr; font-size: .915rem; font-weight: 550; line-height: 1.52; padding: .54rem .65rem .54rem 1rem; border-left: 2px solid #d7e1e9; color: #455f73; }
+  .contents nav a:hover, .contents nav a[aria-current] { border-color: #df7511; color: #09223a; background: #f2f6f8; }
   .story-text { font-size: clamp(1rem,1.35vw,1.12rem); line-height: 1.87; color: #263f55; overflow-wrap: anywhere; }
   .story-text :global(p) { margin-bottom: 1.3rem; }
-  .story-text :global(p:first-child) { font-weight: 500; font-size: 1.1em; line-height: 1.8; color: #0b243d; }
-  .story-text :global(h2) { margin: 3.2rem 0 1.25rem; font-size: clamp(1.6rem,2.5vw,2.25rem); font-weight: 750; line-height: 1.24; color: #0b243d; letter-spacing: -.035em; scroll-margin-top: 7.5rem; text-wrap: balance; }
-  .story-text :global(a), .brief, .entry a { font-weight: 700; color: #0b243d; text-decoration: underline; text-decoration-color: #e58320; text-underline-offset: .22em; text-decoration-thickness: .1em; }
+  .story-text :global(p:first-child) { font-weight: 500; font-size: 1.1em; line-height: 1.8; color: #09223a; }
+  .story-text :global(h2) { margin: 3.2rem 0 1.25rem; font-size: clamp(1.6rem,2.5vw,2.25rem); font-weight: 750; line-height: 1.24; color: #09223a; letter-spacing: -.035em; scroll-margin-top: 7.5rem; text-wrap: balance; }
+  .story-text :global(a), .brief, .entry a { font-weight: 700; color: #09223a; text-decoration: underline; text-decoration-color: #e58320; text-underline-offset: .22em; text-decoration-thickness: .1em; }
   .story-text :global(a:hover), .brief:hover, .entry a:hover { text-decoration-color: currentColor; }
   .actions { display: flex; flex-wrap: wrap; gap: 1.35rem 2rem; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #cedde6; }
-  .further { padding-block: clamp(3rem,6vw,5rem); background: #f2f6f8; color: #0b243d; }
+  .further { padding-block: clamp(3rem,6vw,5rem); background: linear-gradient(115deg,#e8f3fa,#fffaf1); color: #09223a; }
   .entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
   .entry h2 { font-size: clamp(1.8rem,3.7vw,2.9rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.2; }
   .stories { display: grid; gap: 2rem 6%; grid-template-columns: 1fr 1fr; margin-top: 2rem; }
@@ -225,6 +246,9 @@ const related = plan ? await getCollection('news', ({data}) => data.published &&
   @media(max-width: 900px) {
     .story-intro, .article-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 44rem; }
     .story-intro { padding-block: 2.4rem; }
+    .story-intro::before { top: auto; bottom: 1.2rem; right: -4%; }
+    .story-header::before { top: auto; bottom: -10rem; }
+    .checklist { box-shadow: 0 15px 34px -24px #09223a73; }
     .article-grid { padding-top: 1.25rem; }
     .article-grid aside { position: static; max-height: none; overflow: visible; }
     .contents { padding-bottom: .7rem; border-bottom: 1px solid #cedde6; }

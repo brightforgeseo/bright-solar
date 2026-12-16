@@ -1,5 +1,5 @@
 ---
-import {ChevronDown, Calculator, Menu, X, House, Building2, BatteryCharging, Sun, PlugZap} from '@lucide/astro';
+import {ChevronDown, ClipboardList, Menu, X, House, Building2, BatteryCharging, Sun, PlugZap} from '@lucide/astro';
 const systems = [
  ['Home solar','home-solar','Size a system for your daily routine.', House],
  ['Commercial solar','commercial-solar','Match your opening hours and peak loads.',Building2],
@@ -14,12 +14,12 @@ const groups = [
 const here = Astro.url.pathname;
 const url = (path:string)=>path?'/'+path+'/':'/';
 ---
-<header id="top">
+<header id="top" class:list={{floating:here==='/'}}>
  <div class="page-shell mega-bar">
-  <a class="mega-brand" href="/" aria-label="Bright Solar home"><img src="/bright-solar-logo-header.svg" width="626" height="191" alt="Bright Solar"/></a>
+  <a class="mega-brand" href="/" aria-label="Bright Solar home"><img class="brand-day" src="/bright-solar-logo-header.svg" width="626" height="191" alt="Bright Solar"/><img class="brand-night" width="626" height="191" src="/bright-solar-logo-reversed.svg" alt=""/></a>
   <details id="mega-nav">
     <summary id="mega-toggle" aria-controls="mega-panel">
-      <span class="desktop-label">Solar solutions <ChevronDown size={16}/></span>
+      <span class="desktop-label">Solar systems <ChevronDown size={16}/></span>
       <span class="mobile-label"><span class="sr-only">Menu</span><Menu class="open-icon" size={26}/><X class="close-icon" size={26}/></span>
     </summary>
     <nav id="mega-panel" aria-label="All pages">
@@ -30,9 +30,9 @@ const url = (path:string)=>path?'/'+path+'/':'/';
     </nav>
   </details>
   <nav class="direct" aria-label="Main">
-   {[['Pricing','solar-panel-cost'],['Installation','solar-installation'],['Solar guides','news']].map(([name,path])=><a href={url(path)} aria-current={here===url(path)?'page':undefined}>{name}</a>)}
+   {[['Pricing','solar-panel-cost'],['Installation','solar-installation'],['Guides','news']].map(([name,path])=><a href={url(path)} aria-current={here===url(path)?'page':undefined}>{name}</a>)}
   </nav>
-  <a class="button button-ink quick" href="/solar-calculator/"><Calculator size={18}/> <span><span class="long">Solar </span>calculator</span></a>
+  <a class="button button-ink quick" href="/assessment/"><ClipboardList size={18}/> <span>Plan my solar</span></a>
  </div>
 </header>
 <script>
@@ -43,7 +43,7 @@ const url = (path:string)=>path?'/'+path+'/':'/';
  menu.addEventListener('focusout',e=>{if(e.relatedTarget instanceof Node&&!menu.contains(e.relatedTarget))menu.open=false;});
 </script>
 <style>
-header{background:white;position:relative;z-index:20;border-bottom:1px solid #122d4414}
+header{background:#fff;position:relative;z-index:20;border-bottom:1px solid #122d4414}
 .mega-bar,.direct,.desktop-label,.mobile-label{display:flex;align-items:center}
 .mega-bar,.direct{gap:clamp(20px,2.7vw,42px);font-size:.975rem;font-weight:650;letter-spacing:-.016em}
 .mega-bar{min-height:86px}
@@ -78,4 +78,21 @@ details[open] .desktop-label svg{transform:rotate(180deg)}
 }
 @media(max-width:415px){.quick svg{display:none}.mega-bar{gap:6px}.quick{padding-inline:12px}}
 @media(max-width:350px){.quick .long{display:none}.quick span{text-transform:capitalize}.mega-brand img{width:115px}}
+
+header.floating{position:absolute;inset:0 0 auto;background:none;border:none;transition:color .45s}
+.mega-bar{min-height:var(--nav-h);font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:1rem}
+.mega-brand .brand-night{display:none}
+.mega-brand{display:flex;align-items:center}
+.floating .mega-bar{border-bottom:1px solid #12385720}
+:global(body:has([data-scene="evening"])) header.floating,
+:global(body:has([data-scene="brownout"])) header.floating{color:white}
+:global(body:has([data-scene]:not([data-scene="day"]))) .mega-brand .brand-day{display:none}
+:global(body:has([data-scene]:not([data-scene="day"]))) .mega-brand .brand-night{display:block}
+:global(body:has([data-scene]:not([data-scene="day"]))) header .mega-bar{border-color:#ffffff30}
+:global(body:has([data-scene]:not([data-scene="day"]))) header .quick{background:white;color:#09223a}
+:global(body:has([data-scene]:not([data-scene="day"]))) header :is(.desktop-label:hover,.direct a:hover){color:#ffbd4a}
+#mega-panel{color:#09223a}
+.quick{background:#09223a;padding:13px 24px;font-size:.96rem}
+@media(max-width:750px){.quick{font-size:.87rem;padding:10px 15px}}
+@media(max-width:359px){.quick{padding-inline:11px;font-size:.8rem}}
 </style>

@@ -1,12 +1,25 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { Moon, Sun } from '@lucide/astro';
 import Calculator from '../components/Calculator.astro';
 ---
 <SiteLayout title="Solar Calculator Philippines | Panel Size & Savings" description="Estimate solar output and monthly electricity savings in pesos. Adjust your bill, daytime use, panel count and rate for a Philippine home or business.">
  <Calculator full/>
  <section class="examples section">
   <div class="page-shell">
-   <div><p class="eyebrow">Worked example</p><h2>Same bill, different savings</h2></div>
+   <div class="scenario">
+    <p class="eyebrow">Worked example</p>
+    <h2>Same bill, <em class="display-italic">different savings.</em></h2>
+    <figure>
+      <figcaption>Estimated monthly savings</figcaption>
+      {[{icon:Moon,day:25,amount:'1,600',width:41.67},{icon:Sun,day:60,amount:'3,840',width:100}].map(({icon:Icon,day,amount,width})=>
+        <div class="example">
+          <div><Icon size={18} aria-hidden="true"/>{day}% daytime use <b>₱{amount}</b></div>
+          <i aria-hidden="true" style={{width:width+'%'}}></i>
+        </div>
+      )}
+    </figure>
+   </div>
    <div>
     <p>Take two homes with an ₱8,000 bill and eight 630 W panels each. That gives each roof 5.04 kWp of panel capacity. At 3.6 kWh per kWp a day, both produce about 544 kWh over 30 days.</p>
     <h3>Aircon on after work</h3>
@@ -22,9 +35,19 @@ import Calculator from '../components/Calculator.astro';
  </section>
 </SiteLayout>
 <style>
-.examples{background:#f2f6f8}
+.examples{background:linear-gradient(135deg,#ebf6fe,white 60%,#fffaef)}
 .examples .page-shell{display:grid;grid-template-columns:1fr 1.6fr;gap:8%}
 .examples p:not(.eyebrow){line-height:1.85;font-size:1.06rem;color:#38566e;margin-bottom:20px}
+.scenario{align-self:start}
+figure{margin-top:36px;border-top:1px solid #bdcfd9;padding-top:26px}
+figcaption{font-weight:800}
+.example{margin-top:26px}
+.example div{display:flex;align-items:center;gap:8px;font:650 .96rem/1.5 var(--display)}
+.example b{margin-left:auto;font-weight:800;font-size:1.11rem}
+.example i{display:block;margin-top:12px;height:9px;background:#183c5f;border-radius:10px}
+.example:last-child i{background:linear-gradient(to right,#f18312,#ffbc42)}
+.example:last-child svg{color:#ba5900}
+@media(min-width:960px){.scenario{position:sticky;top:44px}}
 h3{margin:32px 0 12px}
 p a{color:#0b3758;text-decoration:underline;text-underline-offset:3px;font-weight:650}
 .button{margin-top:20px}
